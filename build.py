@@ -108,11 +108,7 @@ def head(title, meta, canonical, schema_blocks):
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 {ga_snippet()}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v={ASSET_VER['styles.css']}">
 {schemas}
 </head>
@@ -273,6 +269,7 @@ def breadcrumbs(trail):
 
 def breadcrumb_schema(trail):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "@id": DOMAIN + trail[-1][1] + "#breadcrumb",
             "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "name": label,
                  "item": DOMAIN + url}
@@ -552,18 +549,65 @@ def local_business_schema():
                        "Bereavement house clearance", "Hoarder house clearance",
                        "End of tenancy clearance", "Waste transfer notes",
                        "Waste carrier licensing"],
-        # Add Facebook / directory profiles here as they're created
-        "sameAs": [GBP_URL]
+        # Add Facebook / directory profiles here as they're created (only when live
+        # and showing identical name, address and phone)
+        "sameAs": [GBP_URL,
+                   "https://find-and-update.company-information.service.gov.uk/company/" + COMPANY_NO,
+                   REGISTER_URL]
     }
 
+# Place entities for areaServed: (schema type, Wikipedia article). Every article
+# checked by hand on 2 Dec 2026 (standard article, not a disambiguation page).
+_WIKI = "https://en.wikipedia.org/wiki/"
+PLACES = {
+    "Cheshire": ("AdministrativeArea", "Cheshire"),
+    "Chester": ("City", "Chester"),
+    "Flintshire": ("AdministrativeArea", "Flintshire"),
+    "Liverpool": ("City", "Liverpool"),
+    "Wirral": ("Place", "Wirral_Peninsula"),
+    "Denbighshire": ("AdministrativeArea", "Denbighshire"),
+    "Wrexham": ("City", "Wrexham"),
+    "Ellesmere Port": ("City", "Ellesmere_Port"),
+    "Northwich": ("City", "Northwich"),
+    "Mold": ("City", "Mold,_Flintshire"),
+    "Rhyl": ("City", "Rhyl"),
+    "Prestatyn": ("City", "Prestatyn"),
+    "Buckley": ("City", "Buckley,_Flintshire"),
+    "Crewe": ("City", "Crewe"),
+    "Knutsford": ("City", "Knutsford"),
+    "Wilmslow": ("City", "Wilmslow"),
+    "North Wales": ("Place", "North_Wales"),
+    "Widnes": ("City", "Widnes"),
+    "Runcorn": ("City", "Runcorn"),
+    "Warrington": ("City", "Warrington"),
+}
+
+def place_entity(name):
+    t, article = PLACES.get(name, ("AdministrativeArea", None))
+    p = {"@type": t, "name": name}
+    if article:
+        p["sameAs"] = _WIKI + article
+    return p
+
 def service_schema(name, desc, url, area=None):
+    if not area:
+        names = ["Cheshire", "Flintshire", "Liverpool", "Wirral", "Denbighshire", "Wrexham"]
+    elif area == "Widnes & Runcorn":
+        names = ["Widnes", "Runcorn"]
+    else:
+        names = [area]
     s = {"@context": "https://schema.org", "@type": "Service",
          "@id": DOMAIN + url + "#service",
          "serviceType": name, "name": name, "description": desc,
          "url": DOMAIN + url,
          "provider": {"@id": DOMAIN + "/#business"},
-         "areaServed": [{"@type": "AdministrativeArea", "name": n} for n in
-                        (["Cheshire","Flintshire","Liverpool","Wirral","Denbighshire","Wrexham"] if not area else [area])]}
+         "areaServed": [place_entity(n) for n in names],
+         # Real published starting price (£600 inc. VAT); no rich result, describes the offer
+         "offers": {"@type": "Offer",
+                    "priceSpecification": {"@type": "PriceSpecification",
+                                           "minPrice": int(PRICE_FROM.lstrip("£")),
+                                           "priceCurrency": "GBP",
+                                           "valueAddedTaxIncluded": True}}}
     return s
 
 # ----------------------------------------------------------------- pages ---
@@ -582,7 +626,27 @@ def write(path, content):
     with open(full, "w", encoding="utf-8") as f:
         f.write(content)
 
+def webpage_schema(url, title, schema_blocks):
+    """WebPage node joining each page to the site, the business, its breadcrumb
+    and its main entity (Service or Article) by @id."""
+    types = {b.get("@type"): b for b in schema_blocks if isinstance(b, dict)}
+    n = {"@context": "https://schema.org", "@type": "WebPage",
+         "@id": DOMAIN + url + "#webpage", "url": DOMAIN + url,
+         "name": title, "inLanguage": "en-GB",
+         "isPartOf": {"@id": DOMAIN + "/#website"},
+         "about": {"@id": DOMAIN + "/#business"}}
+    if "BreadcrumbList" in types and types["BreadcrumbList"].get("@id"):
+        n["breadcrumb"] = {"@id": types["BreadcrumbList"]["@id"]}
+    main = types.get("Service") or types.get("Article")
+    if main and main.get("@id"):
+        n["mainEntity"] = {"@id": main["@id"]}
+    return n
+
 def page(url, title, meta, schema_blocks, body, active=""):
+    # Pages that already declare their own page type (e.g. AboutPage) keep it
+    if not any(isinstance(b, dict) and str(b.get("@type", "")).endswith("Page") and b.get("@type") != "FAQPage"
+               for b in schema_blocks):
+        schema_blocks = list(schema_blocks) + [webpage_schema(url, title, schema_blocks)]
     doc = head(title, meta, url, schema_blocks) + header_nav(active) + f'<main id="main">{body}</main>' + footer()
     write(url.rstrip("/") + "/index.html" if url != "/" else "/index.html", doc)
     return url
@@ -596,7 +660,7 @@ def homepage():
         with_form=True)
     body += f"""<section class="section"><div class="wrap wrap-narrow svc-detail">
 <h2>House clearances in Chester</h2>
-<p>{BIZ_NAME} is based in Hawarden, a short drive from Chester, so Chester house clearances are our most frequent work. We clear Victorian terraces in Hoole and Handbridge, flats inside the city walls and above the Rows, and family homes in Upton, Blacon, Boughton and Vicars Cross — across CH1, CH2, CH3 and CH4.</p>
+<p><strong>{BIZ_NAME} is a licensed, fully insured house clearance company based in Hawarden, near Chester, clearing homes across Cheshire, North Wales, Liverpool and the Wirral from {PRICE_FROM} including VAT.</strong> Chester house clearances are our most frequent work. We clear Victorian terraces in Hoole and Handbridge, flats inside the city walls and above the Rows, and family homes in Upton, Blacon, Boughton and Vicars Cross — across CH1, CH2, CH3 and CH4.</p>
 <p>Most of our Chester work is probate and bereavement clearances for families and local solicitors, landlord turnarounds, and downsizing moves. Clearances start at {PRICE_FROM} including VAT ({PRICE_FROM_NET}), with a fixed quote agreed before we start. Every job is carried out by our own insured team, and documented with a digital waste transfer note. See the <a href="{loc_url('house-clearance-chester')}">areas of Chester we cover</a> or read <a href="{guide_url('how-much-does-a-house-clearance-cost')}">how house clearance prices work</a>.</p>
 </div></section>"""
     body += trust_section()
@@ -867,7 +931,7 @@ def about_page():
 <h2>Who we work with</h2>
 <p>Alongside private households, HouseClear works directly with solicitors and probate professionals, letting agents and landlords, estate agents preparing properties for sale, and housing providers turning around void properties. We are used to being someone's contractor of record — supplying compliance documents up front, working to completion dates, and invoicing on account where needed.</p>
 <h2>Where we work</h2>
-<p>Our teams cover Chester, Ellesmere Port and Northwich across Cheshire; Mold, Buckley and Deeside in Flintshire; Rhyl, Prestatyn, Denbigh and Ruthin in Denbighshire; Wrexham and its villages; the whole of Liverpool; and the Wirral peninsula from Birkenhead to West Kirby. See our <a href="/areas/">areas page</a> for local details.</p>
+<p>Our teams cover <a href="/house-clearance-chester/">Chester</a>, Ellesmere Port and Northwich across Cheshire; Mold, Buckley and Deeside in Flintshire; Rhyl, Prestatyn, Denbigh and Ruthin in Denbighshire; Wrexham and its villages; the whole of Liverpool; and the Wirral peninsula from Birkenhead to West Kirby. See our <a href="/areas/">areas page</a> for local details.</p>
 </div></section>"""
     body += trust_section()
     body += testimonials_section(items=TESTIMONIALS[:6])
@@ -875,7 +939,10 @@ def about_page():
     body += cta_band("Want our licence and insurance details?", "Ask with your quote — we supply compliance documents to every client who wants them, before any work begins.")
     schemas = [
         {"@context": "https://schema.org", "@type": "AboutPage",
-         "name": "About HouseClear", "url": DOMAIN + "/about/",
+         "@id": DOMAIN + "/about/#webpage",
+         "name": "About HouseClear", "url": DOMAIN + "/about/", "inLanguage": "en-GB",
+         "isPartOf": {"@id": DOMAIN + "/#website"},
+         "breadcrumb": {"@id": DOMAIN + "/about/#breadcrumb"},
          "mainEntity": {"@id": DOMAIN + "/#business"}},
         dict({"@context": "https://schema.org"}, **author_schema()),
         breadcrumb_schema(trail)]
@@ -938,6 +1005,7 @@ def nice_date(d):
 
 def article_schema(g):
     return {"@context": "https://schema.org", "@type": "Article",
+            "@id": DOMAIN + guide_url(g["slug"]) + "#article",
             "headline": g["h1"], "description": g["meta"],
             "url": DOMAIN + guide_url(g["slug"]),
             "datePublished": g["date"], "dateModified": g.get("updated", g["date"]),
@@ -989,7 +1057,12 @@ def guide_pages():
         URLS.append(page(url, g["title"], g["meta"], schemas, body, active="guides"))
 
 def sitemap_and_robots():
-    urls = "".join(f"<url><loc>{DOMAIN}{u}</loc></url>" for u in URLS)
+    # lastmod only where the date is known to be accurate (guides carry their own
+    # published/updated dates); other pages omit it rather than show a build date
+    lastmod = {guide_url(g["slug"]): g.get("updated", g["date"]) for g in GUIDES}
+    urls = "".join(
+        f"<url><loc>{DOMAIN}{u}</loc>" + (f"<lastmod>{lastmod[u]}</lastmod>" if u in lastmod else "") + "</url>"
+        for u in URLS)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     ai_bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "CCBot", "meta-externalagent", "Claude-Web", "anthropic-ai", "Amazonbot", "Bytespider"]
     ai_rules = "\n\n".join(f"User-agent: {b}\nAllow: /" for b in ai_bots)
@@ -1012,6 +1085,10 @@ def assets():
     brand = os.path.join(os.path.dirname(__file__), "brand")
     for f in ["favicon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og-image.jpg", "hero.webp", "hero-mobile.webp"]:
         shutil.copy(os.path.join(brand, f), os.path.join(OUT, "assets", f))
+    # Self-hosted variable fonts (latin subsets, SIL Open Font License)
+    os.makedirs(os.path.join(OUT, "assets/fonts"), exist_ok=True)
+    for f in ["bricolage-grotesque-latin.woff2", "inter-latin.woff2"]:
+        shutil.copy(os.path.join(os.path.dirname(__file__), "fonts", f), os.path.join(OUT, "assets/fonts", f))
 
 if __name__ == "__main__":
     if os.path.exists(OUT): shutil.rmtree(OUT)
