@@ -108,7 +108,6 @@ def head(title, meta, canonical, schema_blocks):
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 {ga_snippet()}
-<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v={ASSET_VER['styles.css']}">
 {schemas}
 </head>
