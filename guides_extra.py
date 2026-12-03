@@ -209,14 +209,15 @@ EXTRA_GUIDES = [
 {
 "slug": "tenant-left-belongings-behind-landlord-guide",
 "cluster": "Specialist clearances",
-"title": "Tenant Left Belongings? A Landlord's Guide | HouseClear",
-"meta": "What landlords in England and Wales can do when a tenant leaves belongings behind: notices, waiting periods, records, and when a clearance can go ahead.",
+"title": "How Long Must a Landlord Keep a Tenant's Belongings? | HouseClear",
+"meta": "How long landlords in England and Wales must keep belongings a tenant leaves behind, what notice to give, what happens after an eviction, and when you can clear.",
 "h1": "What can a landlord do with belongings a tenant leaves behind?",
 "lead": "Items left in a rental still belong to the tenant. Here is the safe order of steps before anything is cleared.",
 "date": "2026-11-16",
+"updated": "2026-12-03",
 "body": [
 ("", [
- "<strong>A landlord cannot simply throw away belongings a tenant has left behind. The items still belong to the tenant, so the safe route is to confirm the tenancy has legally ended, record what is there, give written notice with a reasonable deadline to collect, and only then sell or clear what remains.</strong> This guide explains the general position for landlords in England and Wales. It is not legal advice, the rules differ between the two countries, and you should check your own situation with a solicitor or landlord association before disposing of anything.",
+ "<strong>A landlord cannot simply throw away belongings a tenant has left behind. The items still belong to the tenant, so the safe route is to confirm the tenancy has legally ended, record what is there, give written notice with a reasonable deadline to collect, and only then sell or clear what remains. In England there is no single fixed period, but landlord advisers commonly suggest a notice of 14 to 28 days. In Wales, four weeks applies where a contract ended under the abandonment procedure.</strong> This guide explains the general position for landlords in England and Wales. It is not legal advice, the rules differ between the two countries, and you should check your own situation with a solicitor or landlord association before disposing of anything.",
 ]),
 ("First, be sure the tenancy has ended", [
  "This is the step that causes the most serious problems. If the tenant has not formally given up the property and you have no possession order, the tenancy may still be running even if the place looks empty. Entering, changing the locks and clearing it in that situation can amount to unlawful eviction.",
@@ -247,6 +248,7 @@ EXTRA_GUIDES = [
 "faqs": [
  ("Can I throw away a tenant's belongings as soon as they move out?", "No. Items left behind still belong to the tenant. As a general rule you need to give written notice with a reasonable deadline to collect, and keep the items safe until it passes. Follow any clause in your tenancy agreement and take legal advice if you are unsure."),
  ("How long do I have to keep a tenant's belongings?", "In England there is no single fixed period for ordinary cases. The notice must give the tenant a fair chance to collect, and landlord advisers commonly suggest 14 to 28 days, or longer where money is owed and goods are to be sold. In Wales, four weeks applies where a contract ended under the abandonment procedure. Check the current rules for your situation."),
+ ("What happens to a tenant's belongings after an eviction?", "They still belong to the tenant, even after a possession order has been carried out. As a general rule the landlord should store them safely, write to the tenant with a reasonable deadline to collect, and only dispose of them once that deadline has passed. Take legal advice before clearing anything after an eviction."),
  ("Can I keep or sell the items to cover unpaid rent?", "You cannot simply keep a tenant's belongings because rent is owed. Selling uncollected goods is only possible after the correct notice, the notice period is longer where money is owed, and any proceeds beyond your reasonable costs belong to the tenant. Take legal advice before selling anything."),
  ("Can you clear a rental property that still has a tenant's things in it?", "Yes, once you confirm you are legally entitled to clear it. We remove everything in one visit, can collect keys from your agent, and provide a waste transfer note for your records. We cannot advise on whether your notice steps were sufficient."),
 ],
