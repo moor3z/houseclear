@@ -1,7 +1,8 @@
 # HouseClear — Netlify build configuration
 # Netlify's build image includes Python 3; build.py has no pip dependencies.
 [build]
-  command = "python3 build.py"
+  # check_site.py fails the deploy on broken links, bad schema and similar
+  command = "python3 build.py && python3 check_site.py"
   publish = "site"
 
 [[headers]]
