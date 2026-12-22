@@ -838,12 +838,14 @@ def location_pages():
         if l.get("county"):
             c = LOC[l["county"]]
             parent = f'<p class="parent-link">Part of our wider coverage of <a href="{loc_url(c["slug"])}">{esc(c["short"])}</a>.</p>'
-        extra = "".join(f"<h2>{esc(h)}</h2>" + "".join(f"<p>{p}</p>" for p in ps) for h, ps in l.get("sections", []))
+        extra = "".join(f"<h2>{esc(h)}</h2>" + "".join(p if p.startswith("<table") else f"<p>{p}</p>" for p in ps) for h, ps in l.get("sections", []))
+        postcodes = f'<p>Postcodes: {esc(l["postcodes"])}.</p>' if l.get("postcodes") else ""
         body += f"""<section class="section"><div class="wrap wrap-narrow svc-detail">
 {intro}
 {extra}
 <h2>Neighbourhoods and villages we cover</h2>
 <ul class="town-list">{towns}</ul>
+{postcodes}
 {parent}
 </div></section>"""
         body += services_grid(title=f"Clearance services {in_loc(l)}",

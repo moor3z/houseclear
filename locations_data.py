@@ -1,4 +1,6 @@
 # Unique localised copy for each location page. [[price]] is filled in from facts.py.
+# "sections" is local detail in raw HTML: council rules checked December 2026, so
+# re-check the linked pages about once a year.
 # "in_name" is used where "in <short name>" would read wrongly ("on the Wirral").
 from facts import fill
 
@@ -16,6 +18,13 @@ LOCATIONS = fill([
 "Cheshire's housing is as varied as any county in England, and our work reflects it: Georgian townhouses within Chester's city walls, substantial homes around Wilmslow, Alderley Edge and Knutsford, period cottages in Tarporley and Nantwich, railway-era terraces in Crewe, family estates in Warrington and Ellesmere Port, and farmhouses with outbuildings that hold generations of accumulation. We quote each property individually, because no two Cheshire clearances are alike.",
 "All waste is carried under our Environment Agency registration and disposed of at licensed facilities, with reusable furniture donated to charities across the county. You receive a digital waste transfer note and VAT invoice with every job.",
 "Most of our Cheshire house clearances fall into three groups: probate and bereavement clearances arranged by families and executors, often from a distance; landlord and letting-agent clearances between tenancies; and downsizing moves where only part of the contents needs to go. Quotes are fixed and come from photos, a phone video or a free visit, and we can collect and return keys through a solicitor or estate agent if you cannot be there. For local detail, see our pages for <a href=\"/house-clearance-chester/\">Chester</a>, <a href=\"/house-clearance-warrington/\">Warrington</a>, <a href=\"/house-clearance-crewe/\">Crewe</a>, <a href=\"/house-clearance-knutsford/\">Knutsford</a> and <a href=\"/house-clearance-wilmslow/\">Wilmslow</a>."
+],
+"sections": [
+("Which council covers the property?", [
+  "Cheshire is one county but four councils, and each has its own tips and rules. It matters if you plan to take some things yourself, because these centres are meant for the council's own residents.",
+  "<table class=\"price-table area-table\"><thead><tr><th scope=\"col\">Council</th><th scope=\"col\">Towns and recycling centres</th></tr></thead><tbody><tr><th scope=\"row\"><a href=\"https://www.cheshirewestandchester.gov.uk/residents/waste-and-recycling/find-a-recycling-centre\" rel=\"noopener\">Cheshire West and Chester</a></th><td>Chester, Ellesmere Port, Northwich, Winsford, Frodsham, Neston and Tattenhall, with a centre in each. Vehicles must be registered first.</td></tr><tr><th scope=\"row\"><a href=\"https://www.cheshireeast.gov.uk/waste_and_recycling/using-household-waste-recycling-centres\" rel=\"noopener\">Cheshire East</a></th><td>Crewe, Macclesfield, Knutsford and Alsager have centres. Wilmslow, Congleton, Nantwich and Sandbach do not.</td></tr><tr><th scope=\"row\"><a href=\"https://www.warrington.gov.uk/apply-community-recycling-centre-permit\" rel=\"noopener\">Warrington</a></th><td>Gatewarth and Woolston. Stockton Heath closes for good on 31 January 2027. Van permits are issued for Gatewarth only.</td></tr><tr><th scope=\"row\"><a href=\"https://www.halton.gov.uk/bins-and-recycling/household-waste-recycling-centres-hwrcs\" rel=\"noopener\">Halton</a></th><td>Johnsons Lane in Widnes and Picow Farm Road in Runcorn. Van visits must be arranged in advance.</td></tr></tbody></table>",
+  "They are for household waste you bring yourself, not waste you have paid someone to remove. A clearance company has to use licensed commercial sites instead, so be wary of anyone who says they will just run it to the local tip.",
+]),
 ],
 "towns": ["Alderley Edge", "Chester", "Congleton", "Crewe", "Ellesmere Port", "Frodsham", "Helsby", "Knutsford", "Lymm", "Macclesfield", "Malpas", "Nantwich", "Neston", "Northwich", "Poynton", "Runcorn", "Sandbach", "Tarporley", "Tattenhall", "Warrington", "Widnes", "Wilmslow", "Winsford"],
 "faqs": [
@@ -39,6 +48,16 @@ LOCATIONS = fill([
 "From Victorian terraces in Hoole and Handbridge to apartments inside the city walls and family homes in Upton, Vicars Cross and Blacon, HouseClear clears properties across every part of Chester — quickly, respectfully and with full compliance paperwork.",
 "Chester's older housing brings its own challenges: narrow terraced streets with on-street parking, steep staircases, and city-centre flats above the Rows where access needs planning. We handle these details before we arrive, so the day itself runs smoothly and your neighbours barely notice.",
 "Much of our Chester work comes through estate agents, solicitors and word of mouth: probate and bereavement clearances, landlord turnarounds around the university, and downsizing moves. We are used to working to a completion date, coordinating keys through agents and addressing invoices to an estate. Good furniture is donated to charities in and around the city, and everything else is recycled or disposed of at licensed facilities with a digital waste transfer note provided."
+],
+"postcodes": "CH1, CH2, CH3 and CH4",
+"sections": [
+("Clearing a flat above the Rows or inside the walls", [
+  "The Rows are Chester's two-tier medieval galleries, and homes above them are usually reached by a flight of stone steps rather than a front door on the street. The main shopping streets are also pedestrianised: <a href=\"https://www.cheshirewestandchester.gov.uk/residents/transport-and-roads/parking-and-permits/dispensation-permits-and-chest\" rel=\"noopener\">vehicles can normally drive in only before 10.30am or after 4.30pm</a>. For a city-centre flat, that means loading early or carrying items to a van outside the zone, so tell us the street when you ask for a quote.",
+]),
+("If you want to do some of it yourself", [
+  "Chester's household recycling centre is on Bumper's Lane, CH1 4LT, and it takes sofas and armchairs, which some of the smaller Cheshire sites do not. <a href=\"https://www.cheshirewestandchester.gov.uk/residents/waste-and-recycling/find-a-recycling-centre/introducing-a-new-registration-system\" rel=\"noopener\">Register your vehicle online</a> before your first trip. Each household gets up to 30 visits in 12 months.",
+  "Saltney is the exception. It sits on the border, so a house there may come under Flintshire Council, whose residents cannot use the Chester site.",
+]),
 ],
 "towns": ["Hoole", "Handbridge", "Upton", "Blacon", "Boughton", "Vicars Cross", "Saltney", "Christleton", "Waverton", "Mollington"],
 "faqs": [
@@ -64,6 +83,16 @@ LOCATIONS = fill([
 "Flintshire's mix of housing keeps our work varied: terraced rows in the Deeside towns, semi-detached family homes in <a href=\"/house-clearance-buckley/\">Buckley</a> and <a href=\"/house-clearance-mold/\">Mold</a>, rural cottages and smallholdings towards Cilcain and Nannerch where outbuildings and barns often need clearing alongside the house. We are as comfortable with a farm clearance as a two-bed terrace.",
 "Flintshire is home turf for us, so we can usually visit to quote within a day or two. Good furniture is rehomed through charities in the county wherever possible, and every clearance comes with a digital waste transfer note and VAT invoice."
 ],
+"postcodes": "CH4 to CH8",
+"sections": [
+("What Flintshire's recycling centres will and won't take", [
+  "<a href=\"https://www.flintshire.gov.uk/hrc\" rel=\"noopener\">Flintshire has five household recycling centres</a>: Sandycroft, Buckley, Mold (Nercwys), Oakenholt and Greenfield. They suit a few car loads, but a full house runs into their limits quickly. Black bags must be sorted before you arrive, mattresses are one per booking with three bookings a year, and a van may need a permit.",
+  "They also turn away waste from landlords clearing a rental property, and anything you have paid someone to dispose of. That is why a clearance company working in Flintshire has to use licensed commercial sites.",
+]),
+("Deeside, the coast and the hills", [
+  "Our base in Hawarden is within a few miles of Queensferry, Shotton, Connah's Quay and Broughton. <a href=\"/house-clearance-buckley/\">Buckley</a> and <a href=\"/house-clearance-mold/\">Mold</a> are a short drive inland, and Flint, Holywell and Mostyn follow the A548 along the estuary. Up towards Halkyn, Nannerch and Cilcain the roads narrow, so a photo of the lane and gateway helps us send the right vehicle.",
+]),
+],
 "towns": ["Mold", "Buckley", "Flint", "Connah's Quay", "Shotton", "Queensferry", "Hawarden", "Holywell", "Mostyn", "Caerwys", "Northop", "Saltney Ferry"],
 "faqs": [
 ("Do you cover rural properties in Flintshire?", "Yes — cottages, smallholdings and farms across the county, including outbuildings, barns and yards. Mention any access constraints (narrow lanes, gates, soft ground) when you enquire and we will plan accordingly."),
@@ -86,6 +115,15 @@ LOCATIONS = fill([
 "HouseClear carries out house, flat and estate clearances across the whole of Liverpool — the terraced streets of Anfield, Walton and Wavertree, larger homes in Allerton, Woolton, Aigburth and Childwall, and apartments in the city centre and along the waterfront.",
 "Liverpool clearances often mean tight terraced streets, permit parking, and city-centre blocks with service lifts and concierge rules — details we plan before arrival so the day runs without drama. Our team clears quickly, protects communal areas, and keeps neighbours and building managers on side.",
 "We work extensively with Liverpool landlords, letting agents and solicitors: end of tenancy clearances worked around relet dates, probate clearances handled sensitively and documented properly, and flat clearances on any floor of any block. Every load travels under our waste carrier licence with a digital waste transfer note provided."
+],
+"postcodes": "L1 to L19, L24, L25 and L27",
+"sections": [
+("Parking for a clearance in Liverpool", [
+  "Parking decides how a Liverpool clearance is planned. <a href=\"https://liverpool.gov.uk/parking-roads-and-travel/find-parking/controlled-parking-zones\" rel=\"noopener\">The council says there is no free parking in the city centre between 7am and 11pm</a>. Around the football grounds in Anfield and Walton, the residents' zone is permit holders only from 10am to midnight between 1 August and 30 June. If the house is in either zone, tell us what the signs on the street say and whether there is a visitor permit we can use.",
+]),
+("Using the city's tips yourself", [
+  "Liverpool has two household recycling centres: Otterspool on Jericho Lane, L17, and Old Swan on Cheadle Avenue, L13. Cars can turn up, but <a href=\"https://merseysidewda.gov.uk/find-a-local-recycling-centre\" rel=\"noopener\">vans need a booking</a> and are limited to 12 visits a year. They only take householders' own rubbish, so waste from a business is turned away.",
+]),
 ],
 "towns": ["Aigburth", "Allerton", "Anfield", "Childwall", "City Centre", "Croxteth", "Everton", "Garston", "Kensington", "Mossley Hill", "Toxteth", "Walton", "Wavertree", "West Derby", "Woolton"],
 "faqs": [
@@ -111,6 +149,16 @@ LOCATIONS = fill([
 "The Wirral's housing runs from dense Victorian terraces around Birkenhead to substantial detached homes in Caldy and Heswall, with everything between — and our clearances here are just as varied. Downsizing moves along the Dee coast, probate clearances instructed by solicitors around Hamilton Square in Birkenhead, landlord turnarounds in Wallasey and Rock Ferry: it is all regular work for our team.",
 "Being positioned between Chester and Liverpool, the Wirral is easy for us to reach at short notice. Quotes are usually same-day from photos, and reusable furniture from Wirral clearances is donated through charities on the peninsula wherever possible."
 ],
+"postcodes": "CH41 to CH49 and CH60 to CH63",
+"sections": [
+("Port Sunlight and other listed homes", [
+  "Port Sunlight was built from 1888 for workers at the Lever Brothers soap factory, and it has around 900 Grade II listed buildings. In a listed cottage, original fireplaces, panelling and built-in cupboards are normally part of the listing, so they stay put unless Wirral Council has given consent. We clear the loose contents and leave the fixtures alone. The same goes for listed terraces around Hamilton Square.",
+]),
+("Tips on the peninsula", [
+  "The Wirral has three household recycling centres: Bidston, Clatterbridge and West Kirby. Vans of any size <a href=\"https://merseysidewda.gov.uk/find-a-local-recycling-centre\" rel=\"noopener\">must be booked online</a>, with up to 12 visits a year.",
+  "Neston, Parkgate and Willaston are on the peninsula but belong to Cheshire West and Chester, so residents there use <a href=\"https://www.cheshirewestandchester.gov.uk/residents/waste-and-recycling/find-a-recycling-centre\" rel=\"noopener\">that council's site in Neston</a> and have to register their vehicle first. We cover both sides of that line.",
+]),
+],
 "towns": ["Birkenhead", "Wallasey", "Bebington", "Prenton", "Rock Ferry", "Moreton", "Upton", "Greasby", "Heswall", "West Kirby", "Hoylake", "Bromborough", "Eastham", "New Brighton"],
 "faqs": [
 ("Do you cover the whole Wirral peninsula?", "Yes — every Wirral postcode, CH41 to CH49 and CH60 to CH63, from New Brighton round to Eastham and across to West Kirby. Nowhere on the peninsula is out of range for a same-week booking."),
@@ -133,6 +181,16 @@ LOCATIONS = fill([
 "HouseClear covers the whole of Denbighshire, from the coast at Rhyl and Prestatyn through St Asaph and the Vale of Clwyd to Denbigh, Ruthin, Llangollen and Corwen in the south of the county.",
 "It is a county of contrasts, and our work reflects that: retirement bungalows and seafront flats along the coast, stone cottages and farmhouses in the Vale, and everything from holiday lets to hoarded properties in between. Rural access, long drives and outbuildings are all familiar territory for our team.",
 "Every Denbighshire clearance is carried out under our Natural Resources Wales waste carrier registration with a digital waste transfer note provided, and clean, usable furniture is offered to charities in North Wales first — so what can be reused locally, is."
+],
+"postcodes": "LL15 to LL21",
+"sections": [
+("A long county from coast to Dee Valley", [
+  "Rhyl and Corwen are both in Denbighshire but around 30 miles apart, so the postcode makes a real difference to planning. The coast (LL18 and LL19) and St Asaph (LL17) are close to the A55. Denbigh (LL16) and Ruthin (LL15) are further up the Vale of Clwyd, and Llangollen (LL20) and Corwen (LL21) are on the A5 in the south. For farms and hillside cottages, send a photo of the track and any gate along with the rooms.",
+]),
+("Recycling parks and who can use them", [
+  "<a href=\"https://www.sirddinbych.gov.uk/en/bins-and-recycling/waste-parks/recycling-and-waste-disposal.aspx\" rel=\"noopener\">The council's recycling parks</a> are at Rhyl, Denbigh and Ruthin. You need to book, bring proof that you live in Denbighshire or Conwy, and have a permit for most vans. The proof of address is the difficult part if you are clearing a parent's home and live outside the county.",
+  "Dee Valley residents also have a pop-up service at Green Lane car park in Corwen, on the first and third Saturday mornings of the month.",
+]),
 ],
 "towns": ["Rhyl", "Prestatyn", "Denbigh", "Ruthin", "St Asaph", "Rhuddlan", "Dyserth", "Bodelwyddan", "Llangollen", "Corwen", "Llanrhaeadr"],
 "faqs": [
@@ -158,6 +216,18 @@ LOCATIONS = fill([
 "Wrexham's housing stock is rooted in its industrial past: rows of solid terraces in the former mining villages, inter-war semis around the city, and newer estates on its edges. Terraced clearances with rear-lane access and on-street parking are everyday work for us, as are larger family homes in Gresford and Rossett.",
 "Wrexham is about half an hour from our Deeside base, so quoting visits are easy to arrange. Landlord turnarounds, probate and bereavement clearances, and single-room clear-outs are all handled with the same care, and every job includes a digital waste transfer note valid for work in Wales."
 ],
+"postcodes": "LL11, LL12, LL13 and LL14",
+"sections": [
+("Where Wrexham residents can take things", [
+  "<a href=\"https://wrexham.gov.uk/service/other-ways-recycle-wrexham/household-recycling-centre\" rel=\"noopener\">Wrexham has three household recycling centres</a>: Bryn Lane on the industrial estate, The Lodge at Brymbo, and Plas Madoc. Bryn Lane is open until 8pm all year, while the other two close at 4pm in winter. Bring proof of address. If you have good items to pass on, Bryn Lane also has a reuse shop run by Nightingale House Hospice.",
+]),
+("\"Man with a van\" adverts", [
+  "<a href=\"https://news.wrexham.gov.uk/man-and-a-van-where-are-they-disposing-of-your-rubbish\" rel=\"noopener\">Wrexham Council warns residents</a> that man-and-van firms are not allowed to use its recycling centres. They must pay to use a licensed site, so a very low price is a reason to ask where the load is going. Our <a href=\"/guides/how-to-check-a-waste-carrier-licence/\">guide to checking a waste carrier licence</a> shows how to look a company up.",
+]),
+("Villages with their own quirks", [
+  "Rhosllanerchrugog, Coedpoeth and Brymbo grew up on hillsides around coal and iron, so it is worth telling us about steps to the front door or a narrow lane behind. Gresford, Rossett and Marford are flatter, with driveways and larger gardens, so sheds and garages often add more to the load than the house does.",
+]),
+],
 "towns": ["Rhosllanerchrugog", "Coedpoeth", "Gwersyllt", "Gresford", "Rossett", "Ruabon", "Cefn Mawr", "Chirk", "Marchwiel", "Llay", "Brymbo", "Acton"],
 "faqs": [
 ("Which villages around Wrexham do you cover?", "All of them — from Llay and Gresford in the north to Ruabon, Cefn Mawr and Chirk in the south, and west into Coedpoeth and Brymbo. If you can see Wrexham on a signpost, we cover you."),
@@ -182,6 +252,15 @@ LOCATIONS = fill([
 "Much of the town's housing dates from its industrial growth: solid terraces near the old docks, extensive post-war family housing, and modern estates towards the M53. It is practical housing, and clearances here are usually practical jobs — landlord turnarounds, probate clearances, downsizing moves and garage clear-outs — that we complete quickly and tidily.",
 "Sitting between Chester and the Wirral, Ellesmere Port is right in the middle of our patch. Same-week booking is standard, quotes from photos usually come back the same day, and every clearance is documented with a digital waste transfer note."
 ],
+"postcodes": "CH65 and CH66",
+"sections": [
+("Old villages, canal port and new estates", [
+  "Ellesmere Port grew where the Shropshire Union Canal meets the Manchester Ship Canal, and swallowed up older villages as it spread. Great Sutton, Little Sutton and Whitby have many bungalows and semis with drives, where the garage and loft are often as full as the house. Nearer the centre, terraces open straight onto the street, so we need to know where a van can stop.",
+]),
+("The Garth Road recycling centre", [
+  "<a href=\"https://www.cheshirewestandchester.gov.uk/residents/waste-and-recycling/find-a-recycling-centre/ellesmere-port-recycling-centre\" rel=\"noopener\">The town's household recycling centre</a> is on Garth Road, CH65 4LB. It is one of only three in Cheshire West that take sofas and armchairs. It also has a reuse shop. You need to register your vehicle first, and paid-for clearances cannot use it.",
+]),
+],
 "towns": ["Whitby", "Great Sutton", "Little Sutton", "Hooton", "Overpool", "Rossmore", "Wolverham", "Elton", "Ince", "Capenhurst", "Ledsham"],
 "faqs": [
 ("How quickly can you clear a house in Ellesmere Port?", "Usually within a few days of your enquiry — the town sits in the centre of our coverage area, so it is one of the easiest places for us to reach at short notice."),
@@ -204,6 +283,15 @@ LOCATIONS = fill([
 "HouseClear provides house clearances across Northwich and mid-Cheshire — the town itself plus Hartford, Davenham, Barnton, Weaverham, Rudheath, Lostock Gralam, Comberbach and the villages along the Weaver and the Trent & Mersey canal.",
 "Northwich offers everything from period cottages and townhouses near the centre to comfortable family homes in Hartford and Davenham and newer developments on the town's growing edges. Downsizing and probate clearances make up much of our work here, alongside pre-sale clear-outs for movers and landlords.",
 "Every clearance is priced individually and documented properly — digital waste transfer note, VAT invoice — with good furniture donated through mid-Cheshire charities wherever it can be reused."
+],
+"postcodes": "CW8 and CW9",
+"sections": [
+("Getting rid of a sofa in Northwich", [
+  "This catches people out: <a href=\"https://www.cheshirewestandchester.gov.uk/residents/waste-and-recycling/find-a-recycling-centre/northwich-recycling-centre\" rel=\"noopener\">the Northwich recycling centre no longer takes sofas</a>, armchairs, padded dining chairs or beanbags. The nearest Cheshire West site that does is Winsford. If a sofa is the only thing in your way, our <a href=\"/services/partial-house-clearance/\">part clearance service</a> covers single items from [[item]] including VAT.",
+]),
+("A town built on salt", [
+  "Salt mining left the ground under Northwich unstable, which is why many of the black-and-white buildings in the centre were built on timber frames that could be jacked up. Flats and rooms over those shops can have narrow, uneven stairs, so photos of the staircase help us quote. Winnington, Castle and Barnton have older workers' terraces, while Hartford, Davenham and Kingsmead mostly have driveways and garages.",
+]),
 ],
 "towns": ["Hartford", "Davenham", "Barnton", "Weaverham", "Rudheath", "Lostock Gralam", "Comberbach", "Moulton", "Cuddington", "Anderton", "Wincham"],
 "faqs": [
@@ -229,6 +317,18 @@ LOCATIONS = fill([
 "As Flintshire's county town, Mold mixes period townhouses and terraces around the High Street with family homes in Bryn Coch and Mynydd Isa and rural cottages in the hills towards Loggerheads. Our clearances here range from tidy downsizing moves to full probate clearances of homes lived in for fifty years.",
 "Mold is only a short run from our base, so visits to quote are easy and short-notice bookings are realistic. All work is carried out under our Natural Resources Wales waste carrier registration, with digital waste transfer notes provided, and usable furniture donated through local North Wales charities."
 ],
+"postcodes": "CH7",
+"sections": [
+("Avoid market days in the town centre", [
+  "<a href=\"https://www.flintshire.gov.uk/en/LeisureAndTourism/Tourism/Mold-Market.aspx\" rel=\"noopener\">Mold's street market</a> fills the High Street and Daniel Owen Square every Wednesday and Saturday. If you are clearing a flat or house near the centre, choose another day, as there is nowhere to load beside the stalls. Streets further out should be fine on any day.",
+]),
+("Up into the hills", [
+  "West of the town the land climbs quickly towards Loggerheads, Cilcain and Moel Famau. Homes there often have a long drive, a shared track or outbuildings that have collected decades of tools and timber. Include the sheds and the approach in your photos or video.",
+]),
+("Mold's recycling centre", [
+  "The local site is at Nercwys, just south of the town. It is for <a href=\"https://www.flintshire.gov.uk/hrc\" rel=\"noopener\">Flintshire residents only</a>, mattresses must be booked, and landlords clearing a rental property cannot use it.",
+]),
+],
 "towns": ["Mynydd Isa", "New Brighton", "Sychdyn", "Northop", "Northop Hall", "Gwernaffield", "Cilcain", "Rhydymwyn", "Nercwys", "Leeswood", "Treuddyn"],
 "faqs": [
 ("Do you cover the villages around Mold?", "Yes — Mynydd Isa, Sychdyn, Northop, Gwernaffield, Cilcain, Leeswood, Treuddyn and the rest. Rural properties with outbuildings are welcome; mention access and we will plan for it."),
@@ -253,6 +353,15 @@ LOCATIONS = fill([
 "Rhyl's housing brings distinctive work: large Victorian properties converted into flats and HMOs, retirement bungalows and sheltered schemes, and classic seaside terraces. Landlord clearances are a big part of our workload here — abandoned belongings removed, flats cleared ready for reletting, and full compliance paperwork supplied for agents' files.",
 "We also handle many bereavement and probate clearances in Rhyl for families who live further away, managing keys, photos and completion entirely remotely when needed. Every job travels under our Welsh-valid waste carrier registration with a digital waste transfer note provided."
 ],
+"postcodes": "LL18",
+"sections": [
+("Flats, HMOs and shared stairs", [
+  "Many of the tall Victorian houses near the promenade were built as guest houses and later split into flats. A top-floor flat can mean three or four flights of shared stairs and no lift, which affects the price more than the number of rooms. When you ask for a quote, tell us the floor, whether other tenants use the stairs, and where the bins and meters are so we keep them clear.",
+]),
+("Marsh Road recycling park", [
+  "<a href=\"https://www.sirddinbych.gov.uk/en/bins-and-recycling/waste-parks/recycling-and-waste-disposal.aspx\" rel=\"noopener\">Rhyl's recycling park</a> is on Marsh Road, and it has a reuse shop for things too good to throw away. You need to book and show proof that you live in Denbighshire or Conwy, so it is hard to use if you have inherited a flat here but live further away.",
+]),
+],
 "towns": ["Rhyl town centre", "The seafront", "Ty Newydd", "Rhuddlan", "Kinmel Bay", "Bodelwyddan", "Dyserth", "St Asaph"],
 "faqs": [
 ("Do you clear flats and HMOs in Rhyl?", "Yes, constantly. Converted flats and HMOs are a big part of Rhyl's housing, and we are used to shared entrances, upper floors and coordinating with agents over keys and access."),
@@ -276,6 +385,15 @@ LOCATIONS = fill([
 "HouseClear provides house clearances throughout Prestatyn — from the seafront and Ffrith Beach up through the town centre to the hillside streets below the Clwydian range, plus Meliden, Gwaenysgor and along the coast to Gronant and Talacre.",
 "Prestatyn is one of our regular stops on the North Wales coast. It is a favourite retirement spot, and much of our work here reflects that: bungalow clearances for families dealing with probate or a move into care, downsizing moves where only part of the contents needs to go, and sheltered-scheme flats cleared with scheme managers' access rules respected.",
 "Families often manage these clearances from a distance, and we make that easy — keys collected locally, photos shared as we work, keepsakes set aside, and the property left swept and secured. Usable furniture is donated through North Wales charities, and every clearance is documented with a digital waste transfer note."
+],
+"postcodes": "LL19",
+"sections": [
+("Bungalows below, steep streets above", [
+  "Prestatyn is where the Offa's Dyke Path meets the sea, and the town climbs from flat coastal estates to steep roads under the hillside. Bungalows near the beach are usually the simplest clearances we could ask for: one floor, a drive and a garage. Homes up towards Gwaenysgor can have stepped gardens or no parking outside, which is worth showing in your photos.",
+]),
+("Two councils on one stretch of coast", [
+  "Prestatyn and Meliden are in Denbighshire, but Gronant and Talacre are over the line in Flintshire. The town has no recycling centre of its own. Prestatyn residents <a href=\"https://www.sirddinbych.gov.uk/en/bins-and-recycling/waste-parks/recycling-and-waste-disposal.aspx\" rel=\"noopener\">book a slot at Rhyl</a>, while Gronant and Talacre residents use <a href=\"https://www.flintshire.gov.uk/hrc\" rel=\"noopener\">Flintshire's site at Greenfield</a>. Each site is for its own council's residents. For a chalet or caravan at Talacre, ask the site office about vehicle access before you book us.",
+]),
 ],
 "towns": ["Meliden", "Gwaenysgor", "Gronant", "Talacre", "Ffrith Beach", "Dyserth", "Rhuddlan"],
 "faqs": [
@@ -302,6 +420,15 @@ LOCATIONS = fill([
 "Much of our Buckley work is family-led: probate and bereavement clearances handled patiently, downsizing moves where only part of the contents is going, and clearing a parent's home ready for sale or rent. Keepsakes, documents and photographs are set aside as we work, and the property is left swept and secure.",
 "Buckley house clearances run under the same full compliance as all our work in Wales — Natural Resources Wales waste carrier registration, reusable furniture donated through Flintshire and Deeside charities, recyclables recovered, and a digital waste transfer note and VAT invoice provided on completion."
 ],
+"postcodes": "CH7",
+"sections": [
+("A town built on clay", [
+  "Buckley was known for its potteries and brickworks, and old homes here can still have Buckley ware in the pantry or shed. Those plain brown-glazed pots and bread crocks are easy to mistake for rubbish. If you are sorting a relative's house, put them to one side and ask before throwing them out.",
+]),
+("Buckley's own recycling centre", [
+  "Buckley has <a href=\"https://www.flintshire.gov.uk/hrc\" rel=\"noopener\">one of Flintshire's five recycling centres</a>, and it is one of only two in the county that accept asbestos, by paid booking on weekdays. That is useful to know for older garages and sheds, because asbestos cannot go in with a normal clearance. If you suspect a roof or panel contains it, leave it alone and tell us when you ask for a quote.",
+]),
+],
 "towns": ["Mynydd Isa", "Drury", "Burntwood", "Alltami", "New Brighton", "Ewloe", "Penymynydd", "Buckley Mountain", "Bistre", "Lane End"],
 "faqs": [
 ("Which areas around Buckley do you cover?", "All of them — Mynydd Isa, Drury, Burntwood, Alltami, New Brighton, Ewloe, Penymynydd and the surrounding lanes. Being based in Deeside, the whole Buckley area is minutes away for us."),
@@ -321,17 +448,26 @@ LOCATIONS = fill([
 "meta": "House clearance in Crewe — railway terraces, family homes & estates, plus Nantwich, Sandbach & Haslington. Licensed, insured, free quotes.",
 "h1": "House Clearance in Crewe",
 "intro": [
-"HouseClear carries out house clearances across Crewe and south Cheshire — the town itself plus Haslington, Wistaston, Willaston, Shavington and across to Nantwich and Sandbach. Full house clearances, part clearances, probate work and landlord turnarounds are all everyday jobs for our team.",
-"Crewe grew around its railway works, and the housing shows it: streets of solid Victorian terraces built for railway workers, inter-war semis, and newer estates on the town's edges as regeneration continues. Terraced clearances here often mean on-street parking and narrow hallways — details we plan before arrival so the day runs smoothly for you and your neighbours.",
-"We take on the full range of Crewe house clearances: probate and bereavement clearances handled patiently and documented for the estate, end of tenancy clearances for the town's many landlords and letting agents, and downsizing moves where only part of the contents needs to go. Documents, photographs and valuables are always set aside for the family.",
-"Every Crewe clearance travels under our Environment Agency waste carrier registration, with reusable furniture donated or rehomed rather than scrapped, recyclables recovered at licensed facilities, and a digital waste transfer note and VAT invoice provided on completion. Quotes are free, fixed and usually same-day from photos."
+"HouseClear carries out house clearances across Crewe and south Cheshire — the town itself plus Haslington, Wistaston, Willaston, Shavington and across to Nantwich and Sandbach.",
+"Crewe grew around its railway works, and the housing shows it: streets of solid Victorian terraces built for railway workers, inter-war semis, and newer estates on the town's edges as regeneration continues.",
+"We work for families clearing a parent's home after a move into care, landlords with a house to relet, and executors selling a property in Crewe, Nantwich or Sandbach. We set aside paperwork, photographs and anything valuable, take good furniture to charities where we can, and email a waste transfer note when the work is done."
+],
+"postcodes": "CW1 and CW2, plus Nantwich (CW5), Middlewich (CW10) and Sandbach (CW11)",
+"sections": [
+("Clearing an empty house and the van permit problem", [
+  "Crewe's recycling centre is on Pyms Lane, CW1 3PJ. Cars are straightforward, but <a href=\"https://www.cheshireeast.gov.uk/waste_and_recycling/using-household-waste-recycling-centres/household-waste-permit-scheme.aspx\" rel=\"noopener\">a van needs a Cheshire East permit</a>, and the permit holder has to live at the address the waste comes from. That rules out most people emptying a late parent's home. Landlords' waste from rental properties is not accepted either.",
+  "Middlewich has lost its recycling centre and Nantwich and Sandbach do not have one, so Crewe and Alsager now serve the whole of south Cheshire.",
+]),
+("Railway terraces, Nantwich cottages and new estates", [
+  "The railway works shaped Crewe, and its oldest streets are tight grids of terraces with a yard and alley behind. It is sometimes easier to bring items out the back way. Nantwich is very different, with timber-framed cottages where stairs turn sharply and large wardrobes may have to be taken apart. In Leighton, Wistaston and Shavington, a drive and a garage are the norm.",
+]),
 ],
 "towns": ["Haslington", "Wistaston", "Willaston", "Shavington", "Sydney", "Coppenhall", "Leighton", "Nantwich", "Sandbach", "Middlewich"],
 "faqs": [
-("Which areas around Crewe do you cover?", "The whole of south Cheshire — Haslington, Wistaston, Willaston, Shavington, Coppenhall and out to Nantwich, Sandbach and Middlewich. If you are anywhere in the Crewe area, we cover you."),
-("Can you clear terraced houses in Crewe with on-street parking?", "Yes — a large share of Crewe's housing is Victorian terraces, and we clear them constantly. We plan parking and loading before the day, protect narrow hallways and staircases as we work, and keep disruption to your street to a minimum."),
-("Do you work with Crewe landlords and letting agents?", "Regularly — end of tenancy clearances with fast turnarounds, abandoned-items clearances documented properly, and keys collected from agents where that is easier. Every job comes with the waste paperwork your records need."),
-("Can you handle a probate clearance in Crewe?", "Yes — probate and bereavement clearances are handled patiently, with documents and valuables set aside for the executor and invoices addressed to the estate where the solicitor prefers. We can work to a completion date if the property is being sold."),
+("Which areas around Crewe do you cover?", "All of Crewe, including Coppenhall, Sydney, Leighton and the West End, and the surrounding villages of Haslington, Wistaston, Willaston and Shavington. We also cover Nantwich, Sandbach and Middlewich."),
+("Can you use the back alley to clear a Crewe terrace?", "Often, yes, and it can be the better route because it keeps the front pavement free. Send a photo of the alley and the yard gate with your room photos so we can check the width and whether it is gated."),
+("My tenant has left things in a Crewe rental. What happens next?", "The items still belong to the tenant, so you normally need to give notice before anything is cleared. Once that has run out, we can collect keys from your agent, clear the house and send the waste transfer note a landlord has to keep for two years."),
+("Can you empty a house in Crewe before it is sold?", "Yes. Give us the completion date when you enquire. Most clearances are booked 2 to 3 days after you accept the quote, and we can return the keys to your solicitor or estate agent afterwards."),
 ("How much do house clearances in Crewe cost?", "House clearances in Crewe start at [[price]]. Larger or fuller properties are priced by volume, access and any items needing special handling, and contents with resale value are offset against the price. Send photos for a fixed quote, usually the same day.")
 ],
 "related_locations": ["house-clearance-cheshire", "house-clearance-northwich", "house-clearance-chester"]
@@ -349,6 +485,18 @@ LOCATIONS = fill([
 "Knutsford's historic centre brings its own practicalities: narrow streets around King Street and Princess Street, limited parking, and period cottages with tight staircases and low doorways. We plan access and loading before the day, protect original features as we work, and keep the clearance as low-key as you want it to be.",
 "Much of our Knutsford work is probate, estate and downsizing clearances in well-furnished homes — and that is exactly where our resale offset matters most. Quality furniture, antiques and household contents are valued honestly and credited against the clearance price, itemised on your paperwork, which can make a substantial difference to what an estate actually pays. Documents, photographs and keepsakes are always set aside for the family.",
 "Knutsford house clearances are fully insured and documented like all our Cheshire work: Environment Agency waste carrier registration, reusable furniture donated where it is not being resold, recyclables recovered, and a digital waste transfer note and VAT invoice provided on completion — with invoices addressed to the estate where solicitors prefer."
+],
+"postcodes": "WA16",
+"sections": [
+("Listed cottages: what can and can't be removed", [
+  "The centre of Knutsford has many listed buildings, especially along King Street and Princess Street. If the house is listed, features such as fireplaces, panelling, old doors and built-in dressers are usually protected too, and taking them out without listed building consent is an offence. Cheshire East Council can tell you what is covered. We remove the loose contents and leave fixtures in place unless you can show us the consent.",
+]),
+("Loading on narrow streets", [
+  "There is little room to stop in the town centre, and many older houses open straight onto the pavement. An early start works best. Out at Mobberley, Plumley and Lower Peover the question is more often the gateway or drive, so include it in your photos.",
+]),
+("The Shaw Heath recycling centre", [
+  "Knutsford still has its own centre, off Mobberley Road at Shaw Heath. <a href=\"https://www.cheshireeast.gov.uk/waste_and_recycling/using-household-waste-recycling-centres\" rel=\"noopener\">Cheshire East runs four</a>, and vans and larger trailers need a permit.",
+]),
 ],
 "towns": ["Mobberley", "Plumley", "Lower Peover", "Mere", "Tabley", "Ollerton", "Toft", "Bexton", "Cross Town", "High Legh"],
 "faqs": [
@@ -374,6 +522,18 @@ LOCATIONS = fill([
 "Well-furnished homes are where honest contents valuation matters most. Quality furniture, antiques and household contents are assessed openly and credited against your clearance price — itemised on the quote and invoice, which estates and executors in particular appreciate. Documents, photographs, jewellery and keepsakes are set aside for the family as standard.",
 "Every Wilmslow house clearance runs under our Environment Agency waste carrier registration, with reusable items donated or rehomed where they are not being resold, recyclables recovered at licensed facilities, and a digital waste transfer note and VAT invoice provided on completion."
 ],
+"postcodes": "SK9, plus Prestbury (SK10)",
+"sections": [
+("No recycling centre in town", [
+  "Wilmslow, Handforth and Alderley Edge have no household recycling centre. <a href=\"https://www.cheshireeast.gov.uk/waste_and_recycling/using-household-waste-recycling-centres\" rel=\"noopener\">The nearest Cheshire East sites</a> are Macclesfield and Knutsford, and the council's mobile centre takes cars only. Clearing a four-bedroom house that way means a lot of round trips. We take it away in our own vehicles, usually in a single day.",
+]),
+("Large homes, gates and apartments", [
+  "Some roads around Alderley Edge, Fulshaw Park and Prestbury are private, and many houses have electric gates or trees over the drive. We need the gate code, any height limit and the name of the road's management company if there is one. In the newer apartment blocks near the station, ask the managing agent about booking the lift and protecting the hallway before you set a date.",
+]),
+("Before anything valuable leaves the house", [
+  "Contents insurance and probate can both depend on knowing what was there. Photograph each room first, and have jewellery, paintings, watches and good furniture looked at by an independent valuer if you think they could be worth a significant amount.",
+]),
+],
 "towns": ["Alderley Edge", "Handforth", "Styal", "Lacey Green", "Dean Row", "Fulshaw Park", "Morley Green", "Prestbury", "Mottram St Andrew", "Chorley"],
 "faqs": [
 ("Which areas around Wilmslow do you cover?", "Wilmslow itself plus Alderley Edge, Handforth, Styal, Dean Row, Prestbury and the surrounding villages — the whole Golden Triangle area and beyond into east Cheshire."),
@@ -398,6 +558,13 @@ LOCATIONS = fill([
 "The housing across these three counties could hardly be more varied, and so is our work: Deeside terraces and Flint's estate housing, Mold's market-town homes, Wrexham's former mining-village terraces and newer estates, retirement bungalows and seafront flats along the coast at Rhyl and Prestatyn, and farmhouses with outbuildings through the Vale of Clwyd and the hills above Ruthin and Llangollen. Every property is priced individually, from photos or a free visit.",
 "Much of our North Wales work is probate and bereavement clearances — often for families who live elsewhere and need someone local they can trust with keys, keepsakes and a completion date. We collect keys from solicitors and agents, set aside documents and valuables, share photos as we go, and leave the property swept and locked. Landlord turnarounds, downsizing moves and full clearances before a sale make up the rest."
 ],
+"sections": [
+("Three counties, three sets of rules", [
+  "Council recycling centres in North Wales are for local residents, and you can be asked to prove where you live. That is difficult if you have inherited a house here but live elsewhere.",
+  "<table class=\"price-table area-table\"><thead><tr><th scope=\"col\">Council</th><th scope=\"col\">Household recycling centres</th></tr></thead><tbody><tr><th scope=\"row\"><a href=\"https://www.flintshire.gov.uk/hrc\" rel=\"noopener\">Flintshire</a></th><td>Sandycroft, Buckley, Mold, Oakenholt and Greenfield. Black bags must be sorted before you arrive.</td></tr><tr><th scope=\"row\"><a href=\"https://www.sirddinbych.gov.uk/en/bins-and-recycling/waste-parks/recycling-and-waste-disposal.aspx\" rel=\"noopener\">Denbighshire</a></th><td>Rhyl, Denbigh and Ruthin. Visits must be booked.</td></tr><tr><th scope=\"row\"><a href=\"https://wrexham.gov.uk/service/other-ways-recycle-wrexham/household-recycling-centre\" rel=\"noopener\">Wrexham</a></th><td>Bryn Lane, Brymbo and Plas Madoc. Bryn Lane is open until 8pm all year.</td></tr></tbody></table>",
+  "Waste you have paid someone to remove cannot go to these sites. We are registered with Natural Resources Wales and use licensed facilities.",
+]),
+],
 "towns": ["Mold", "Buckley", "Flint", "Holywell", "Connah's Quay", "Shotton", "Hawarden", "Deeside", "Wrexham", "Chirk", "Llangollen", "Rhyl", "Prestatyn", "Denbigh", "Ruthin", "St Asaph", "Rhuddlan", "Corwen"],
 "faqs": [
 ("Which parts of North Wales do you cover?", "Flintshire, Denbighshire and Wrexham in full — Deeside, Mold, Buckley, Flint, Holywell, Wrexham and its villages, and the coast and Vale of Clwyd from Rhyl and Prestatyn to Denbigh, Ruthin and Llangollen. If you are further west along the coast, ask — we can often help."),
@@ -417,22 +584,28 @@ LOCATIONS = fill([
 "meta": "House clearance in Widnes and Runcorn — terraces, family homes and estates across Halton, plus Hale, Cronton and Sandymoor. Licensed, insured, free quotes.",
 "h1": "House Clearance in Widnes & Runcorn",
 "intro": [
-"HouseClear provides house clearances across Widnes and Runcorn and the whole of Halton — the two towns facing each other across the Mersey, joined by the Mersey Gateway and Silver Jubilee bridges, plus Hale Village, Cronton, Halebank, Sandymoor and the surrounding areas. Full clearances, part clearances, probate work and landlord turnarounds are all everyday jobs for our team.",
-"The two towns have distinct housing and we know both. Widnes grew with its chemical industry and much of the town is solid Victorian and inter-war terraced housing — on-street parking and narrow hallways that we plan around before the day. Runcorn adds the 1960s and 70s new-town estates, its older town centre around the Old Town, and newer developments towards Sandymoor and Daresbury, where access is usually straightforward.",
-"Sitting between our Liverpool and Cheshire rounds, Widnes and Runcorn are easy for us to reach at short notice — useful when a relet, a completion date or a care-home move is looming. Much of our Halton work is probate and bereavement clearances handled patiently for families, end of tenancy clearances for the area's landlords and letting agents, and downsizing moves where only part of the contents needs to go.",
-"Every Widnes and Runcorn house clearance runs under our Environment Agency waste carrier registration, with reusable furniture donated or rehomed through local charities rather than scrapped, recyclables recovered at licensed facilities, and a digital waste transfer note and VAT invoice provided on completion. Quotes are free, fixed and usually same-day from photos."
+"HouseClear provides house clearances across Widnes and Runcorn and the whole of Halton — the two towns facing each other across the Mersey, joined by the Mersey Gateway and Silver Jubilee bridges, plus Hale Village, Cronton, Halebank, Sandymoor and the surrounding areas.",
+"The two towns have distinct housing and we know both. Widnes grew with its chemical industry and much of the town is solid Victorian and inter-war terraced housing. Runcorn adds the 1960s and 70s new-town estates, its older town centre around the Old Town, and newer developments towards Sandymoor and Daresbury, where access is usually straightforward.",
+"We cover both towns on the same terms, so it makes no difference to the starting price which side of the Mersey the house is on. That could be a family home being sold after a death, a flat to relet, or a bungalow whose owner has moved into care. Papers and keepsakes are put aside for you, and you get a waste transfer note and VAT invoice at the end."
 ],
+"postcodes": "WA8 for Widnes and WA7 for Runcorn",
 "sections": [
 ("House clearance in Runcorn", [
-"Runcorn house clearances cover the Old Town and the streets around it, the 1960s and 70s new-town estates such as Murdishaw, Halton Brook and Palace Fields, Halton Village and Weston Point, and the newer homes towards Sandymoor and Daresbury. The new-town estates often have shared footpaths and parking courts rather than street frontage, so we check where the van can stand before the day.",
-"We clear Runcorn houses for families handling probate or bereavement, for landlords between tenancies, and for people downsizing. Every Runcorn clearance gets a fixed quote, our own insured team, and a digital waste transfer note on completion."]),
+  "In Runcorn we cover the Old Town, Halton Village, Weston Point, the new-town estates such as Murdishaw, Halton Brook and Palace Fields, and the newer homes at Sandymoor and towards Daresbury. On many of the new-town estates the front doors face footpaths and cars are kept in shared parking courts, so a van may not get within sight of the house. Tell us how far the door is from the nearest parking, because it changes how many people we send.",
+]),
+("House clearance in Widnes", [
+  "Widnes grew with the chemical industry, and streets near the centre are mostly terraces with a door on the pavement and an alley behind. Farnworth, Cronton and Hough Green have more semis and bungalows with a drive. For a terrace, send a photo of the front and the back gate so we can choose the easier way out.",
+]),
+("One recycling centre on each side of the river", [
+  "<a href=\"https://www.halton.gov.uk/bins-and-recycling/household-waste-recycling-centres-hwrcs\" rel=\"noopener\">Halton's two centres</a> are Johnsons Lane in Widnes and Picow Farm Road in Runcorn, so you should not need to pay a bridge toll to reach one. Visits by van or large trailer must be arranged with the council in advance. Old paint goes to Johnsons Lane only, up to 10 tins.",
+]),
 ],
 "towns": ["Widnes", "Runcorn", "Hale Village", "Cronton", "Halebank", "Ditton", "Farnworth", "Hough Green", "Halton Village", "Sandymoor", "Murdishaw", "Weston Point", "Daresbury"],
 "faqs": [
-("Which areas of Widnes and Runcorn do you cover?", "All of Halton — Widnes including Farnworth, Ditton, Hough Green and Halebank; Runcorn including the Old Town, Halton Village, Sandymoor, Murdishaw and Weston Point; and the villages around, from Hale and Cronton to Daresbury."),
-("Can you clear terraced houses in Widnes with on-street parking?", "Yes — a large share of Widnes housing is terraced, and we clear it constantly. We plan parking and loading before the day, protect narrow hallways and staircases as we work, and keep disruption to your street to a minimum."),
-("Do you work with landlords and letting agents in Runcorn and Widnes?", "Regularly — end of tenancy clearances with fast turnarounds, abandoned-items clearances documented properly, and keys collected from agents where that is easier. Every job comes with the waste paperwork your records need."),
-("Can you handle a probate clearance in Widnes or Runcorn?", "Yes — probate and bereavement clearances are handled patiently, with documents and valuables set aside for the executor and invoices addressed to the estate where the solicitor prefers. We can work to a completion date if the property is being sold."),
+("Which areas of Widnes and Runcorn do you cover?", "All of Halton. In Widnes that includes Farnworth, Ditton, Hough Green and Halebank. In Runcorn it includes the Old Town, Halton Village, Sandymoor, Murdishaw and Weston Point. We also cover Hale, Cronton and Daresbury."),
+("The house is on a Runcorn estate with no road outside. Can you clear it?", "Yes. We carry items to the nearest place a van can park. Show the path in your photos or video, because a long carry takes more people or more time and we want the quote to be right first time."),
+("Can you clear an upstairs flat in Runcorn or Widnes?", "Yes. Tell us the floor, whether there is a lift, and whether the landlord or housing association has rules about moving large items. We take care of shared stairs and landings and leave them clean."),
+("Can I arrange everything if I live away from Halton?", "Yes. A neighbour, relative or agent can film the property for the quote and pass us the keys. We keep you updated with photos while we work and return the keys to whoever you choose."),
 ("How much do house clearances in Widnes and Runcorn cost?", "House clearances in Widnes and Runcorn start at [[price]]. Larger or fuller properties are priced by volume, access and any items needing special handling, and contents with resale value are offset against the price. Send photos for a fixed quote, usually the same day.")
 ],
 "related_locations": ["house-clearance-warrington", "house-clearance-liverpool", "house-clearance-cheshire"]
@@ -446,17 +619,28 @@ LOCATIONS = fill([
 "meta": "House clearance in Warrington — Stockton Heath, Grappenhall, Great Sankey, Birchwood, Lymm & Culcheth. Licensed, insured local team, free quotes.",
 "h1": "House Clearance in Warrington",
 "intro": [
-"HouseClear carries out house clearances across Warrington and its surrounding villages — from the town centre and Latchford out to Stockton Heath, Grappenhall and Appleton south of the Ship Canal, Great Sankey and Penketh to the west, and Birchwood, Padgate, Culcheth and Lymm to the east. Full clearances, part clearances, probate work and landlord turnarounds are all everyday jobs for our team.",
-"Warrington's housing reflects how the town grew. Around the centre, Latchford and Orford you'll find Victorian and Edwardian terraces with on-street parking and narrow hallways, which we plan around before the day. Birchwood and the new-town estates of the 1970s and 80s are usually straightforward to access, while the larger family homes of Stockton Heath, Appleton and Lymm often mean garages, lofts and outbuildings to clear as well as the house itself.",
-"Much of our Warrington work is probate and bereavement clearances, handled patiently for families and documented properly for the estate, alongside end of tenancy clearances for the town's landlords and letting agents and downsizing moves where only part of the contents needs to go. Documents, photographs and valuables are always set aside for the family as we work.",
-"Every Warrington house clearance runs under our Environment Agency waste carrier registration, with reusable furniture donated or rehomed rather than scrapped, recyclables recovered at licensed facilities, and a digital waste transfer note and VAT invoice provided on completion. Quotes are free, fixed and usually same-day from photos."
+"HouseClear carries out house clearances across Warrington and its surrounding villages — from the town centre and Latchford out to Stockton Heath, Grappenhall and Appleton south of the Ship Canal, Great Sankey and Penketh to the west, and Birchwood, Padgate, Culcheth and Lymm to the east.",
+"Warrington's housing reflects how the town grew. Around the centre, Latchford and Orford you'll find Victorian and Edwardian terraces. Birchwood and the new-town estates of the 1970s and 80s are usually straightforward to access, while the larger family homes of Stockton Heath, Appleton and Lymm often mean garages, lofts and outbuildings to clear as well as the house itself.",
+"A clearance often has a date attached: a sale completing, a new tenant due, or a parent moving to a smaller home. Tell us the date and what is staying. We put documents, photographs and valuables to one side, pass on reusable furniture where we can, and finish with a waste transfer note and VAT invoice."
+],
+"postcodes": "WA1 to WA5, plus Lymm (WA13)",
+"sections": [
+("Swing bridges and the Ship Canal", [
+  "The Manchester Ship Canal cuts Stockton Heath, Grappenhall, Appleton and Lymm off from the town centre. Its swing bridges close to traffic when a ship passes, which can hold up a van for a while. For homes south of the canal we allow for that, and it is worth remembering if you have a key handover or completion at a fixed time.",
+]),
+("Stockton Heath tip closes in January 2027", [
+  "Warrington Council is <a href=\"https://www.warrington.gov.uk/apply-community-recycling-centre-permit\" rel=\"noopener\">closing the Stockton Heath recycling centre for good on 31 January 2027</a>. That leaves Gatewarth and Woolston. You need a permit for more than one trip, or for a large load in a van or trailer. Permits are free but only issued for Gatewarth, and they cover three visits in 12 months, which is rarely enough for a whole house.",
+]),
+("From railway-era terraces to Birchwood", [
+  "Birchwood was built on the site of a wartime munitions factory at Risley, and its homes sit in small closes among trees. They are quiet and easy to reach but short of turning space. Around Latchford and Orford the terraces are denser and parking is the main thing to plan. Culcheth, Lymm and Burtonwood are villages in their own right, often with bigger plots and sheds that need clearing too.",
+]),
 ],
 "towns": ["Stockton Heath", "Grappenhall", "Appleton", "Latchford", "Great Sankey", "Penketh", "Westbrook", "Birchwood", "Padgate", "Orford", "Woolston", "Culcheth", "Lymm", "Burtonwood"],
 "faqs": [
-("Which areas of Warrington do you cover?", "The whole borough — the town centre, Latchford and Orford; Stockton Heath, Grappenhall and Appleton; Great Sankey, Penketh and Westbrook; Birchwood, Padgate and Woolston; and the villages of Culcheth, Lymm and Burtonwood."),
-("Can you clear terraced houses in Warrington with on-street parking?", "Yes — the terraces around the town centre, Latchford and Orford are familiar work. We plan parking and loading before the day, protect narrow hallways and staircases as we work, and keep disruption to your street to a minimum."),
-("Do you work with Warrington landlords and letting agents?", "Regularly — end of tenancy clearances with fast turnarounds, abandoned-items clearances documented properly, and keys collected from agents where that is easier. Every job comes with the waste paperwork your records need."),
-("Can you handle a probate clearance in Warrington?", "Yes — probate and bereavement clearances are handled patiently, with documents and valuables set aside for the executor and invoices addressed to the estate where the solicitor prefers. We can work to a completion date if the property is being sold."),
+("Which areas of Warrington do you cover?", "The whole borough: the town centre, Latchford, Orford, Padgate and Woolston; Great Sankey, Penketh and Westbrook in the west; Stockton Heath, Grappenhall and Appleton in the south; and Birchwood, Culcheth, Lymm and Burtonwood."),
+("Is there somewhere for your van to park near a Latchford or Orford terrace?", "Usually, but it helps to plan it. If you can keep a space free outside, or ask a neighbour to, loading is quicker. Tell us about permit bays, yellow lines or a school nearby when you book."),
+("Can you clear just the garage, loft or garden sheds?", "Yes. You do not have to clear the whole house. Van loads are [[van_low]] to [[van_high]] including VAT, depending on how much there is to take."),
+("Can you work around a completion date in Warrington?", "Yes. Most clearances take a single day and can be booked 2 to 3 days after you accept the quote. Leave at least a day between the clearance and completion if you can, so there is time for cleaning and a final check."),
 ("How much do house clearances in Warrington cost?", "House clearances in Warrington start at [[price]]. Larger or fuller properties are priced by volume, access and any items needing special handling, and contents with resale value are offset against the price. Send photos for a fixed quote, usually the same day.")
 ],
 "related_locations": ["house-clearance-widnes", "house-clearance-cheshire", "house-clearance-northwich"]

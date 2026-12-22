@@ -36,6 +36,10 @@ missing files, unfilled `[[tokens]]`, and a sitemap that disagrees with the page
 ## Facts the copy relies on
 Keep these consistent if you edit pages:
 - Based in Hawarden, Deeside. Wrexham is about half an hour away.
+- Area pages (`sections` in `locations_data.py`) quote council recycling-centre rules, parking hours
+  and market days, checked on the linked council pages in December 2026. Re-check them once a year.
+  **After 31 January 2027:** Stockton Heath recycling centre (Warrington) will have closed, so reword
+  the Warrington and Cheshire pages.
 - House clearances start at the `facts.py` price. Garages, lofts and part loads
   show the single-item and van-load prices instead (`"small_job": True`).
 - Booked 2 to 3 days after the quote is accepted; urgent jobs often within 24 to

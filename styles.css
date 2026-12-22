@@ -528,3 +528,6 @@ h3{font-size:1.14rem;font-weight:700}
 .price-table thead th{font-size:.88rem;color:var(--body);border-bottom:2px solid var(--line)}
 .price-table tbody th{font-weight:500;color:var(--ink)}
 .price-table td{font-weight:700;color:var(--ink);white-space:nowrap}
+/* council table on area pages: long text in the second column, so let it wrap */
+.area-table td{font-weight:400;color:var(--body);white-space:normal}
+.area-table tbody th{width:34%;font-weight:600}
