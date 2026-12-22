@@ -10,7 +10,7 @@ from consent import cookie_banner, cookie_settings_button, map_panel
 from facts import (PRICE_FROM, PRICE_FROM_NET, PRICE_ITEM, PRICE_VAN_LOW, PRICE_VAN_HIGH,
                    SMALL_PRICES, LICENCE_EA, LICENCE_NRW)
 from services_data import SERVICES
-from locations_data import LOCATIONS
+from locations_data import LOCATIONS, PRIORITY_AREAS
 from guides_data import GUIDES, GUIDE_CLUSTERS
 
 # ---------------------------------------------------------------- config ---
@@ -329,7 +329,7 @@ def trust_section():
     cards = "".join(f'<div class="trust-card"><span class="trust-icon">{TRUST_ICONS[i]}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for i, t, d in points)
     return f"""<section class="section" id="why-houseclear"><div class="wrap">
 <h2>Why people choose {BIZ_NAME}</h2>
-<p class="section-intro">A clearance company you can hand the keys to — and the paperwork to back it up. From <a href="/house-clearance-chester/">house clearance in Chester</a> to <a href="/house-clearance-liverpool/">Liverpool</a>, <a href="/house-clearance-wirral/">the Wirral</a> and <a href="/house-clearance-prestatyn/">the North Wales coast</a>. <a href="/about/">More about HouseClear and our credentials</a>.</p>
+<p class="section-intro">A clearance company you can hand the keys to — and the paperwork to back it up. From <a href="/house-clearance-chester/">house clearance in Chester</a> and <a href="/house-clearance-wrexham/">Wrexham</a> to <a href="/house-clearance-flintshire/">Flintshire</a> and <a href="/house-clearance-prestatyn/">Prestatyn</a>. <a href="/about/">More about HouseClear and our credentials</a>.</p>
 <div class="trust-grid">{cards}</div></div></section>"""
 
 def services_grid(slugs=None, title="Our clearance services", intro=None, current=None):
@@ -356,6 +356,20 @@ def areas_grid(slugs=None, title="Areas we cover", intro=None, current=None):
     return f"""<section class="section" id="areas"><div class="wrap">
 <h2>{esc(title)}</h2>{intro_html}
 <div class="area-chips area-chips-even">{''.join(chips)}</div></div></section>"""
+
+def main_areas(title, intro, more_title="More areas we cover"):
+    """Cards for PRIORITY_AREAS, then every other area as chips."""
+    cards = "".join(
+        f'<a class="svc-card area-card" href="{loc_url(sl)}"><h3>House clearance {esc(in_loc(LOC[sl]))}</h3><p>{esc(LOC[sl]["card"])}</p></a>'
+        for sl in PRIORITY_AREAS)
+    chips = "".join(
+        f'<a class="area-chip" href="{loc_url(l["slug"])}">{esc(l["short"])}</a>'
+        for l in sorted(LOCATIONS, key=lambda x: x["short"]) if l["slug"] not in PRIORITY_AREAS)
+    return f"""<section class="section" id="areas"><div class="wrap">
+<h2>{esc(title)}</h2><p class="section-intro">{esc(intro)}</p>
+<div class="svc-grid area-cards">{cards}</div>
+<h3 class="more-areas">{esc(more_title)}</h3>
+<div class="area-chips area-chips-even">{chips}</div></div></section>"""
 
 # --- Testimonials -----------------------------------------------------------
 # Genuine Google reviews only (DMCC Act 2024 bans fake or misleading reviews).
@@ -713,7 +727,8 @@ def homepage():
 </div></section>"""
     body += trust_section()
     body += services_grid(intro="From single-item collections to complete house clearances — every job insured, documented and disposed of responsibly. We handle house clearances of every kind across the region.")
-    body += areas_grid(intro="Local teams covering Cheshire, Flintshire, Denbighshire, Liverpool, Wrexham and the Wirral.")
+    body += main_areas("Where we clear houses",
+                       "Based in Hawarden, we cover Chester, Flintshire and Wrexham, the North Wales coast, and further into Cheshire and Merseyside.")
     body += how_it_works()
     body += testimonials_section(items=TESTIMONIALS[:6])
     home_faqs = [
@@ -722,7 +737,7 @@ def homepage():
         ("How do I get a house clearance quote?", "Send a few photos over WhatsApp, use our quote form, or book a free visit. We price by volume and confirm a fixed quote — usually the same day — with no obligation."),
         ("Are you licensed and insured?", f"Yes. HouseClear is registered as a waste carrier with the Environment Agency ({LICENCE_EA}) and Natural Resources Wales ({LICENCE_NRW}), and has full public liability insurance. Every clearance comes with a digital waste transfer note and a VAT invoice."),
         ("What happens to the items you clear?", "Reusable furniture and household goods are donated to local charities or resold, recyclables are recovered at licensed facilities, and only genuine waste goes for disposal."),
-        ("Which areas do you cover?", "Cheshire, Flintshire, Denbighshire, Liverpool, Wrexham and the whole Wirral peninsula — including Chester, Ellesmere Port, Northwich, Mold, Rhyl and Prestatyn."),
+        ("Which areas do you cover?", "Cheshire, Flintshire, Denbighshire, Liverpool, Wrexham and the whole Wirral peninsula. Our main areas are Chester, Flintshire, Mold, Buckley, Wrexham and Prestatyn."),
         ("Can you help with probate or bereavement clearances?", "Yes — sensitively and at your pace. We set aside keepsakes and documents as we work, liaise with solicitors where needed, and provide paperwork suitable for estate accounting."),
         # Do not describe PayPal Pay in 3 in our own words: PayPal must approve that
         # wording (it is a financial promotion). Use PayPal's own message code instead.
@@ -763,12 +778,14 @@ def areas_hub():
                 small=True, eyebrow="Coverage")
     trail = [("Home", "/"), ("Areas We Cover", "/areas/")]
     body = breadcrumbs(trail) + body
-    body += areas_grid(title="Find your area", intro="Every area page covers local response times, the neighbourhoods we serve and answers to common local questions.")
+    body += main_areas("Find your area",
+                       "Each page covers local access and parking, council recycling rules, the neighbourhoods we serve and answers to common questions.",
+                       more_title="All other areas")
     body += services_grid()
     body += cta_band("Just outside these areas?", "We often travel a little further for full clearances — ask and we'll tell you straight away if we can help.")
     URLS.append(page("/areas/",
         "Areas We Cover | HouseClear House Clearance",
-        "HouseClear covers Cheshire, Flintshire, Denbighshire, Liverpool, Wrexham and the Wirral — including Chester, Northwich, Mold, Rhyl and Prestatyn.",
+        "HouseClear covers Chester, Flintshire, Mold, Buckley, Wrexham and Prestatyn, plus the rest of Cheshire, Denbighshire, Liverpool and the Wirral.",
         [breadcrumb_schema(trail)], body, active="areas"))
 
 def service_pages():
@@ -976,7 +993,7 @@ def about_page():
 <h2>Who we work with</h2>
 <p>Alongside private households, HouseClear works directly with solicitors and probate professionals, letting agents and landlords, estate agents preparing properties for sale, and housing providers turning around void properties. We are used to being someone's contractor of record — supplying compliance documents up front, working to completion dates, and invoicing on account where needed.</p>
 <h2>Where we work</h2>
-<p>Our teams cover <a href="/house-clearance-chester/">Chester</a>, Ellesmere Port and Northwich across Cheshire; Mold, Buckley and Deeside in Flintshire; Rhyl, Prestatyn, Denbigh and Ruthin in Denbighshire; Wrexham and its villages; the whole of Liverpool; and the Wirral peninsula from Birkenhead to West Kirby. See our <a href="/areas/">areas page</a> for local details.</p>
+<p>Our teams cover <a href="/house-clearance-chester/">Chester</a>, Ellesmere Port and Northwich across Cheshire; <a href="/house-clearance-mold/">Mold</a>, <a href="/house-clearance-buckley/">Buckley</a> and Deeside in <a href="/house-clearance-flintshire/">Flintshire</a>; Rhyl, <a href="/house-clearance-prestatyn/">Prestatyn</a>, Denbigh and Ruthin in Denbighshire; <a href="/house-clearance-wrexham/">Wrexham</a> and its villages; the whole of Liverpool; and the Wirral peninsula from Birkenhead to West Kirby. See our <a href="/areas/">areas page</a> for local details.</p>
 </div></section>"""
     body += trust_section()
     body += testimonials_section(items=TESTIMONIALS[:6])

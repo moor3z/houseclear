@@ -531,3 +531,7 @@ h3{font-size:1.14rem;font-weight:700}
 /* council table on area pages: long text in the second column, so let it wrap */
 .area-table td{font-weight:400;color:var(--body);white-space:normal}
 .area-table tbody th{width:34%;font-weight:600}
+/* homepage and areas page: cards for the main areas, chips for the rest */
+.area-cards .svc-card{border:1px solid var(--line)}
+@media (min-width:900px){.area-cards{grid-template-columns:repeat(3,1fr)}}
+.more-areas{margin:30px 0 14px;font-size:1.1rem}

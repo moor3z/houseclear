@@ -6,6 +6,11 @@ from facts import fill
 SERVICES = fill([
 {
 "slug": "house-clearance",
+"sections": [
+("Where we clear houses", [
+  "We are based in Hawarden, on Deeside. Our main areas are <a href=\"/house-clearance-chester/\">Chester</a>, <a href=\"/house-clearance-flintshire/\">Flintshire</a>, <a href=\"/house-clearance-mold/\">Mold</a>, <a href=\"/house-clearance-buckley/\">Buckley</a>, <a href=\"/house-clearance-wrexham/\">Wrexham</a> and <a href=\"/house-clearance-prestatyn/\">Prestatyn</a>. Each page covers local access, parking and council rules. We also travel further across Cheshire, Merseyside and North Wales.",
+]),
+],
 "name": "House Clearance",
 "nav": "House Clearance",
 "title": "House Clearance | Fast, Insured & Compliant | HouseClear",
@@ -46,7 +51,7 @@ SERVICES = fill([
 "sections": [
 ("Probate house clearance in Chester and Cheshire", [
 "Chester has a large stock of period and listed homes, and probate clearances make up a big share of our work in the city and across Cheshire and Flintshire. We work to completion dates set by local conveyancers, collect and return keys through solicitors and estate agents, and can visit, quote and hold a date before the grant of probate so the clearance happens promptly once the executor can act.",
-"See our <a href=\"/house-clearance-chester/\">Chester house clearance</a> and <a href=\"/house-clearance-cheshire/\">Cheshire</a> pages for the areas we cover."]),
+"See our <a href=\"/house-clearance-chester/\">Chester house clearance</a>, <a href=\"/house-clearance-flintshire/\">Flintshire</a> and <a href=\"/house-clearance-cheshire/\">Cheshire</a> pages for the areas we cover, or <a href=\"/house-clearance-prestatyn/\">house clearance in Prestatyn</a> if you are dealing with a property on the North Wales coast from a distance."]),
 ("For solicitors and executors", [
 "We can be instructed directly by a firm on behalf of an estate. On request we provide a written quote on letterhead, an itemised valuation of resaleable contents offset against the cost, VAT invoices addressed to the estate, a digital waste transfer note for the file, and before-and-after photos for executors who cannot attend.",
 "Practical reading for executors: <a href=\"/guides/clearing-a-house-during-probate/\">clearing a house during probate</a>, the <a href=\"/guides/house-clearance-checklist-for-executors/\">house clearance checklist for executors</a>, and <a href=\"/guides/what-is-a-waste-transfer-note/\">what a waste transfer note is</a>."]),
@@ -77,7 +82,7 @@ SERVICES = fill([
 "slug": "bereavement-house-clearance",
 "sections": [
 ("If the loss is recent", [
-"There is no need to rush. Our guide to <a href=\"/guides/clearing-a-house-after-a-death/\">clearing a house after a death</a> covers what to do in the first weeks, before any clearance is booked."]),
+"There is no need to rush. Our guide to <a href=\"/guides/clearing-a-house-after-a-death/\">clearing a house after a death</a> covers what to do in the first weeks, before any clearance is booked. When you are ready, our local pages explain how we work in <a href=\"/house-clearance-chester/\">Chester</a>, <a href=\"/house-clearance-mold/\">Mold</a>, <a href=\"/house-clearance-prestatyn/\">Prestatyn</a> and the other areas we cover."]),
 ],
 "name": "Bereavement House Clearance",
 "nav": "Bereavement Clearance",
@@ -112,7 +117,7 @@ SERVICES = fill([
 "small_job": True,
 "sections": [
 ("Part clearance or skip?", [
-"A skip suits building waste you produce over days or weeks. For furniture and household contents a part clearance is usually less work. Our guide compares <a href=\"/guides/house-clearance-vs-skip-hire/\">house clearance and skip hire</a> in detail."]),
+"A skip suits building waste you produce over days or weeks. For furniture and household contents a part clearance is usually less work. Our guide compares <a href=\"/guides/house-clearance-vs-skip-hire/\">house clearance and skip hire</a> in detail. If you would rather use the tip, check the council's rules first: our <a href=\"/house-clearance-buckley/\">Buckley</a> and <a href=\"/house-clearance-wrexham/\">Wrexham</a> pages explain what the local recycling centres accept."]),
 ],
 "name": "Partial House Clearance",
 "nav": "Partial Clearance",
@@ -146,7 +151,7 @@ SERVICES = fill([
 "slug": "full-house-clearance",
 "sections": [
 ("How long it takes and what it costs", [
-"Most full clearances take 6 to 8 hours on site and finish the same day. Prices start at [[price]]. See <a href=\"/guides/how-long-does-a-house-clearance-take/\">how long a house clearance takes</a> and <a href=\"/guides/how-much-does-a-house-clearance-cost/\">how much a house clearance costs</a>."]),
+"Most full clearances take 6 to 8 hours on site and finish the same day. Prices start at [[price]]. See <a href=\"/guides/how-long-does-a-house-clearance-take/\">how long a house clearance takes</a> and <a href=\"/guides/how-much-does-a-house-clearance-cost/\">how much a house clearance costs</a>. For parking and access where the house is, see our pages for <a href=\"/house-clearance-chester/\">house clearance in Chester</a>, <a href=\"/house-clearance-wrexham/\">Wrexham</a> and <a href=\"/house-clearance-flintshire/\">Flintshire</a>."]),
 ],
 "name": "Full House Clearance",
 "nav": "Full Clearance",
@@ -180,7 +185,7 @@ SERVICES = fill([
 "slug": "hoarder-house-clearance",
 "sections": [
 ("If you are helping someone who hoards", [
-"Where the person still lives in the home, their agreement comes first. Our guide on <a href=\"/guides/how-to-help-clear-a-hoarders-home/\">how to help clear a hoarder's home</a> covers safety, small steps and when to bring in a team."]),
+"Where the person still lives in the home, their agreement comes first. Our guide on <a href=\"/guides/how-to-help-clear-a-hoarders-home/\">how to help clear a hoarder's home</a> covers safety, small steps and when to bring in a team. We visit discreetly across the area, including <a href=\"/house-clearance-wrexham/\">Wrexham</a>, <a href=\"/house-clearance-buckley/\">Buckley</a> and <a href=\"/house-clearance-mold/\">Mold</a>."]),
 ],
 "name": "Hoarder House Clearance",
 "nav": "Hoarder Clearance",
@@ -213,6 +218,11 @@ SERVICES = fill([
 },
 {
 "slug": "garage-clearance",
+"sections": [
+("Asbestos in older garages", [
+  "Some older garage roofs and panels contain asbestos cement, which cannot go in with a normal clearance. Leave it alone and tell us when you ask for a quote. In Flintshire, residents can book it in at two council sites, including the one in <a href=\"/house-clearance-buckley/\">Buckley</a>. Garages, workshops and outbuildings are also covered on our <a href=\"/house-clearance-mold/\">Mold</a> and <a href=\"/house-clearance-flintshire/\">Flintshire</a> pages.",
+]),
+],
 "small_job": True,
 "name": "Garage Clearance",
 "nav": "Garage Clearance",
@@ -282,7 +292,7 @@ SERVICES = fill([
 "title": "Flat Clearance & Apartment Clearances | HouseClear",
 "sections": [
 ("Flat clearances in Liverpool, Chester and the Wirral", [
-"Most of our flat clearances are in Liverpool city centre blocks, converted terraces and city-centre flats in Chester, and apartments across the Wirral and North Wales coast. Whether it is a studio or a three-bed penthouse, the process is the same: a fixed quote from photos or a visit, access planned in advance, and the flat and communal areas left clean.",
+"Most of our flat clearances are in Liverpool city centre blocks, converted terraces and city-centre flats in Chester, and apartments across the Wirral and North Wales coast. Our <a href=\"/house-clearance-chester/\">Chester page</a> covers access above the Rows, and our <a href=\"/house-clearance-prestatyn/\">Prestatyn page</a> covers retirement flats. Whether it is a studio or a three-bed penthouse, the process is the same: a fixed quote from photos or a visit, access planned in advance, and the flat and communal areas left clean.",
 "Flat clearances are priced by volume like any other clearance, with stairs, lift access and parking factored into the quote up front. See <a href=\"/guides/how-much-does-a-house-clearance-cost/\">how clearance prices work</a>."]),
 ("Apartment clearance: lifts, stairs and managing agents", [
 "Apartment buildings come with rules. We book service lifts, send insurance details to managing agents ahead of time, work within permitted hours, and protect lift interiors and hallways as we go. If the building has no lift, we plan crew size around the stairs so the job still finishes on the day.",
@@ -317,7 +327,7 @@ SERVICES = fill([
 "slug": "end-of-tenancy-clearance",
 "sections": [
 ("If the tenant has left belongings behind", [
-"Items a tenant leaves behind still belong to the tenant, so notice normally has to be given before anything is cleared. Our guide explains <a href=\"/guides/tenant-left-belongings-behind-landlord-guide/\">how long a landlord must keep a tenant's belongings</a> in England and Wales."]),
+"Items a tenant leaves behind still belong to the tenant, so notice normally has to be given before anything is cleared. Our guide explains <a href=\"/guides/tenant-left-belongings-behind-landlord-guide/\">how long a landlord must keep a tenant's belongings</a> in England and Wales. For rentals near our base, see <a href=\"/house-clearance-wrexham/\">house clearance in Wrexham</a>, <a href=\"/house-clearance-chester/\">Chester</a> and <a href=\"/house-clearance-flintshire/\">Flintshire</a>."]),
 ],
 "name": "End of Tenancy Clearance",
 "nav": "End of Tenancy",

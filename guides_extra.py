@@ -23,7 +23,7 @@ EXTRA_GUIDES = [
 ]),
 ("Tell the team what they are walking into", [
  "A fixed quote depends on the team knowing the job. Mention anything that affects time or disposal: a full loft or garage, a piano or safe, fridges and freezers, a property that has been empty for a long time, stairs without a lift, or a long carry from where the van can park. Photos or a short video of every room are the easiest way to do this. Our guide to <a href='/quote/video/'>getting a quote from a phone video</a> explains what to film.",
- "Parking matters more than people expect. If the street needs a permit, or the nearest space is a long way from the door, say so when you book so it can be planned.",
+ "Parking matters more than people expect. If the street needs a permit, or the nearest space is a long way from the door, say so when you book so it can be planned. Local events matter too: in <a href='/house-clearance-mold/'>Mold</a>, the street market takes over the High Street on Wednesdays and Saturdays.",
 ]),
 ("Sort out the practical details", [
  "Agree how the team will get in. If you cannot be there, keys can be left with a neighbour, solicitor or estate agent. Our guide on <a href='/guides/do-i-need-to-be-there-for-a-house-clearance/'>whether you need to attend a house clearance</a> covers how that works. Let neighbours know if a van will be outside for the day.",
@@ -55,7 +55,7 @@ EXTRA_GUIDES = [
  "<strong>No, you do not need to be there during a house clearance.</strong> As long as the team can get in and knows exactly what is staying and what is going, the whole job can be arranged remotely: quote, keys, clearance and paperwork. This is common for executors who live in another part of the country, for landlords, and for families who would simply rather not be present.",
 ]),
 ("How a remote clearance works", [
- "First, the quote. Someone local, such as a relative, neighbour or agent, takes photos or a short video of each room and sends them over, and you get a fixed price back. Our <a href='/quote/video/'>video quote guide</a> explains what to film. If nobody can do that, we can arrange a free visit using a key held locally.",
+ "First, the quote. Someone local, such as a relative, neighbour or agent, takes photos or a short video of each room and sends them over, and you get a fixed price back. Our <a href='/quote/video/'>video quote guide</a> explains what to film. If nobody can do that, we can arrange a free visit using a key held locally. Our <a href='/house-clearance-prestatyn/'>Prestatyn page</a> explains how this works for families who live away from the coast.",
  "Second, the keys. We can collect them from a solicitor, estate agent, letting agent or neighbour, and return them the same way when the job is finished.",
  "Third, the instructions. You tell us in writing what is being kept and where it is, and anything specific you want us to look out for. Then we clear the property, send photos when it is done, and email the waste transfer note and invoice.",
 ]),
@@ -190,7 +190,7 @@ EXTRA_GUIDES = [
 ]),
 ("What makes a clearance take longer", [
  "<strong>Volume.</strong> This is the main factor. A house with a full loft, garage and shed holds far more than its rooms suggest. A <a href='/services/hoarder-house-clearance/'>hoarder house clearance</a> usually takes 2 to 3 days depending on severity, because there is much more to remove and it has to be searched as it goes. See our guide to <a href='/guides/how-to-help-clear-a-hoarders-home/'>clearing a hoarder's home</a>.",
- "<strong>Access.</strong> Upper-floor flats without a lift, narrow staircases and long carries from where the vans can park all add time. Telling us about access when you enquire means it is allowed for in the plan and the quote.",
+ "<strong>Access.</strong> Upper-floor flats without a lift, narrow staircases and long carries from where the vans can park all add time. In the centre of <a href='/house-clearance-chester/'>Chester</a>, for example, vehicles can normally drive in only before 10.30am or after 4.30pm. Telling us about access when you enquire means it is allowed for in the plan and the quote.",
  "<strong>Searching and sorting.</strong> In a probate or bereavement clearance the team looks for documents, photographs and valuables as it works, and sets aside anything the family is keeping. That care takes a little longer than simply emptying a house, and it is worth it.",
 ]),
 ("How to keep it quick", [

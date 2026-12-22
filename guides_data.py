@@ -137,7 +137,7 @@ GUIDES = [
  "Only what's left after reuse and recycling goes for disposal, and your digital waste transfer note records what we took and when (here's <a href=\"/guides/what-is-a-waste-transfer-note/\">what that document is and why you should keep it</a>). If a clearance quote seems suspiciously cheap, this sorting work is usually what's being skipped — and a load nobody sorts is one where good items are thrown away.",
 ]),
 ("Keepsakes are never 'contents'", [
- "Photographs, letters, medals, jewellery and documents are set aside as we work, whatever the job. Anything of sentimental or financial value goes back to the family or executor — on probate work it's a formal part of the service, described in our <a href=\"/guides/clearing-a-house-during-probate/\">probate clearance guide</a>.",
+ "Photographs, letters, medals, jewellery and documents are set aside as we work, whatever the job. Some things are easy to overlook, such as the old brown-glazed pottery made in <a href=\"/house-clearance-buckley/\">Buckley</a>, so ask before throwing them out. Anything of sentimental or financial value goes back to the family or executor — on probate work it's a formal part of the service, described in our <a href=\"/guides/clearing-a-house-during-probate/\">probate clearance guide</a>.",
 ]),
 ],
 "faqs": [

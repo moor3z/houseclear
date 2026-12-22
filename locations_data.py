@@ -4,6 +4,11 @@
 # "in_name" is used where "in <short name>" would read wrongly ("on the Wirral").
 from facts import fill
 
+# The areas to push first (Steven, December 2026), in this order. They get a card
+# with their "card" text on the homepage and the areas page.
+PRIORITY_AREAS = ["house-clearance-chester", "house-clearance-flintshire", "house-clearance-mold",
+                  "house-clearance-buckley", "house-clearance-wrexham", "house-clearance-prestatyn"]
+
 LOCATIONS = fill([
 {
 "slug": "house-clearance-cheshire",
@@ -41,8 +46,9 @@ LOCATIONS = fill([
 "place": "Chester",
 "short": "Chester",
 "county": "house-clearance-cheshire",
-"title": "House Clearance Chester | Free Quotes | HouseClear",
-"meta": "House clearance in Chester — Hoole, Handbridge, Upton, Blacon, Boughton & city centre. Respectful local team, licensed waste carrier, free same-day quotes.",
+"title": "House Clearance Chester | Prices From [[price_short]] | HouseClear",
+"meta": "House clearance in Chester from [[price_short]] including VAT. Terraces in Hoole, flats above the Rows, probate and rentals. Licensed, insured, free quotes.",
+"card": "Terraces in Hoole and Handbridge, flats above the Rows and family homes across CH1 to CH4.",
 "h1": "House Clearance in Chester",
 "intro": [
 "From Victorian terraces in Hoole and Handbridge to apartments inside the city walls and family homes in Upton, Vicars Cross and Blacon, HouseClear clears properties across every part of Chester — quickly, respectfully and with full compliance paperwork.",
@@ -66,17 +72,19 @@ LOCATIONS = fill([
 ("Can you handle a probate clearance while we're not in Chester?", "Yes. Many executors we work for live outside the area. We collect keys from a solicitor or agent, send photos before and after, and manage the whole clearance remotely."),
 ("How soon can you provide a quote in Chester?", "Usually the same day. Send photos over WhatsApp, fill in the quote form, or book a free visit — we are in and around Chester daily, so visits are easy to arrange."),
 ("Do you clear listed and period properties in Chester?", "Yes — a large share of Chester's housing is period or listed, and we clear these carefully, protecting original features, staircases and flooring as we work. For city-centre and conservation-area properties we plan parking and loading in advance so the clearance causes no disruption."),
-("How much do house clearances in Chester cost?", "House clearances in Chester start at [[price]]. Larger or fuller properties are priced by volume, access and any items needing special handling, and contents with resale value are offset against the price. Send photos for a fixed quote, usually the same day.")
+("Are you a local Chester company?", "Yes. HouseClear is based in Hawarden, a few miles from Chester, and we cover the whole city. You deal with our own team from the first photo to the final paperwork. We are not a comparison site, so your details are not passed to other firms."),
+("How much do house clearances in Chester cost?", "House clearances in Chester start at [[price]]. Access can make as much difference as size here: a flat above the Rows takes longer to load than a semi in Upton with a drive. Anything with resale value comes off the price. Send photos for a fixed quote, usually the same day."),
 ],
-"related_locations": ["house-clearance-cheshire", "house-clearance-ellesmere-port", "house-clearance-flintshire"],
+"related_locations": ["house-clearance-cheshire", "house-clearance-flintshire", "house-clearance-wrexham", "house-clearance-buckley", "house-clearance-ellesmere-port"],
 },
 {
 "slug": "house-clearance-flintshire",
 "place": "Flintshire",
 "short": "Flintshire",
 "county": "house-clearance-north-wales",
-"title": "House Clearance Flintshire | Free Quotes | HouseClear",
-"meta": "House clearance across Flintshire — Mold, Buckley, Flint, Connah's Quay, Shotton & Deeside. Respectful local team, licensed carrier, free quotes.",
+"title": "House Clearance Flintshire | Prices From [[price_short]] | HouseClear",
+"meta": "House clearance in Flintshire from [[price_short]] including VAT, by a team based in Hawarden. Deeside, Flint, Holywell, Mold and Buckley. Licensed and insured.",
+"card": "Our home county. We are based in Hawarden and cover Deeside, Flint, Holywell and the villages inland.",
 "h1": "House Clearance in Flintshire",
 "intro": [
 "HouseClear is based in Hawarden, on Deeside, and covers the whole of Flintshire, from Mold and Buckley across Deeside — Connah's Quay, Shotton, Queensferry and Hawarden — to Flint, Holywell, Mostyn and the villages along the estuary and into the hills.",
@@ -99,9 +107,10 @@ LOCATIONS = fill([
 ("Are you licensed to carry waste in Wales?", "Yes. We are registered with Natural Resources Wales ([[licence_nrw]]), and all Flintshire clearances come with a digital waste transfer note, exactly as our English jobs do."),
 ("Can you clear a house in Deeside quickly?", "Usually within 2 to 3 days of accepting the quote, and urgent jobs can often be attended within 24 to 48 hours. We are based in Hawarden, so Connah's Quay, Shotton and Queensferry are only a few minutes away."),
 ("Do you donate items locally in Flintshire?", "Wherever we can. Clean, usable furniture and household goods from Flintshire clearances are offered to charities in the county first, so items stay useful in the local community."),
-("How much do house clearances in Flintshire cost?", "House clearances in Flintshire start at [[price]]. Larger or fuller properties are priced by volume, access and any items needing special handling, and contents with resale value are offset against the price. Send photos for a fixed quote, usually the same day.")
+("Are you based in Flintshire?", "Yes. Our office is in Hawarden, on Deeside, and Flintshire is our home county. When you call you speak to the company that will do the work, not a national booking line or a comparison site."),
+("How much do house clearances in Flintshire cost?", "House clearances in Flintshire start at [[price]]. Above that it depends how much there is to take: a two-bed terrace in Shotton and a smallholding near Nannerch are very different jobs. Include sheds, barns and garages in your photos, and tell us about anything with resale value. Send photos for a fixed quote, usually the same day."),
 ],
-"related_locations": ["house-clearance-mold", "house-clearance-chester", "house-clearance-denbighshire"],
+"related_locations": ["house-clearance-mold", "house-clearance-buckley", "house-clearance-chester", "house-clearance-wrexham", "house-clearance-prestatyn"],
 },
 {
 "slug": "house-clearance-liverpool",
@@ -200,7 +209,7 @@ LOCATIONS = fill([
 ("Is your paperwork valid for Welsh properties?", "Yes. We are registered with Natural Resources Wales ([[licence_nrw]]), and every clearance in Denbighshire comes with a digital waste transfer note and VAT invoice, the same as everywhere we work."),
 ("How much do house clearances in Denbighshire cost?", "House clearances in Denbighshire start at [[price]]. Larger or fuller properties are priced by volume, access and any items needing special handling, and contents with resale value are offset against the price. Send photos for a fixed quote, usually the same day.")
 ],
-"related_locations": ["house-clearance-rhyl", "house-clearance-prestatyn", "house-clearance-flintshire"],
+"related_locations": ["house-clearance-prestatyn", "house-clearance-rhyl", "house-clearance-mold", "house-clearance-wrexham"],
 },
 {
 "slug": "house-clearance-wrexham",
@@ -208,8 +217,9 @@ LOCATIONS = fill([
 "place": "Wrexham",
 "short": "Wrexham",
 "county": "house-clearance-north-wales",
-"title": "House Clearance Wrexham | Free Quotes | HouseClear",
-"meta": "House clearance in Wrexham and surrounding villages — Rhosllanerchrugog, Gresford, Chirk, Coedpoeth & more. Respectful, insured, licensed. Free quotes.",
+"title": "House Clearance Wrexham | Prices From [[price_short]] | HouseClear",
+"meta": "House clearance in Wrexham from [[price_short]] including VAT. City terraces and villages from Llay to Chirk, landlords and probate. Licensed, insured, free quotes.",
+"card": "The city and its villages, from Llay and Gresford down to Ruabon and Chirk.",
 "h1": "House Clearance in Wrexham",
 "intro": [
 "HouseClear provides house clearances throughout Wrexham — the city itself and the villages around it, including Rhosllanerchrugog, Coedpoeth, Gwersyllt, Gresford, Rossett, Ruabon, Cefn Mawr and down to Chirk on the Shropshire border.",
@@ -234,9 +244,10 @@ LOCATIONS = fill([
 ("Can you clear terraced houses with rear-lane access?", "Yes — much of Wrexham's older housing is exactly this, and we are used to working from back lanes and entries. We will confirm the best access with you before the day."),
 ("Do you work for Wrexham landlords?", "Frequently. End of tenancy clearances, abandoned belongings and furniture swaps are quoted from photos, usually booked within 2 to 3 days, and documented with digital waste transfer notes."),
 ("How quickly can you visit to quote in Wrexham?", "Usually within a day or two, as Wrexham is about half an hour from our base. Sending photos or a short video is quicker still, and most of those quotes go back the same day."),
-("How much do house clearances in Wrexham cost?", "House clearances in Wrexham start at [[price]]. Larger or fuller properties are priced by volume, access and any items needing special handling, and contents with resale value are offset against the price. Send photos for a fixed quote, usually the same day.")
+("Can you clear a house in Wrexham before a sale completes?", "Yes. Give us the completion date when you enquire. Most clearances are booked 2 to 3 days after you accept the quote, and we can hand the keys back to your estate agent or solicitor. If you can, leave a day or two spare before completion."),
+("How much do house clearances in Wrexham cost?", "House clearances in Wrexham start at [[price]]. A terrace with only a back lane for loading takes more carrying than a house with a drive, so show us both ways in. We take the value of anything we can resell off the price. Send photos for a fixed quote, usually the same day."),
 ],
-"related_locations": ["house-clearance-flintshire", "house-clearance-chester", "house-clearance-denbighshire"],
+"related_locations": ["house-clearance-chester", "house-clearance-mold", "house-clearance-buckley", "house-clearance-flintshire"],
 },
 {
 "slug": "house-clearance-ellesmere-port",
@@ -309,8 +320,9 @@ LOCATIONS = fill([
 "place": "Mold",
 "short": "Mold",
 "county": "house-clearance-flintshire",
-"title": "House Clearance Mold | Free Quotes | HouseClear",
-"meta": "House clearance in Mold and surrounding villages — Mynydd Isa, Northop, Gwernaffield & more. Respectful local team, licensed carrier, free quotes.",
+"title": "House Clearance Mold | Prices From [[price_short]] | HouseClear",
+"meta": "House clearance in Mold from [[price_short]] including VAT. Town centre flats, family homes and hillside cottages, cleared by a licensed Flintshire team. Free quotes.",
+"card": "Town centre flats, family homes in Mynydd Isa and cottages up towards Loggerheads.",
 "h1": "House Clearance in Mold",
 "intro": [
 "HouseClear clears properties throughout Mold and the surrounding area — the town itself along with Mynydd Isa, New Brighton, Sychdyn, Northop, Gwernaffield, Cilcain and out towards Buckley.",
@@ -333,11 +345,12 @@ LOCATIONS = fill([
 "faqs": [
 ("Do you cover the villages around Mold?", "Yes — Mynydd Isa, Sychdyn, Northop, Gwernaffield, Cilcain, Leeswood, Treuddyn and the rest. Rural properties with outbuildings are welcome; mention access and we will plan for it."),
 ("Can you clear a hillside or rural property near Loggerheads?", "Yes. Narrow lanes and tricky access are normal for us in this part of Flintshire — we will discuss vehicle access when we quote so there are no surprises on the day."),
-("How quickly can you attend in Mold?", "Usually within days. Mold is close to our base, so quoting visits and urgent clearances are easy to arrange — same-week booking is standard."),
+("How quickly can you attend in Mold?", "Most clearances are booked 2 to 3 days after you accept the quote, and urgent jobs can often be attended within 24 to 48 hours. We are based in Hawarden, so a visit to quote in Mold is easy to arrange."),
 ("Do you donate cleared items locally?", "Wherever possible. Good furniture and household items from Mold clearances go to North Wales charities first, keeping useful items in the community rather than in landfill."),
-("How much do house clearances in Mold cost?", "House clearances in Mold start at [[price]]. Larger or fuller properties are priced by volume, access and any items needing special handling, and contents with resale value are offset against the price. Send photos for a fixed quote, usually the same day.")
+("Can you clear a property in Mold town centre?", "Yes. We avoid Wednesdays and Saturdays, when the street market takes over the High Street, and load early on other days. Tell us whether there is a rear entrance or yard, as that is often the easier way out."),
+("How much do house clearances in Mold cost?", "House clearances in Mold start at [[price]]. A full garage, workshop or set of outbuildings can hold as much as the house, so include them when you ask for a price. Contents with resale value are taken off the quote. Send photos for a fixed quote, usually the same day."),
 ],
-"related_locations": ["house-clearance-buckley", "house-clearance-flintshire", "house-clearance-wrexham"],
+"related_locations": ["house-clearance-buckley", "house-clearance-flintshire", "house-clearance-wrexham", "house-clearance-chester"],
 },
 {
 "slug": "house-clearance-rhyl",
@@ -378,8 +391,9 @@ LOCATIONS = fill([
 "place": "Prestatyn",
 "short": "Prestatyn",
 "county": "house-clearance-denbighshire",
-"title": "House Clearance Prestatyn | Free Quotes | HouseClear",
-"meta": "House clearance in Prestatyn — bungalows, family homes, flats & holiday lets. Respectful service for downsizing, probate & bereavement. Free quotes.",
+"title": "House Clearance Prestatyn | Prices From [[price_short]] | HouseClear",
+"meta": "House clearance in Prestatyn from [[price_short]] including VAT. Bungalows, retirement flats and probate, arranged for you if you live away. Free quotes.",
+"card": "Bungalows, retirement flats and holiday homes, from the beach up to Gwaenysgor.",
 "h1": "House Clearance in Prestatyn",
 "intro": [
 "HouseClear provides house clearances throughout Prestatyn — from the seafront and Ffrith Beach up through the town centre to the hillside streets below the Clwydian range, plus Meliden, Gwaenysgor and along the coast to Gronant and Talacre.",
@@ -401,9 +415,10 @@ LOCATIONS = fill([
 ("Can you clear a holiday home or caravan near Talacre?", "Yes — holiday homes, chalets and static caravans along this stretch of coast are all regular jobs. We will confirm access for the van when we quote."),
 ("We live in England — can you handle everything in Prestatyn for us?", "Yes. Most of our Prestatyn probate clearances are managed remotely: we collect keys from an agent or neighbour, send photos throughout, and confirm when the property is empty, swept and locked."),
 ("What happens to good furniture from Prestatyn clearances?", "It is donated or rehomed through charities in North Wales wherever condition allows — a detail many families tell us matters to them, and it can reduce your quote too."),
-("How much do house clearances in Prestatyn cost?", "House clearances in Prestatyn start at [[price]]. Larger or fuller properties are priced by volume, access and any items needing special handling, and contents with resale value are offset against the price. Send photos for a fixed quote, usually the same day.")
+("How soon can you clear a house in Prestatyn?", "Most clearances are booked 2 to 3 days after you accept the quote, and urgent jobs can often be attended within 24 to 48 hours. If a retirement flat has to be handed back by a set date, tell us when you enquire so we can plan around it."),
+("How much do house clearances in Prestatyn cost?", "House clearances in Prestatyn start at [[price]]. A bungalow with a drive is usually quicker to clear than an upstairs flat with shared hallways, and the quote reflects that. Furniture and household goods we can resell are taken off the price. Send photos for a fixed quote, usually the same day."),
 ],
-"related_locations": ["house-clearance-rhyl", "house-clearance-denbighshire", "house-clearance-flintshire"],
+"related_locations": ["house-clearance-rhyl", "house-clearance-flintshire", "house-clearance-denbighshire"],
 },
 {
 "slug": "house-clearance-buckley",
@@ -411,8 +426,9 @@ LOCATIONS = fill([
 "place": "Buckley",
 "short": "Buckley",
 "county": "house-clearance-flintshire",
-"title": "House Clearance Buckley | Free Quotes | HouseClear",
-"meta": "House clearance in Buckley — Mynydd Isa, Drury, Alltami, Ewloe & surrounding villages. Local Deeside-based team, licensed carrier, free quotes.",
+"title": "House Clearance Buckley | Prices From [[price_short]] | HouseClear",
+"meta": "House clearance in Buckley from [[price_short]] including VAT. Based minutes away in Hawarden, covering Drury, Ewloe and Mynydd Isa. Licensed, free quotes.",
+"card": "Minutes from our base, including Drury, Ewloe, Alltami and Penymynydd.",
 "h1": "House Clearance in Buckley",
 "intro": [
 "HouseClear provides house clearances across Buckley and the surrounding villages — Mynydd Isa, Drury, Burntwood, Alltami, New Brighton and across to Ewloe and Penymynydd. Full clearances, part clearances and single rooms are all priced individually, with quotes usually provided the same day.",
@@ -435,9 +451,10 @@ LOCATIONS = fill([
 ("How quickly can you clear a house in Buckley?", "Often within a few days of quoting — Buckley is right on our doorstep, so fitting jobs in is easier here than almost anywhere. Send photos over WhatsApp for a same-day price, or book a free visit."),
 ("Can you handle a probate clearance in Buckley?", "Yes — probate and bereavement clearances are a large part of our Flintshire work. We set aside documents and valuables for the executor, can provide invoices addressed to the estate, and work to whatever timescale the family or solicitor needs."),
 ("Do you donate furniture from Buckley clearances?", "Wherever it can be reused, yes — good furniture and household goods are donated through charities in Flintshire and Deeside so they stay useful locally, and this reuse is reflected in your quote where contents have value."),
-("How much do house clearances in Buckley cost?", "House clearances in Buckley start at [[price]]. Larger or fuller properties are priced by volume, access and any items needing special handling, and contents with resale value are offset against the price. Send photos for a fixed quote, usually the same day.")
+("Can you clear just a garage or one room in Buckley?", "Yes. You do not need to be emptying the whole house. Show us what is going and what is staying, and we price only what we take. It is a common way to deal with a garage or spare room before a move."),
+("How much do house clearances in Buckley cost?", "House clearances in Buckley start at [[price]]. If you only need a few things or a couple of rooms gone, single items start at [[item]] and van loads are [[van_low]] to [[van_high]], including VAT. Send photos for a fixed quote, usually the same day."),
 ],
-"related_locations": ["house-clearance-mold", "house-clearance-flintshire", "house-clearance-chester"]
+"related_locations": ["house-clearance-mold", "house-clearance-flintshire", "house-clearance-chester", "house-clearance-wrexham"]
 },
 {
 "slug": "house-clearance-crewe",
@@ -573,7 +590,7 @@ LOCATIONS = fill([
 ("Do you cover rural properties and farms?", "Yes. Long drives, outbuildings, barns full of decades of accumulation and properties with difficult access are all familiar work through the Vale of Clwyd and the hills around Ruthin and Llangollen. Just mention access when you enquire so we bring the right vehicle."),
 ("How much do house clearances in North Wales cost?", "House clearances in North Wales start at [[price]]. Larger or fuller properties are priced by volume, access and any items needing special handling, and contents with resale value are offset against the price. Send photos for a fixed quote, usually the same day.")
 ],
-"related_locations": ["house-clearance-flintshire", "house-clearance-denbighshire", "house-clearance-wrexham"]
+"related_locations": ["house-clearance-flintshire", "house-clearance-mold", "house-clearance-buckley", "house-clearance-wrexham", "house-clearance-prestatyn", "house-clearance-denbighshire"]
 },
 {
 "slug": "house-clearance-widnes",

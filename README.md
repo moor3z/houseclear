@@ -36,6 +36,8 @@ missing files, unfilled `[[tokens]]`, and a sitemap that disagrees with the page
 ## Facts the copy relies on
 Keep these consistent if you edit pages:
 - Based in Hawarden, Deeside. Wrexham is about half an hour away.
+- Areas to push first: Chester, Flintshire, Mold, Buckley, Wrexham and Prestatyn
+  (`PRIORITY_AREAS` in `locations_data.py`). They get cards on the homepage and areas page.
 - Area pages (`sections` in `locations_data.py`) quote council recycling-centre rules, parking hours
   and market days, checked on the linked council pages in December 2026. Re-check them once a year.
   **After 31 January 2027:** Stockton Heath recycling centre (Warrington) will have closed, so reword
