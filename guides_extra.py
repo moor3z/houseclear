@@ -23,7 +23,7 @@ EXTRA_GUIDES = [
 ]),
 ("Tell the team what they are walking into", [
  "A fixed quote depends on the team knowing the job. Mention anything that affects time or disposal: a full loft or garage, a piano or safe, fridges and freezers, a property that has been empty for a long time, stairs without a lift, or a long carry from where the van can park. Photos or a short video of every room are the easiest way to do this. Our guide to <a href='/quote/video/'>getting a quote from a phone video</a> explains what to film.",
- "Parking matters more than people expect. If the street needs a permit, or the nearest space is a long way from the door, say so when you book so it can be planned.",
+ "Parking matters more than people expect. If the street needs a permit, or the nearest space is a long way from the door, say so when you book so it can be planned. Local events matter too: in <a href='/house-clearance-mold/'>Mold</a>, the street market takes over the High Street on Wednesdays and Saturdays.",
 ]),
 ("Sort out the practical details", [
  "Agree how the team will get in. If you cannot be there, keys can be left with a neighbour, solicitor or estate agent. Our guide on <a href='/guides/do-i-need-to-be-there-for-a-house-clearance/'>whether you need to attend a house clearance</a> covers how that works. Let neighbours know if a van will be outside for the day.",
@@ -31,14 +31,14 @@ EXTRA_GUIDES = [
 ]),
 ("What you do not need to do", [
  "You do not need to pack, bag, dismantle or carry anything. You do not need to sort recycling from rubbish, because every load is sorted before disposal and reusable items are donated or resold. And you do not need to clean first. A <a href='/services/full-house-clearance/'>full house clearance</a> leaves the property swept and ready for the next step.",
- "If you want to know what the job is likely to cost before you start, see <a href='/guides/how-much-does-a-house-clearance-cost/'>how much a house clearance costs</a>.",
+ "If you want to know what the job is likely to cost before you start, see <a href='/guides/how-much-does-a-house-clearance-cost/'>how much a house clearance costs</a>. For what to expect on the day, see <a href='/guides/how-long-does-a-house-clearance-take/'>how long a house clearance takes</a>.",
 ]),
 ],
 "faqs": [
  ("Do I need to empty cupboards and drawers before a house clearance?", "No. The team empties everything as part of the job. The only thing worth doing yourself is removing or labelling what you want to keep, and checking for documents and valuables."),
  ("How do I make sure nothing important gets cleared by mistake?", "Move everything you are keeping into one room and close the door, or label it clearly, and give the team a written list. Point the room out at the start of the day if you are there, or tell us when you book if you are not."),
  ("Should I sell furniture before the clearance?", "You can, but you do not have to. Where contents have resale value, we offset it against the price of the clearance, which is usually less effort than selling items one at a time."),
- ("How far ahead should I book?", "Most clearances can be booked within a few days. If you have a completion date or a tenancy deadline, tell us as early as you can so the date is held."),
+ ("How far ahead should I book?", "Most clearances can be booked 2 to 3 days after you accept the quote. If you have a completion date or a tenancy deadline, tell us as early as you can so the date is held."),
 ],
 "related_services": ["house-clearance", "full-house-clearance", "partial-house-clearance"],
 },
@@ -55,7 +55,7 @@ EXTRA_GUIDES = [
  "<strong>No, you do not need to be there during a house clearance.</strong> As long as the team can get in and knows exactly what is staying and what is going, the whole job can be arranged remotely: quote, keys, clearance and paperwork. This is common for executors who live in another part of the country, for landlords, and for families who would simply rather not be present.",
 ]),
 ("How a remote clearance works", [
- "First, the quote. Someone local, such as a relative, neighbour or agent, takes photos or a short video of each room and sends them over, and you get a fixed price back. Our <a href='/quote/video/'>video quote guide</a> explains what to film. If nobody can do that, we can arrange a free visit using a key held locally.",
+ "First, the quote. Someone local, such as a relative, neighbour or agent, takes photos or a short video of each room and sends them over, and you get a fixed price back. Our <a href='/quote/video/'>video quote guide</a> explains what to film. If nobody can do that, we can arrange a free visit using a key held locally. Our <a href='/house-clearance-prestatyn/'>Prestatyn page</a> explains how this works for families who live away from the coast.",
  "Second, the keys. We can collect them from a solicitor, estate agent, letting agent or neighbour, and return them the same way when the job is finished.",
  "Third, the instructions. You tell us in writing what is being kept and where it is, and anything specific you want us to look out for. Then we clear the property, send photos when it is done, and email the waste transfer note and invoice.",
 ]),
@@ -72,7 +72,7 @@ EXTRA_GUIDES = [
 ]),
 ],
 "faqs": [
- ("How do I know the house was actually cleared if I am not there?", "You receive photos of the property when the job is finished, along with a digital waste transfer note showing where the waste went and a VAT invoice. If an agent or solicitor holds the keys, they can check too."),
+ ("How do I know the house was actually cleared if I am not there?", "You receive photos of the property when the job is finished, along with a digital waste transfer note recording what was taken and a VAT invoice. If an agent or solicitor holds the keys, they can check too."),
  ("Who can hold the keys?", "A solicitor, estate agent, letting agent, neighbour or relative. We collect from them and return the keys to them, or to whoever you nominate, once the property is clear and locked."),
  ("What if the team finds something valuable or personal?", "It is set aside, not cleared. We tell you what was found and you decide whether it is posted, left at the property or handed to your solicitor."),
  ("Can the quote be done without me visiting the property?", "Yes. Photos or a phone video taken by anyone with access are enough for a fixed quote in most cases. If that is not possible, we can visit using a key held locally."),
@@ -100,7 +100,7 @@ EXTRA_GUIDES = [
 ]),
 ("Find the documents", [
  "Look for the will, and for paperwork that shows what the person owned and owed: bank and building society statements, pension and insurance letters, share certificates, property deeds, utility bills and tax letters. Check drawers, files, handbags, coat pockets and anywhere the person kept things safe.",
- "Do not throw paperwork away at this stage, even if it looks old. The person dealing with the estate may need it. Our <a href='/guides/house-clearance-checklist-for-executors/'>house clearance checklist for executors</a> lists what to look for room by room.",
+ "Do not throw paperwork away at this stage, even if it looks old. The person dealing with the estate may need it. Our <a href='/guides/house-clearance-checklist-for-executors/'>house clearance checklist for executors</a> covers the steps that follow, in order.",
 ]),
 ("Do not clear the house too soon", [
  "It is natural to want to get on with things, but the contents of the house are part of the estate. As a general rule they should not be sold, given away or cleared until the executor or administrator has the authority to deal with them, and until any valuation needed for probate has been done. Family members taking keepsakes early is a common cause of disputes.",
@@ -161,7 +161,7 @@ EXTRA_GUIDES = [
 ],
 "faqs": [
  ("Can a hoarder's house be cleared without their permission?", "If the person lives there and has the capacity to decide, their belongings are theirs and a clearance needs their agreement. Where there is a serious risk to health or safety, the council's environmental health or adult social care team can advise on what can be done. A clearance company should not clear an occupied home against the occupant's wishes."),
- ("How long does it take to clear a hoarded house?", "Longer than a normal clearance of the same size, because there is far more volume and the contents need searching as they are removed. It depends on the property, so we quote each one individually after seeing photos, a video or the property itself."),
+ ("How long does it take to clear a hoarded house?", "Longer than a normal clearance of the same size, because there is far more volume and the contents need searching as they are removed. Our hoarder clearances usually take 2 to 3 days, depending on severity. We quote each one individually after seeing photos, a video or the property itself."),
  ("Will the neighbours know what is happening?", "We work discreetly and do not discuss the job with anyone but the client. If discretion is a particular worry, tell us when you enquire and we will plan around it."),
  ("What happens to things of value found during the clearance?", "They are set aside and handed to you or to the person you nominate. Searching for documents, cash and valuables is a standard part of a hoarder clearance, because they are so often hidden among ordinary items."),
 ],
@@ -190,7 +190,7 @@ EXTRA_GUIDES = [
 ]),
 ("What makes a clearance take longer", [
  "<strong>Volume.</strong> This is the main factor. A house with a full loft, garage and shed holds far more than its rooms suggest. A <a href='/services/hoarder-house-clearance/'>hoarder house clearance</a> usually takes 2 to 3 days depending on severity, because there is much more to remove and it has to be searched as it goes. See our guide to <a href='/guides/how-to-help-clear-a-hoarders-home/'>clearing a hoarder's home</a>.",
- "<strong>Access.</strong> Upper-floor flats without a lift, narrow staircases and long carries from where the vans can park all add time. Telling us about access when you enquire means it is allowed for in the plan and the quote.",
+ "<strong>Access.</strong> Upper-floor flats without a lift, narrow staircases and long carries from where the vans can park all add time. In the centre of <a href='/house-clearance-chester/'>Chester</a>, for example, vehicles can normally drive in only before 10.30am or after 4.30pm. Telling us about access when you enquire means it is allowed for in the plan and the quote.",
  "<strong>Searching and sorting.</strong> In a probate or bereavement clearance the team looks for documents, photographs and valuables as it works, and sets aside anything the family is keeping. That care takes a little longer than simply emptying a house, and it is worth it.",
 ]),
 ("How to keep it quick", [
@@ -209,8 +209,8 @@ EXTRA_GUIDES = [
 {
 "slug": "tenant-left-belongings-behind-landlord-guide",
 "cluster": "Specialist clearances",
-"title": "How Long Must a Landlord Keep a Tenant's Belongings? | HouseClear",
-"meta": "How long landlords in England and Wales must keep belongings a tenant leaves behind, what notice to give, what happens after an eviction, and when you can clear.",
+"title": "How Long Must a Landlord Keep a Tenant's Belongings?",
+"meta": "How long landlords in England and Wales must keep belongings a tenant leaves behind, what notice to give, and when the property can be cleared.",
 "h1": "What can a landlord do with belongings a tenant leaves behind?",
 "lead": "Items left in a rental still belong to the tenant. Here is the safe order of steps before anything is cleared.",
 "date": "2026-11-16",
@@ -241,7 +241,7 @@ EXTRA_GUIDES = [
  "If the tenant has not collected by the date in the notice, and you have followed the procedure, you can sell or dispose of what remains. If items are sold, the proceeds belong to the tenant after your reasonable costs, so keep a record of what was sold and for how much. Keep your photographs, inventory, copies of notices and proof of sending for several years.",
 ]),
 ("Arranging the clearance", [
- "Once you are legally free to clear, an <a href='/services/end-of-tenancy-clearance/'>end of tenancy clearance</a> removes everything in one visit and gives you a waste transfer note for your records, which shows the contents were disposed of lawfully. Our guide to <a href='/guides/what-is-a-waste-transfer-note/'>waste transfer notes</a> explains why that matters to a landlord.",
+ "Once you are legally free to clear, an <a href='/services/end-of-tenancy-clearance/'>end of tenancy clearance</a> removes everything in one visit and gives you a waste transfer note for your records, which records that the contents went to a registered waste carrier. Landlords should keep it for two years. Our guide to <a href='/guides/what-is-a-waste-transfer-note/'>waste transfer notes</a> explains why that matters to a landlord.",
  "We can collect keys from your letting agent and you do not need to attend. See <a href='/guides/do-i-need-to-be-there-for-a-house-clearance/'>whether you need to be there for a clearance</a>. For flats, our <a href='/services/flat-clearance/'>flat clearance</a> service covers stairs, lifts and managing agents. We will ask you to confirm you are entitled to clear the property, and we cannot advise on whether the legal steps have been met.",
 ]),
 ],

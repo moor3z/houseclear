@@ -1,7 +1,16 @@
-# Unique copy for each service page.
-SERVICES = [
+# Unique copy for each service page. [[price]] is filled in from facts.py.
+# "small_job": True shows the single-item and van-load prices on that page
+# instead of the whole-house starting price.
+from facts import fill
+
+SERVICES = fill([
 {
 "slug": "house-clearance",
+"sections": [
+("Where we clear houses", [
+  "We are based in Hawarden, on Deeside. Our main areas are <a href=\"/house-clearance-chester/\">Chester</a>, <a href=\"/house-clearance-flintshire/\">Flintshire</a>, <a href=\"/house-clearance-mold/\">Mold</a>, <a href=\"/house-clearance-buckley/\">Buckley</a>, <a href=\"/house-clearance-wrexham/\">Wrexham</a> and <a href=\"/house-clearance-prestatyn/\">Prestatyn</a>. Each page covers local access, parking and council rules. We also travel further across Cheshire, Merseyside and North Wales.",
+]),
+],
 "name": "House Clearance",
 "nav": "House Clearance",
 "title": "House Clearance | Fast, Insured & Compliant | HouseClear",
@@ -22,11 +31,12 @@ SERVICES = [
 "Digital waste transfer note and VAT invoice provided"
 ],
 "faqs": [
-("How much does a house clearance cost?", "Every property is different, so we price each clearance individually based on volume, access and the items involved. Send us a few photos or a brief description and we will provide a clear, fixed quote — usually the same day. There are no hidden charges, and resaleable items can reduce the price."),
-("How quickly can you clear a house?", "Most standard clearances are completed in a single day, and we can often attend within 24–72 hours of your enquiry. If you are working to a completion date or tenancy deadline, tell us and we will prioritise the booking."),
-("What happens to the items you remove?", "We sort every load. Reusable furniture and goods are donated to local charities or resold, recyclable materials go to licensed recycling facilities, and only genuine waste goes for disposal. You receive a digital waste transfer note confirming everything was handled legally."),
+("How much does a house clearance cost?", "House clearances start at [[price]]. Above that, the price depends on volume, access and the items involved. Send us a few photos or a short video and we will give you a fixed quote, usually the same day. There are no hidden charges, and resaleable items can reduce the price."),
+("How quickly can you clear a house?", "Most clearances are finished in a single day, usually 6 to 8 hours on site, and can be booked 2 to 3 days after you accept the quote. Urgent jobs can often be attended within 24 to 48 hours. If you are working to a completion date or tenancy deadline, tell us when you enquire."),
+("What happens to the items you remove?", "We sort every load. Reusable furniture and goods are donated to local charities or resold, recyclable materials go to licensed recycling facilities, and only genuine waste goes for disposal. You receive a digital waste transfer note recording what we took and when."),
 ("Do I need to be at the property?", "No. Many of our clients are landlords, executors or family members who live elsewhere. We can collect keys from an agent, solicitor or neighbour, send photos during the clearance, and confirm completion remotely."),
-("Are you licensed and insured?", "Yes. HouseClear is a registered waste carrier and carries full public liability insurance. We are happy to provide licence and insurance details with your quote — something we recommend asking of any clearance company.")
+("Are you licensed and insured?", "Yes. HouseClear is registered with both the Environment Agency ([[licence_ea]]) and Natural Resources Wales ([[licence_nrw]]), and carries full public liability insurance. We are happy to provide licence and insurance details with your quote — something we recommend asking of any clearance company."),
+("Will you clear the property carefully and respectfully?", "Yes. Our uniformed, insured team protects floors, doorways and staircases while working, and sets aside any documents, photographs and valuables for you to keep. We work at your pace, whether it is a probate, bereavement or general clearance.")
 ],
 "related": ["full-house-clearance", "partial-house-clearance", "probate-house-clearance", "flat-clearance"],
 },
@@ -41,7 +51,7 @@ SERVICES = [
 "sections": [
 ("Probate house clearance in Chester and Cheshire", [
 "Chester has a large stock of period and listed homes, and probate clearances make up a big share of our work in the city and across Cheshire and Flintshire. We work to completion dates set by local conveyancers, collect and return keys through solicitors and estate agents, and can visit, quote and hold a date before the grant of probate so the clearance happens promptly once the executor can act.",
-"See our <a href=\"/house-clearance-chester/\">Chester house clearance</a> and <a href=\"/house-clearance-cheshire/\">Cheshire</a> pages for the areas we cover."]),
+"See our <a href=\"/house-clearance-chester/\">Chester house clearance</a>, <a href=\"/house-clearance-flintshire/\">Flintshire</a> and <a href=\"/house-clearance-cheshire/\">Cheshire</a> pages for the areas we cover, or <a href=\"/house-clearance-prestatyn/\">house clearance in Prestatyn</a> if you are dealing with a property on the North Wales coast from a distance."]),
 ("For solicitors and executors", [
 "We can be instructed directly by a firm on behalf of an estate. On request we provide a written quote on letterhead, an itemised valuation of resaleable contents offset against the cost, VAT invoices addressed to the estate, a digital waste transfer note for the file, and before-and-after photos for executors who cannot attend.",
 "Practical reading for executors: <a href=\"/guides/clearing-a-house-during-probate/\">clearing a house during probate</a>, the <a href=\"/guides/house-clearance-checklist-for-executors/\">house clearance checklist for executors</a>, and <a href=\"/guides/what-is-a-waste-transfer-note/\">what a waste transfer note is</a>."]),
@@ -70,6 +80,10 @@ SERVICES = [
 },
 {
 "slug": "bereavement-house-clearance",
+"sections": [
+("If the loss is recent", [
+"There is no need to rush. Our guide to <a href=\"/guides/clearing-a-house-after-a-death/\">clearing a house after a death</a> covers what to do in the first weeks, before any clearance is booked. When you are ready, our local pages explain how we work in <a href=\"/house-clearance-chester/\">Chester</a>, <a href=\"/house-clearance-mold/\">Mold</a>, <a href=\"/house-clearance-prestatyn/\">Prestatyn</a> and the other areas we cover."]),
+],
 "name": "Bereavement House Clearance",
 "nav": "Bereavement Clearance",
 "title": "Bereavement House Clearance Cheshire & N. Wales | HouseClear",
@@ -100,6 +114,11 @@ SERVICES = [
 },
 {
 "slug": "partial-house-clearance",
+"small_job": True,
+"sections": [
+("Part clearance or skip?", [
+"A skip suits building waste you produce over days or weeks. For furniture and household contents a part clearance is usually less work. Our guide compares <a href=\"/guides/house-clearance-vs-skip-hire/\">house clearance and skip hire</a> in detail. If you would rather use the tip, check the council's rules first: our <a href=\"/house-clearance-buckley/\">Buckley</a> and <a href=\"/house-clearance-wrexham/\">Wrexham</a> pages explain what the local recycling centres accept."]),
+],
 "name": "Partial House Clearance",
 "nav": "Partial Clearance",
 "title": "Partial House Clearance | Rooms & Part Loads | HouseClear",
@@ -109,27 +128,31 @@ SERVICES = [
 "intro": [
 "Not every clearance is a whole house. Perhaps you are downsizing and only need the spare room and garage emptied, decluttering before a house sale, or removing old furniture ahead of a renovation. Our partial clearance service removes only the items you choose.",
 "You show us (or send photos of) what needs to go, we give you a fixed price for those items, and we remove them carefully — protecting floors and doorways as we work. Everything else in the home stays exactly where it is.",
-"It is a flexible, affordable alternative to hiring a skip: no permits, no loading it yourself, and no skip sitting on the drive for a week. We load, sweep up and leave the same day."
+"It is a flexible alternative to hiring a skip: no skip permit, no loading it yourself, and no skip sitting on the drive for a week. We load, sweep up and leave the same day."
 ],
 "includes": [
 "Single rooms, part loads or individual item removal",
 "Ideal for downsizing, decluttering and pre-sale tidy-ups",
 "Floors and doorways protected during removal",
 "Sofas, beds, wardrobes, white goods and awkward items handled",
-"Cheaper and easier than skip hire for most part loads",
+"No skip permit, no loading and nothing left on the drive",
 "Same-day sweep-up and responsible disposal"
 ],
 "faqs": [
-("Is there a minimum job size?", "Our minimum charge covers roughly a single-item collection — an old sofa or a washing machine, for example. From there, pricing is based on volume, so you only pay for the space your items take in the van."),
+("Is there a minimum charge?", "Yes. Single items, such as an old sofa or a washing machine, start at [[item]] including VAT. Van loads are [[van_low]] to [[van_high]] including VAT, depending on how much there is to take."),
 ("How does pricing work for a part clearance?", "Send us photos or a list of what needs to go and we will quote a fixed price. Because we charge by volume rather than by time, the price you are quoted is the price you pay."),
 ("Can you take items from upstairs or awkward spaces?", "Yes — that is a normal day for us. We dismantle beds and wardrobes where needed, protect the staircase and walls, and have the equipment to handle heavy or awkward pieces safely."),
-("Is a part clearance cheaper than a skip?", "Usually, yes. A typical part load costs less than skip hire once you factor in permits and your own time loading it — and unlike a skip, we do the lifting, we come when booked, and reusable items are donated rather than landfilled."),
+("Is a part clearance cheaper than a skip?", "It depends on the load. Our van loads are [[van_low]] to [[van_high]] including VAT, and that covers the lifting, loading, sorting and disposal. A skip can cost less if you are happy to load it yourself, so compare it with any road permit, your own time and the items a skip cannot take."),
 ("Can you separate items for charity?", "Gladly. Tell us which items you would like donated and we will keep them separate from waste. Good furniture in clean condition is usually rehomed through local charities.")
 ],
 "related": ["full-house-clearance", "house-clearance", "garage-clearance", "loft-clearance"],
 },
 {
 "slug": "full-house-clearance",
+"sections": [
+("How long it takes and what it costs", [
+"Most full clearances take 6 to 8 hours on site and finish the same day. Prices start at [[price]]. See <a href=\"/guides/how-long-does-a-house-clearance-take/\">how long a house clearance takes</a> and <a href=\"/guides/how-much-does-a-house-clearance-cost/\">how much a house clearance costs</a>. For parking and access where the house is, see our pages for <a href=\"/house-clearance-chester/\">house clearance in Chester</a>, <a href=\"/house-clearance-wrexham/\">Wrexham</a> and <a href=\"/house-clearance-flintshire/\">Flintshire</a>."]),
+],
 "name": "Full House Clearance",
 "nav": "Full Clearance",
 "title": "Full House Clearance | Cleared & Swept | HouseClear",
@@ -150,7 +173,7 @@ SERVICES = [
 "Full compliance paperwork on completion"
 ],
 "faqs": [
-("How long does a full house clearance take?", "A typical two or three bedroom home is cleared in one day. Larger properties, or homes with very full lofts and garages, may take two. We confirm the timescale with your quote so you can plan handovers and viewings with confidence."),
+("How long does a full house clearance take?", "A typical two or three bedroom home is cleared in one day, usually 6 to 8 hours on site. Larger properties, or homes with very full lofts and garages, may take two. We confirm the timescale with your quote so you can plan handovers and viewings with confidence."),
 ("Do you clear absolutely everything?", "Yes — unless you tell us otherwise. Anything you want kept is identified before we begin and either left in place or set aside. Everything else, including carpets and curtains if requested, is removed."),
 ("Can the value of the contents reduce the price?", "Often, yes. Where furniture or contents have genuine resale value, we offset that against the cost of the clearance and show it clearly on your quote. Occasionally contents value covers a significant part of the job."),
 ("What condition is the property left in?", "Empty and swept as standard. We are not a cleaning company, but the property is left tidy and presentable — suitable for viewings, inventory checks or trades starting work."),
@@ -160,6 +183,10 @@ SERVICES = [
 },
 {
 "slug": "hoarder-house-clearance",
+"sections": [
+("If you are helping someone who hoards", [
+"Where the person still lives in the home, their agreement comes first. Our guide on <a href=\"/guides/how-to-help-clear-a-hoarders-home/\">how to help clear a hoarder's home</a> covers safety, small steps and when to bring in a team. We visit discreetly across the area, including <a href=\"/house-clearance-wrexham/\">Wrexham</a>, <a href=\"/house-clearance-buckley/\">Buckley</a> and <a href=\"/house-clearance-mold/\">Mold</a>."]),
+],
 "name": "Hoarder House Clearance",
 "nav": "Hoarder Clearance",
 "title": "Hoarder House Clearance | Discreet Local Team | HouseClear",
@@ -182,6 +209,7 @@ SERVICES = [
 "faqs": [
 ("Will your team be discreet?", "Yes. We understand the sensitivity around hoarded properties. Our team never discusses jobs locally, and unmarked vehicles are available on request so neighbours simply see a removal in progress."),
 ("How do you price a hoarder clearance?", "By volume, after seeing the property or detailed photos. Hoarded homes hold more than they appear to, so we quote honestly rather than optimistically — the price we agree is the price you pay, even if the job takes longer than expected."),
+("How long does a hoarder clearance take?", "Usually 2 to 3 days, depending on how full the property is and how much searching is needed. We confirm the timescale with your quote, and the work can be done in stages if that suits the household better."),
 ("What if there are valuables buried in the clutter?", "We expect there to be. Our team checks bags, boxes, drawers and pockets as we clear, and everything of value — money, jewellery, documents, photographs — is collected and handed over. It is one of the most important parts of a hoarder clearance done properly."),
 ("Can the occupier be involved in decisions?", "Absolutely, and where the occupier is present we would encourage it. We can work alongside them, checking items before they are removed, and take breaks whenever needed. Rushing rarely helps anyone in these situations."),
 ("Can you deal with soiled or unpleasant waste?", "Yes. Our team is equipped for properties in poor condition, including soiled items, expired food and general neglect. Everything is bagged, removed and disposed of at licensed facilities.")
@@ -190,6 +218,12 @@ SERVICES = [
 },
 {
 "slug": "garage-clearance",
+"sections": [
+("Asbestos in older garages", [
+  "Some older garage roofs and panels contain asbestos cement, which cannot go in with a normal clearance. Leave it alone and tell us when you ask for a quote. In Flintshire, residents can book it in at two council sites, including the one in <a href=\"/house-clearance-buckley/\">Buckley</a>. Garages, workshops and outbuildings are also covered on our <a href=\"/house-clearance-mold/\">Mold</a> and <a href=\"/house-clearance-flintshire/\">Flintshire</a> pages.",
+]),
+],
+"small_job": True,
 "name": "Garage Clearance",
 "nav": "Garage Clearance",
 "title": "Garage Clearance | Junk & Bulky Items | HouseClear",
@@ -210,6 +244,7 @@ SERVICES = [
 "Floor swept and space left genuinely usable"
 ],
 "faqs": [
+("How much does a garage clearance cost?", "Van loads are [[van_low]] to [[van_high]] including VAT, depending on how much there is to take. If you only have one item to move, prices start at [[item]] including VAT. Send photos and we will give you a fixed quote, usually the same day."),
 ("How long does a garage clearance take?", "Most single garages are cleared in one to two hours. Doubles and heavily loaded garages take a little longer, but almost all are finished the same morning or afternoon we arrive."),
 ("Can you take paint, oil and chemicals?", "Part-used paint and household chemicals need licensed hazardous handling, which we can arrange or advise on — some items are best taken to your local household waste recycling centre free of charge, and we will tell you honestly which is cheaper for you."),
 ("Do you take metal and scrap?", "Yes, and it works in your favour — scrap metal has value, and we reflect that in your quote. Timber and cardboard are also separated for recycling rather than thrown in with general waste."),
@@ -220,6 +255,7 @@ SERVICES = [
 },
 {
 "slug": "loft-clearance",
+"small_job": True,
 "name": "Loft Clearance",
 "nav": "Loft Clearance",
 "title": "Loft Clearance | Attics Emptied Safely | HouseClear",
@@ -243,6 +279,7 @@ SERVICES = [
 ("Is it safe to clear a loft that isn't boarded?", "Yes — our team uses crawl boards to spread weight across the joists and works carefully around wiring and pipework. It is far safer than balancing on joists yourself, and it is something we do week in, week out."),
 ("Can you remove an old cold water tank?", "Usually, yes. Redundant tanks can often be cut down and removed through the hatch. We will confirm when we see it — occasionally very large tanks pre-date the hatch and need a different approach, and we will tell you honestly if so."),
 ("Will you check boxes before disposing of them?", "Yes, as standard. Lofts are where photographs, paperwork and keepsakes end up, so we open and check boxes as we clear, setting aside anything that looks personal or valuable for you to review."),
+("How much does a loft clearance cost?", "Van loads are [[van_low]] to [[van_high]] including VAT, depending on how much there is to take. If you only have one item to move, prices start at [[item]] including VAT. Send photos and we will give you a fixed quote, usually the same day."),
 ("How long does a loft clearance take?", "Most domestic lofts are cleared in one to three hours depending on how full they are and how easy the access is. We will give you a time estimate with your quote."),
 ("Can you clear the loft as part of a full house clearance?", "Of course — lofts are included in our full house clearance service whenever you ask. Booking them together is cheaper than two separate visits.")
 ],
@@ -255,7 +292,7 @@ SERVICES = [
 "title": "Flat Clearance & Apartment Clearances | HouseClear",
 "sections": [
 ("Flat clearances in Liverpool, Chester and the Wirral", [
-"Most of our flat clearances are in Liverpool city centre blocks, converted terraces and city-centre flats in Chester, and apartments across the Wirral and North Wales coast. Whether it is a studio or a three-bed penthouse, the process is the same: a fixed quote from photos or a visit, access planned in advance, and the flat and communal areas left clean.",
+"Most of our flat clearances are in Liverpool city centre blocks, converted terraces and city-centre flats in Chester, and apartments across the Wirral and North Wales coast. Our <a href=\"/house-clearance-chester/\">Chester page</a> covers access above the Rows, and our <a href=\"/house-clearance-prestatyn/\">Prestatyn page</a> covers retirement flats. Whether it is a studio or a three-bed penthouse, the process is the same: a fixed quote from photos or a visit, access planned in advance, and the flat and communal areas left clean.",
 "Flat clearances are priced by volume like any other clearance, with stairs, lift access and parking factored into the quote up front. See <a href=\"/guides/how-much-does-a-house-clearance-cost/\">how clearance prices work</a>."]),
 ("Apartment clearance: lifts, stairs and managing agents", [
 "Apartment buildings come with rules. We book service lifts, send insurance details to managing agents ahead of time, work within permitted hours, and protect lift interiors and hallways as we go. If the building has no lift, we plan crew size around the stairs so the job still finishes on the day.",
@@ -282,12 +319,16 @@ SERVICES = [
 ("Can you deal with the building's managing agent?", "Yes. If the block requires booking a service lift, providing insurance details or working set hours, we will handle that directly with the agent or concierge — just put us in touch."),
 ("What about parking in city centres?", "We plan it before we arrive. Where loading bays or permits are needed — common in central Liverpool and Chester — we arrange them, and any unavoidable costs are shown clearly in your quote rather than added later."),
 ("Can large furniture come out of a small flat?", "Almost always. Sofas, beds and wardrobes that went in can come out, and where they genuinely cannot, we dismantle them. It is a routine part of flat clearances for our team."),
-("Do you clear flats for landlords between tenancies?", "Frequently. We clear abandoned belongings, remove old furniture, and provide the waste transfer documentation landlords need for their records — often within 48 hours so relet works can start.")
+("Do you clear flats for landlords between tenancies?", "Frequently. We clear abandoned belongings, remove old furniture, and provide the waste transfer note landlords need for their records. Most are booked within 2 to 3 days, and urgent ones can often be attended within 24 to 48 hours.")
 ],
 "related": ["end-of-tenancy-clearance", "house-clearance", "partial-house-clearance", "full-house-clearance"],
 },
 {
 "slug": "end-of-tenancy-clearance",
+"sections": [
+("If the tenant has left belongings behind", [
+"Items a tenant leaves behind still belong to the tenant, so notice normally has to be given before anything is cleared. Our guide explains <a href=\"/guides/tenant-left-belongings-behind-landlord-guide/\">how long a landlord must keep a tenant's belongings</a> in England and Wales. For rentals near our base, see <a href=\"/house-clearance-wrexham/\">house clearance in Wrexham</a>, <a href=\"/house-clearance-chester/\">Chester</a> and <a href=\"/house-clearance-flintshire/\">Flintshire</a>."]),
+],
 "name": "End of Tenancy Clearance",
 "nav": "End of Tenancy",
 "title": "End of Tenancy Clearance Cheshire & N. Wales | HouseClear",
@@ -297,7 +338,7 @@ SERVICES = [
 "intro": [
 "Every void day costs a landlord money. When a tenancy ends and the property is left full — abandoned furniture, bagged rubbish, a garage of belongings — HouseClear clears it quickly so cleaning, maintenance and reletting can start on schedule.",
 "We work for private landlords, letting agents and housing providers across Cheshire, Merseyside and North Wales, and we understand what they need: reliable booking, honest fixed quotes from photos, tidy work, and a digital waste transfer note for the file. Tenants moving out also use us to clear unwanted items before check-out and protect their deposit.",
-"Most end of tenancy clearances are completed within 48 hours of instruction, and keys can be collected from and returned to your agent so nobody has to meet us on site."
+"End of tenancy clearances can usually be booked within 2 to 3 days of accepting the quote, and urgent voids can often be attended within 24 to 48 hours. Keys can be collected from and returned to your agent, so nobody has to meet us on site."
 ],
 "includes": [
 "Abandoned furniture, belongings and rubbish removed",
@@ -308,12 +349,12 @@ SERVICES = [
 "Priority bookings to protect relet dates"
 ],
 "faqs": [
-("How quickly can you turn a property around?", "Usually within 48 hours of instruction, and same-day or next-day slots are often available for urgent voids. Tell us your relet or inspection date and we will work to it."),
+("How quickly can you turn a property around?", "Usually within 2 to 3 days of accepting the quote, and urgent voids can often be attended within 24 to 48 hours. Most properties are cleared in a single day. Tell us your relet or inspection date and we will work to it."),
 ("Can you quote from photos without visiting?", "Yes — most of our landlord and agent work is quoted from photos or a video walkthrough. The quote is fixed, so what we agree is what you pay."),
-("What paperwork do landlords receive?", "A digital waste transfer note confirming legal disposal, plus a VAT invoice. If your agent needs our waste carrier licence and insurance certificates for their approved contractor list, we will happily supply them."),
+("What paperwork do landlords receive?", "A digital waste transfer note, which landlords should keep for two years, plus a VAT invoice. If your agent needs our waste carrier licences and insurance certificates for their approved contractor list, we will happily supply them."),
 ("What about items the tenant left behind?", "We clear abandoned belongings as instructed, but responsibility for following the correct legal process on abandoned goods sits with the landlord or agent — most have a standard procedure, and we simply recommend confirming that step has been completed before booking."),
 ("Do you offer accounts for agents with regular work?", "Yes. Letting agents with regular clearances can arrange monthly invoicing and a single point of contact, which keeps bookings quick and paperwork simple.")
 ],
 "related": ["flat-clearance", "full-house-clearance", "house-clearance", "partial-house-clearance"],
 },
-]
+])

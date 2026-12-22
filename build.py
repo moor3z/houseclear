@@ -5,19 +5,18 @@ Output: ./site/  — deploy the contents of that folder to Netlify / any static 
 To add a service or location later, add an entry to services_data.py or
 locations_data.py and re-run this script.
 """
-import os, json, shutil, html
+import os, json, shutil, html, datetime
+from consent import cookie_banner, cookie_settings_button, map_panel
+from facts import (PRICE_FROM, PRICE_FROM_NET, PRICE_ITEM, PRICE_VAN_LOW, PRICE_VAN_HIGH,
+                   SMALL_PRICES, LICENCE_EA, LICENCE_NRW)
 from services_data import SERVICES
-from locations_data import LOCATIONS
+from locations_data import LOCATIONS, PRIORITY_AREAS
 from guides_data import GUIDES, GUIDE_CLUSTERS
 
 # ---------------------------------------------------------------- config ---
 DOMAIN   = "https://houseclear.uk"                  # live domain (Cloudflare)
-PHONE      = "01244 722 330"        # HouseClear line (default sitewide)
+PHONE      = "01244 722 330"        # HouseClear's own line, shown on every page
 PHONE_E164 = "+441244722330"
-# 0151 440 3704 is Tidy Up Ltd's number and is no longer shown on HouseClear.
-# Aliased to the HouseClear line so any leftover reference stays correct.
-PHONE2      = PHONE
-PHONE2_E164 = PHONE_E164
 WA_LINK  = "https://wa.me/message/R42OUVB7Q6DHE1"   # WhatsApp Business link
 GBP_URL  = "https://maps.app.goo.gl/ENYvPdr3JCx8Pux27"  # Google Business Profile
 EMAIL    = "steven@tidyupltd.com"
@@ -25,21 +24,23 @@ GA4_ID   = "G-YB5WR0VBCF"                           # HouseClear GA4 property, h
 COMPANY_NO = "14294404"
 REG_OFFICE = "Unit 5 Catherine Court, Manor Lane, Hawarden, Deeside, CH5 3NU"
 VAT_NO     = "441151045"
-WASTE_LIC  = "CBDU464597"
-REGISTER_URL = "https://environment.data.gov.uk/public-register/waste-carriers-brokers/registration/CBDU464597"
+REGISTER_URL = "https://environment.data.gov.uk/public-register/waste-carriers-brokers/registration/" + LICENCE_EA
+# NRW has no page per registration, so this is its search page
+NRW_REGISTER_URL = "https://naturalresources.wales/permits-and-permissions/waste-carriers-brokers-and-dealers-public-register/"
 BIZ_NAME = "HouseClear"
-PRICE_FROM, PRICE_FROM_NET = "£600", "£500 + VAT"
+# Starting price: PRICE_FROM and PRICE_FROM_NET live in facts.py
 # GitHub Pages preview support:
 #   BASE_PATH=/repo-name OUT_DIR=docs python3 build.py
 # rewrites internal links for a subfolder host and noindexes every page.
 BASE  = os.environ.get("BASE_PATH", "").rstrip("/")
 OUT   = os.path.join(os.path.dirname(__file__), os.environ.get("OUT_DIR", "site"))
 
-AREAS_HEADLINE = ["Cheshire", "Flintshire", "Liverpool", "The Wirral", "Denbighshire"]
-
-_PHONE_OVERRIDE = None  # (display, e164) — set per-page for regional numbers
 def cur_phone():
-    return _PHONE_OVERRIDE or (PHONE, PHONE_E164)
+    return PHONE, PHONE_E164
+
+def in_loc(l):
+    """'in Chester', 'on the Wirral' — for headings and sentences."""
+    return l.get("in_name", f"in {l['short']}")
 
 def loc_url(slug): return f"/{slug}/"
 def svc_url(slug): return f"/services/{slug}/"
@@ -72,17 +73,23 @@ def esc_keep_links(text):
 
 
 
-def ga_snippet():
-    """GA4 only when a real Measurement ID is configured; injected after load so it never blocks render."""
-    if not GA4_ID or GA4_ID.startswith("G-XXXX"):
-        return "<!-- GA4: set GA4_ID in build.py to enable analytics -->"
-    return f"""<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA4_ID}');
-window.addEventListener('load',function(){{var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id={GA4_ID}';document.head.appendChild(s);}});</script>"""
-
-def head(title, meta, canonical, schema_blocks):
+def head(title, meta, canonical, schema_blocks, noindex=False, article=None):
+    """noindex pages carry no canonical (the two signals contradict each other).
+    article = (published, modified) ISO dates, for guides."""
     schemas = "\n".join(
         f'<script type="application/ld+json">{json.dumps(b, ensure_ascii=False)}</script>'
         for b in schema_blocks)
+    if noindex:
+        robots = '<meta name="robots" content="noindex">'
+    else:
+        robots = (f'<meta name="robots" content="index, follow, max-image-preview:large">\n'
+                  f'<link rel="canonical" href="{DOMAIN}{canonical}">')
+    og_type = "website"
+    article_meta = ""
+    if article:
+        og_type = "article"
+        article_meta = (f'\n<meta property="article:published_time" content="{article[0]}">'
+                        f'\n<meta property="article:modified_time" content="{article[1]}">')
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -90,8 +97,9 @@ def head(title, meta, canonical, schema_blocks):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(meta)}">
-<link rel="canonical" href="{DOMAIN}{canonical}">
-<meta property="og:type" content="website">
+{robots}
+<meta property="og:type" content="{og_type}">{article_meta}
+<meta property="og:locale" content="en_GB">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(meta)}">
 <meta property="og:url" content="{DOMAIN}{canonical}">
@@ -99,6 +107,7 @@ def head(title, meta, canonical, schema_blocks):
 <meta property="og:image" content="{DOMAIN}/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{BIZ_NAME} house clearance across Cheshire, North Wales, Liverpool and the Wirral">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{DOMAIN}/assets/og-image.jpg">
 <meta name="theme-color" content="#0A2540">
@@ -107,7 +116,6 @@ def head(title, meta, canonical, schema_blocks):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-{ga_snippet()}
 <link rel="stylesheet" href="/assets/styles.css?v={ASSET_VER['styles.css']}">
 {schemas}
 </head>
@@ -313,15 +321,15 @@ TRUST_ICONS = {
 
 def trust_section():
     points = [
-        ("licence", "Licensed waste carrier", "Registered with the Environment Agency. Your waste is our legal responsibility from the moment we load it — and your digital waste transfer note proves it."),
+        ("licence", "Licensed waste carrier", "Registered with both the Environment Agency and Natural Resources Wales, and you can check us on their public registers. Every clearance comes with a digital waste transfer note showing who took what, and when."),
         ("shield", "Fully insured team", "Public liability insurance covers every job, and our uniformed team treats your property — and your neighbours — with respect."),
         ("recycle", "Recycling comes first", "Reusable furniture and goods are donated or resold, recyclables are recovered, and only genuine waste goes for disposal."),
-        ("tag", "Clear, honest pricing", "Fixed quotes before we start, VAT invoices on completion, and finance options available on larger clearances where helpful."),
+        ("tag", "Clear, honest pricing", "Fixed quotes before we start, VAT invoices on completion, and you can pay with PayPal."),
     ]
     cards = "".join(f'<div class="trust-card"><span class="trust-icon">{TRUST_ICONS[i]}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for i, t, d in points)
     return f"""<section class="section" id="why-houseclear"><div class="wrap">
 <h2>Why people choose {BIZ_NAME}</h2>
-<p class="section-intro">A clearance company you can hand the keys to — and the paperwork to back it up. From <a href="/house-clearance-chester/">house clearance in Chester</a> to <a href="/house-clearance-liverpool/">Liverpool</a>, <a href="/house-clearance-wirral/">the Wirral</a> and <a href="/house-clearance-prestatyn/">the North Wales coast</a>. <a href="/about/">More about HouseClear and our credentials</a>.</p>
+<p class="section-intro">A clearance company you can hand the keys to — and the paperwork to back it up. From <a href="/house-clearance-chester/">house clearance in Chester</a> and <a href="/house-clearance-wrexham/">Wrexham</a> to <a href="/house-clearance-flintshire/">Flintshire</a> and <a href="/house-clearance-prestatyn/">Prestatyn</a>. <a href="/about/">More about HouseClear and our credentials</a>.</p>
 <div class="trust-grid">{cards}</div></div></section>"""
 
 def services_grid(slugs=None, title="Our clearance services", intro=None, current=None):
@@ -349,9 +357,22 @@ def areas_grid(slugs=None, title="Areas we cover", intro=None, current=None):
 <h2>{esc(title)}</h2>{intro_html}
 <div class="area-chips area-chips-even">{''.join(chips)}</div></div></section>"""
 
+def main_areas(title, intro, more_title="More areas we cover"):
+    """Cards for PRIORITY_AREAS, then every other area as chips."""
+    cards = "".join(
+        f'<a class="svc-card area-card" href="{loc_url(sl)}"><h3>House clearance {esc(in_loc(LOC[sl]))}</h3><p>{esc(LOC[sl]["card"])}</p></a>'
+        for sl in PRIORITY_AREAS)
+    chips = "".join(
+        f'<a class="area-chip" href="{loc_url(l["slug"])}">{esc(l["short"])}</a>'
+        for l in sorted(LOCATIONS, key=lambda x: x["short"]) if l["slug"] not in PRIORITY_AREAS)
+    return f"""<section class="section" id="areas"><div class="wrap">
+<h2>{esc(title)}</h2><p class="section-intro">{esc(intro)}</p>
+<div class="svc-grid area-cards">{cards}</div>
+<h3 class="more-areas">{esc(more_title)}</h3>
+<div class="area-chips area-chips-even">{chips}</div></div></section>"""
+
 # --- Testimonials -----------------------------------------------------------
-# IMPORTANT (DMCC Act 2024): the reviews below are PLACEHOLDERS for layout
-# only. Replace with genuine, verifiable customer reviews before going live.
+# Genuine Google reviews only (DMCC Act 2024 bans fake or misleading reviews).
 # Google rating — update these two numbers as the profile grows
 GOOGLE_RATING = "5.0"
 GOOGLE_REVIEW_COUNT = 28
@@ -384,7 +405,7 @@ def form_proof():
 
 def review_cards(items):
     return "".join(
-        f'<figure class="review-card"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>{esc(q)}</blockquote><figcaption><span class="review-avatar" aria-hidden="true">{esc(n[:1])}</span><span><strong>{esc(n)}</strong><span>{esc(w)}</span></span></figcaption></figure>'
+        f'<figure class="review-card"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>{esc(q)}</blockquote><figcaption><span class="review-avatar" aria-hidden="true">{esc(n[:1])}</span><span><strong>{esc(n)}</strong><span>{esc(w)}</span></span></figcaption></figure>'
         for q, n, w in items)
 
 # Rotation pool: short reviews spaced out so every 3-card window has substance
@@ -443,7 +464,7 @@ def quote_form(compact=False, prefix="qf"):
        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script> -->
   <!-- <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY"></div> -->
   <button type="submit" class="btn btn-primary btn-lg btn-block">Request My Free Quote</button>
-  <p class="form-privacy">We only use your details to respond to your enquiry. No mailing lists, no nonsense.</p>
+  <p class="form-privacy">We only use your details to respond to your enquiry. No mailing lists. See our <a href="/privacy/">privacy notice</a>.</p>
 </form>"""
 
 def quote_section():
@@ -453,7 +474,8 @@ def quote_section():
   <h2>Get your free quote</h2>
   <p>Tell us a little about the property and we'll come back with a fixed price — most quotes go back the same day. Photos help us quote fastest: send them straight over on <a href="{WA_LINK}" rel="noopener">WhatsApp</a>.</p>
   <ul class="tick-list">
-    <li>Clearances start at {PRICE_FROM} including VAT ({PRICE_FROM_NET}) — <a href="/guides/how-much-does-a-house-clearance-cost/">see how pricing works</a></li>
+    <li>House clearances from {PRICE_FROM} including VAT ({PRICE_FROM_NET}) — <a href="/guides/how-much-does-a-house-clearance-cost/">see how pricing works</a></li>
+    <li>{SMALL_PRICES}</li>
     <li>Fixed price — what we quote is what you pay</li>
     <li>No obligation and no pushy follow-up calls</li>
     <li>Prefer to talk? Call <a href="tel:{p164}">{p}</a> or <a href="{WA_LINK}" rel="noopener">WhatsApp us</a></li>
@@ -467,7 +489,7 @@ def map_section():
     return f"""<section class="section section-grey map-section"><div class="wrap">
 <h2>Find HouseClear on Google</h2>
 <p class="section-intro">Serving Cheshire, Flintshire, Denbighshire, Liverpool, Wrexham and the Wirral from our Deeside base.</p>
-<div class="map-panel"><iframe src="{embed}" title="HouseClear on Google Maps" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+{map_panel(embed)}
 <div class="map-actions">
   <a class="btn btn-primary" href="{GBP_URL}" rel="noopener">View our Google profile</a>
   <a class="btn btn-ghost" href="{GBP_URL}" rel="noopener">Leave us a review</a>
@@ -496,10 +518,12 @@ def footer():
       <a href="/quote/">Get a free quote</a>
       <a href="/services/">All services</a>
       <a href="/areas/">All areas</a>
+      <a href="/privacy/">Privacy</a>
+      {cookie_settings_button()}
     </nav>
     <p class="footer-legal">{BIZ_NAME} is a trading name of <a href="https://tidyupltd.com" rel="noopener">Tidy Up Ltd</a>, registered in England and Wales.<br>Registered office: {REG_OFFICE}</p>
-    <p class="footer-reg"><span>Company No: {COMPANY_NO}</span><span>VAT No: {VAT_NO}</span><span>Waste Carrier Licence: <a href="{REGISTER_URL}" rel="noopener">{WASTE_LIC}</a></span></p>
-    <p class="footer-copy">&copy; 2026 {BIZ_NAME}. All rights reserved.</p>
+    <p class="footer-reg"><span>Company No: {COMPANY_NO}</span><span>VAT No: {VAT_NO}</span><span>Waste Carrier (England): <a href="{REGISTER_URL}" rel="noopener">{LICENCE_EA}</a></span><span>Waste Carrier (Wales): <a href="{NRW_REGISTER_URL}" rel="noopener">{LICENCE_NRW}</a></span></p>
+    <p class="footer-copy">&copy; {datetime.date.today().year} {BIZ_NAME}. All rights reserved.</p>
   </div>
 </footer>
 <div class="sticky-callbar" role="navigation" aria-label="Quick contact">
@@ -507,39 +531,60 @@ def footer():
   <a href="{WA_LINK}" class="scb-wa" rel="noopener">{wa_icon()} WhatsApp</a>
   <a href="mailto:{EMAIL}" class="scb-email">{mail_icon()} Email</a>
 </div>
+{cookie_banner(GA4_ID)}
 <script src="/assets/site.js?v={ASSET_VER['site.js']}" defer></script>
 </body></html>"""
 
 # ---------------------------------------------------------------- schema ---
-def local_business_schema():
+def business_core():
+    """The facts that identify the business. Used in full on the homepage and as
+    a compact node on every other page, so each page's @id references resolve
+    without the crawler having to fetch the homepage."""
     return {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
         "@id": DOMAIN + "/#business",
         "name": BIZ_NAME,
         "legalName": "Tidy Up Ltd",
-        "description": "Professional house clearance services across Cheshire, Flintshire, Liverpool, the Wirral and Denbighshire. HouseClear is a trading name of Tidy Up Ltd.",
         "url": DOMAIN + "/",
         "telephone": PHONE_E164,
+        "image": DOMAIN + "/assets/og-image.jpg",
+        "logo": DOMAIN + "/assets/icon-512.png",
+        "priceRange": f"Single items from {PRICE_ITEM}, house clearances from {PRICE_FROM}, inc. VAT",
+        "address": {"@type": "PostalAddress",
+                    "streetAddress": "Unit 5 Catherine Court, Manor Lane, Hawarden",
+                    "addressLocality": "Deeside", "addressRegion": "Flintshire",
+                    "postalCode": "CH5 3NU", "addressCountry": "GB"},
+    }
+
+def website_schema():
+    return {"@context": "https://schema.org", "@type": "WebSite",
+            "@id": DOMAIN + "/#website", "name": BIZ_NAME,
+            "url": DOMAIN + "/", "inLanguage": "en-GB",
+            "publisher": {"@id": DOMAIN + "/#business"}}
+
+def local_business_schema():
+    # No "geo": customers do not visit the office, and the old coordinates were
+    # the centre of the Google map embed, several miles from Hawarden.
+    return {
+        **business_core(),
+        "description": "Professional house clearance services across Cheshire, Flintshire, Liverpool, the Wirral and Denbighshire. HouseClear is a trading name of Tidy Up Ltd.",
         "contactPoint": [
             {"@type": "ContactPoint", "telephone": PHONE_E164, "contactType": "customer service", "areaServed": "GB"}],
         "email": EMAIL,
-        "image": DOMAIN + "/assets/og-image.jpg",
-        "priceRange": f"From {PRICE_FROM} inc. VAT",
-        "address": {"@type": "PostalAddress", "streetAddress": "Unit 5 Catherine Court, Manor Lane", "addressLocality": "Hawarden, Deeside", "addressRegion": "Flintshire", "postalCode": "CH5 3NU", "addressCountry": "GB"},
         "vatID": "GB441151045",
         "identifier": {"@type": "PropertyValue", "propertyID": "Companies House company number", "value": COMPANY_NO},
-        "hasCredential": {"@type": "EducationalOccupationalCredential",
-                          "credentialCategory": "Waste carrier registration",
-                          "identifier": "CBDU464597",
-                          "url": REGISTER_URL,
-                          "recognizedBy": {"@type": "GovernmentOrganization", "name": "Environment Agency"}},
-        "geo": {"@type": "GeoCoordinates", "latitude": 53.1714193, "longitude": -2.7883998},
-        "logo": DOMAIN + "/assets/icon-512.png",
+        "hasCredential": [
+            {"@type": "EducationalOccupationalCredential",
+             "credentialCategory": "Waste carrier registration",
+             "identifier": number, "url": url,
+             "recognizedBy": {"@type": "GovernmentOrganization", "name": regulator}}
+            for number, url, regulator in (
+                (LICENCE_EA, REGISTER_URL, "Environment Agency"),
+                (LICENCE_NRW, NRW_REGISTER_URL, "Natural Resources Wales"))],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "House clearance services",
             "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": DOMAIN + svc_url(s["slug"])}} for s in SERVICES]},
-        "areaServed": [{"@type": "AdministrativeArea", "name": n} for n in
-                       ["Cheshire", "Flintshire", "Liverpool", "Wirral", "Denbighshire", "Wrexham"]],
+        "areaServed": [place_entity(n) for n in COVERAGE],
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
             "opens": "08:00", "closes": "18:00"}],
@@ -588,25 +633,34 @@ def place_entity(name):
         p["sameAs"] = _WIKI + article
     return p
 
-def service_schema(name, desc, url, area=None):
+COVERAGE = ["Cheshire", "Flintshire", "Liverpool", "Wirral", "Denbighshire", "Wrexham"]
+
+def service_schema(name, desc, url, area=None, small_job=False):
     if not area:
-        names = ["Cheshire", "Flintshire", "Liverpool", "Wirral", "Denbighshire", "Wrexham"]
+        names = COVERAGE
     elif area == "Widnes & Runcorn":
         names = ["Widnes", "Runcorn"]
     else:
         names = [area]
     s = {"@context": "https://schema.org", "@type": "Service",
          "@id": DOMAIN + url + "#service",
-         "serviceType": name, "name": name, "description": desc,
+         "serviceType": "House clearance" if area else name,
+         "name": name, "description": desc,
          "url": DOMAIN + url,
          "provider": {"@id": DOMAIN + "/#business"},
-         "areaServed": [place_entity(n) for n in names],
-         # Real published starting price (£600 inc. VAT); no rich result, describes the offer
-         "offers": {"@type": "Offer",
-                    "priceSpecification": {"@type": "PriceSpecification",
-                                           "minPrice": int(PRICE_FROM.lstrip("£")),
-                                           "priceCurrency": "GBP",
-                                           "valueAddedTaxIncluded": True}}}
+         "areaServed": [place_entity(n) for n in names]}
+    # Real published prices; no rich result, they describe the offer
+    def offer(label, low, high=None):
+        spec = {"@type": "PriceSpecification", "minPrice": int(low.lstrip("£")),
+                "priceCurrency": "GBP", "valueAddedTaxIncluded": True}
+        if high:
+            spec["maxPrice"] = int(high.lstrip("£"))
+        return {"@type": "Offer", "name": label, "priceSpecification": spec}
+    if small_job:
+        s["offers"] = [offer("Single item", PRICE_ITEM),
+                       offer("Van load", PRICE_VAN_LOW, PRICE_VAN_HIGH)]
+    else:
+        s["offers"] = offer("House clearance", PRICE_FROM)
     return s
 
 # ----------------------------------------------------------------- pages ---
@@ -620,8 +674,8 @@ def write(path, content):
                           .replace('action="/', f'action="{BASE}/'))
         # Keep the preview out of search indexes (avoids duplicate content
         # competing with the live domain)
-        if 'name="robots"' not in content:
-            content = content.replace("</head>", '<meta name="robots" content="noindex, nofollow">\n</head>', 1)
+        content = _re.sub(r'<meta name="robots" content="[^"]*">',
+                          '<meta name="robots" content="noindex, nofollow">', content, count=1)
     with open(full, "w", encoding="utf-8") as f:
         f.write(content)
 
@@ -632,8 +686,9 @@ def webpage_schema(url, title, schema_blocks):
     n = {"@context": "https://schema.org", "@type": "WebPage",
          "@id": DOMAIN + url + "#webpage", "url": DOMAIN + url,
          "name": title, "inLanguage": "en-GB",
-         "isPartOf": {"@id": DOMAIN + "/#website"},
-         "about": {"@id": DOMAIN + "/#business"}}
+         "isPartOf": {"@id": DOMAIN + "/#website"}}
+    if "Article" not in types:  # a guide is about its topic, not about us
+        n["about"] = {"@id": DOMAIN + "/#business"}
     if "BreadcrumbList" in types and types["BreadcrumbList"].get("@id"):
         n["breadcrumb"] = {"@id": types["BreadcrumbList"]["@id"]}
     main = types.get("Service") or types.get("Article")
@@ -646,7 +701,15 @@ def page(url, title, meta, schema_blocks, body, active=""):
     if not any(isinstance(b, dict) and str(b.get("@type", "")).endswith("Page") and b.get("@type") != "FAQPage"
                for b in schema_blocks):
         schema_blocks = list(schema_blocks) + [webpage_schema(url, title, schema_blocks)]
-    doc = head(title, meta, url, schema_blocks) + header_nav(active) + f'<main id="main">{body}</main>' + footer()
+    # Every page names the business and the website its nodes refer to
+    types = {b.get("@type"): b for b in schema_blocks}
+    if "LocalBusiness" not in types:
+        schema_blocks = list(schema_blocks) + [business_core()]
+    if "WebSite" not in types:
+        schema_blocks = list(schema_blocks) + [website_schema()]
+    art = types.get("Article")
+    dates = (art["datePublished"], art["dateModified"]) if art else None
+    doc = head(title, meta, url, schema_blocks, article=dates) + header_nav(active) + f'<main id="main">{body}</main>' + footer()
     write(url.rstrip("/") + "/index.html" if url != "/" else "/index.html", doc)
     return url
 
@@ -664,18 +727,21 @@ def homepage():
 </div></section>"""
     body += trust_section()
     body += services_grid(intro="From single-item collections to complete house clearances — every job insured, documented and disposed of responsibly. We handle house clearances of every kind across the region.")
-    body += areas_grid(intro="Local teams covering Cheshire, Flintshire, Denbighshire, Liverpool, Wrexham and the Wirral.")
+    body += main_areas("Where we clear houses",
+                       "Based in Hawarden, we cover Chester, Flintshire and Wrexham, the North Wales coast, and further into Cheshire and Merseyside.")
     body += how_it_works()
     body += testimonials_section(items=TESTIMONIALS[:6])
     home_faqs = [
-        ("How much does a house clearance cost?", f"Our house clearances start at {PRICE_FROM} including VAT ({PRICE_FROM_NET}). Larger or fuller properties are priced by volume, access and any resale value, and the quote is fixed before we start. Our cost guide explains what moves the price."),
+        ("How much does a house clearance cost?", f"Our house clearances start at {PRICE_FROM} including VAT ({PRICE_FROM_NET}). Larger or fuller properties are priced by volume, access and any resale value. For smaller jobs, single items start at {PRICE_ITEM} and van loads are {PRICE_VAN_LOW} to {PRICE_VAN_HIGH}, including VAT. Every quote is fixed before we start."),
         ("How long does a house clearance take?", "Most of our house clearances take 6 to 8 hours on site and are finished in one day, usually starting at 8am. Hoarded or very full properties take 2 to 3 days. Jobs can normally be booked 2 to 3 days after you accept the quote, and urgent clearances can often be attended within 24 to 48 hours."),
         ("How do I get a house clearance quote?", "Send a few photos over WhatsApp, use our quote form, or book a free visit. We price by volume and confirm a fixed quote — usually the same day — with no obligation."),
-        ("Are you licensed and insured?", "Yes. HouseClear is a registered waste carrier with full public liability insurance, and every clearance comes with a digital waste transfer note and a VAT invoice."),
+        ("Are you licensed and insured?", f"Yes. HouseClear is registered as a waste carrier with the Environment Agency ({LICENCE_EA}) and Natural Resources Wales ({LICENCE_NRW}), and has full public liability insurance. Every clearance comes with a digital waste transfer note and a VAT invoice."),
         ("What happens to the items you clear?", "Reusable furniture and household goods are donated to local charities or resold, recyclables are recovered at licensed facilities, and only genuine waste goes for disposal."),
-        ("Which areas do you cover?", "Cheshire, Flintshire, Denbighshire, Liverpool, Wrexham and the whole Wirral peninsula — including Chester, Ellesmere Port, Northwich, Mold, Rhyl and Prestatyn."),
+        ("Which areas do you cover?", "Cheshire, Flintshire, Denbighshire, Liverpool, Wrexham and the whole Wirral peninsula. Our main areas are Chester, Flintshire, Mold, Buckley, Wrexham and Prestatyn."),
         ("Can you help with probate or bereavement clearances?", "Yes — sensitively and at your pace. We set aside keepsakes and documents as we work, liaise with solicitors where needed, and provide paperwork suitable for estate accounting."),
-        ("Do you offer finance on larger clearances?", "On larger jobs, yes — spread-cost options are available where relevant. Ask when you enquire and we will explain what applies to your clearance."),
+        # Do not describe PayPal Pay in 3 in our own words: PayPal must approve that
+        # wording (it is a financial promotion). Use PayPal's own message code instead.
+        ("Can I pay with PayPal?", "Yes, we accept PayPal. When you pay, PayPal shows you which of its payment options are available to you."),
     ]
     body += faq_section(home_faqs)
     body += quote_section()
@@ -683,10 +749,7 @@ def homepage():
     body += cta_band()
     schemas = [
         local_business_schema(),
-        {"@context": "https://schema.org", "@type": "WebSite",
-         "@id": DOMAIN + "/#website", "name": BIZ_NAME,
-         "url": DOMAIN + "/", "inLanguage": "en-GB",
-         "publisher": {"@id": DOMAIN + "/#business"}},
+        website_schema(),
         faq_schema(home_faqs),
     ]
     URLS.append(page("/", 
@@ -706,7 +769,7 @@ def services_hub():
     body += cta_band("Not sure which service you need?", "Describe the job in a sentence or two and we'll point you the right way — no obligation.")
     URLS.append(page("/services/",
         "House Clearance Services | HouseClear",
-        "HouseClear's services: full and partial house clearance, probate and bereavement clearances, hoarder, garage, loft and flat clearances.",
+        "HouseClear's services: full and partial house clearance, probate, bereavement, hoarder and end of tenancy clearances, plus flats, garages and lofts.",
         [breadcrumb_schema(trail)], body, active="services"))
 
 def areas_hub():
@@ -715,12 +778,14 @@ def areas_hub():
                 small=True, eyebrow="Coverage")
     trail = [("Home", "/"), ("Areas We Cover", "/areas/")]
     body = breadcrumbs(trail) + body
-    body += areas_grid(title="Find your area", intro="Every area page covers local response times, the neighbourhoods we serve and answers to common local questions.")
+    body += main_areas("Find your area",
+                       "Each page covers local access and parking, council recycling rules, the neighbourhoods we serve and answers to common questions.",
+                       more_title="All other areas")
     body += services_grid()
     body += cta_band("Just outside these areas?", "We often travel a little further for full clearances — ask and we'll tell you straight away if we can help.")
     URLS.append(page("/areas/",
         "Areas We Cover | HouseClear House Clearance",
-        "HouseClear covers Cheshire, Flintshire, Denbighshire, Liverpool, Wrexham and the Wirral — including Chester, Northwich, Mold, Rhyl and Prestatyn.",
+        "HouseClear covers Chester, Flintshire, Mold, Buckley, Wrexham and Prestatyn, plus the rest of Cheshire, Denbighshire, Liverpool and the Wirral.",
         [breadcrumb_schema(trail)], body, active="areas"))
 
 def service_pages():
@@ -732,11 +797,12 @@ def service_pages():
         body += key_facts(
             f"HouseClear provides {s['name'].lower()} across Cheshire, Flintshire, Denbighshire, Liverpool, Wrexham and the Wirral, with fixed quotes usually provided the same day.",
             ["Registered waste carrier — digital waste transfer note with every job",
-             f"Prices from {PRICE_FROM} including VAT ({PRICE_FROM_NET}), fixed before we start",
+             (SMALL_PRICES if s.get("small_job")
+              else f"Prices from {PRICE_FROM} including VAT ({PRICE_FROM_NET}), fixed before we start"),
              "Fully insured, uniformed local team",
              "Fixed quotes from photos, a description or a free visit",
              "Reusable items donated, resold or recycled before anything is disposed of",
-             "VAT invoices provided; finance available on larger clearances"])
+             "VAT invoices provided; PayPal accepted"])
         intro = "".join(f"<p>{esc(p)}</p>" for p in s["intro"])
         includes = "".join(f"<li>{esc(i)}</li>" for i in s["includes"])
         extra = "".join(f"<h2>{esc(h)}</h2>" + "".join(f"<p>{p}</p>" for p in ps) for h, ps in s.get("sections", []))
@@ -761,21 +827,19 @@ def service_pages():
                            intro="Available across our whole coverage area. Choose your location for local details.")
         body += cta_band(f"Need {s['name'].lower()}? Get a free quote today.",
                          "Photos or a quick description are all we need — most quotes go back the same day.")
-        schemas = [service_schema(s["name"], s["meta"], url),
+        schemas = [service_schema(s["name"], s["meta"], url, small_job=s.get("small_job", False)),
                    faq_schema(s["faqs"]),
                    breadcrumb_schema(trail)]
         URLS.append(page(url, s["title"], s["meta"], schemas, body, active="services"))
 
 def location_pages():
-    global _PHONE_OVERRIDE
     for idx, l in enumerate(sorted(LOCATIONS, key=lambda x: x['short'])):
-        _PHONE_OVERRIDE = None  # one HouseClear number on every page
         url = loc_url(l["slug"])
         trail = [("Home", "/"), ("Areas We Cover", "/areas/"), (f"House Clearance {l['short']}", url)]
         body = breadcrumbs(trail)
         body += hero(esc(l["h1"]),
                      f"Respectful, fully compliant house clearances across {esc(l['place'])} — free quotes, usually the same day.",
-                     small=True, eyebrow=f"Local to {l['short']}")
+                     small=True, eyebrow=f"Local to {l['place']}")
         towns_sample = ", ".join(l["towns"][:4])
         body += key_facts(
             f"HouseClear provides full and partial house clearances throughout {l['place']}, including {towns_sample}, with quotes usually provided the same day.",
@@ -791,31 +855,32 @@ def location_pages():
         if l.get("county"):
             c = LOC[l["county"]]
             parent = f'<p class="parent-link">Part of our wider coverage of <a href="{loc_url(c["slug"])}">{esc(c["short"])}</a>.</p>'
-        extra = "".join(f"<h2>{esc(h)}</h2>" + "".join(f"<p>{p}</p>" for p in ps) for h, ps in l.get("sections", []))
+        extra = "".join(f"<h2>{esc(h)}</h2>" + "".join(p if p.startswith("<table") else f"<p>{p}</p>" for p in ps) for h, ps in l.get("sections", []))
+        postcodes = f'<p>Postcodes: {esc(l["postcodes"])}.</p>' if l.get("postcodes") else ""
         body += f"""<section class="section"><div class="wrap wrap-narrow svc-detail">
 {intro}
 {extra}
 <h2>Neighbourhoods and villages we cover</h2>
 <ul class="town-list">{towns}</ul>
+{postcodes}
 {parent}
 </div></section>"""
-        body += services_grid(title=f"Clearance services in {l['short']}",
-                              intro=f"Every HouseClear service is available in {l['short']} — these are the ones booked most often here.")
+        body += services_grid(title=f"Clearance services {in_loc(l)}",
+                              intro=f"Every HouseClear service is available {in_loc(l)}.")
         body += how_it_works()
         body += testimonials_section(count=3, offset=(idx*3) % len(ROTATION))
-        body += faq_section(l["faqs"], f"House clearance in {l['short']} — common questions")
+        body += faq_section(l["faqs"], f"House clearance {in_loc(l)} — common questions")
         rel = "".join(f'<a class="area-chip" href="{loc_url(r)}">{esc(LOC[r]["short"])}</a>' for r in l["related_locations"])
         body += f"""<section class="section"><div class="wrap"><h2>Nearby areas we cover</h2><div class="area-chips">{rel}<a class="area-chip area-chip-all" href="/areas/">All areas &rarr;</a></div></div></section>"""
-        loc_guides = ["how-much-does-a-house-clearance-cost", "what-happens-to-belongings-after-a-house-clearance", "house-clearance-vs-skip-hire", "how-to-check-a-waste-carrier-licence", "clearing-a-house-during-probate"]
+        loc_guides = ["how-much-does-a-house-clearance-cost", "how-long-does-a-house-clearance-take", "what-happens-to-belongings-after-a-house-clearance", "house-clearance-vs-skip-hire", "how-to-check-a-waste-carrier-licence", "clearing-a-house-during-probate"]
         gchips = "".join(f'<a class="area-chip" href="{guide_url(gg)}">{esc(GDE[gg]["h1"])}</a>' for gg in loc_guides)
-        body += f"""<section class="section section-grey"><div class="wrap"><h2>Helpful guides</h2><p class="section-intro">Planning a clearance in {esc(l['short'])}? These plain-English guides answer the questions we're asked most.</p><div class="area-chips">{gchips}<a class="area-chip area-chip-all" href="/guides/">All guides &rarr;</a></div></div></section>"""
-        body += cta_band(f"Book your house clearance in {l['short']}",
-                         f"Send photos for a same-day fixed quote, or call to talk it through — we're local to {l['short']}.")
+        body += f"""<section class="section section-grey"><div class="wrap"><h2>Helpful guides</h2><p class="section-intro">Planning a clearance {esc(in_loc(l))}? These plain-English guides answer the questions we're asked most.</p><div class="area-chips">{gchips}<a class="area-chip area-chip-all" href="/guides/">All guides &rarr;</a></div></div></section>"""
+        body += cta_band(f"Book your house clearance {in_loc(l)}",
+                         "Send photos for a fixed quote, usually the same day, or call to talk it through.")
         schemas = [service_schema(f"House Clearance {l['short']}", l["meta"], url, area=l["short"]),
                    faq_schema(l["faqs"]),
                    breadcrumb_schema(trail)]
         URLS.append(page(url, l["title"], l["meta"], schemas, body, active="areas"))
-    _PHONE_OVERRIDE = None
 
 def quote_page():
     trail = [("Home", "/"), ("Get a Quote", "/quote/")]
@@ -831,7 +896,7 @@ def quote_page():
     <li><strong>WhatsApp us</strong> — the fastest option if you have photos: send them straight from your phone to <a href="{WA_LINK}" rel="noopener">our WhatsApp</a>. Or <a href="/quote/video/">send a video for a quote</a> without a visit.</li>
     <li><strong>Call us</strong> on <a href="tel:{PHONE_E164}">{PHONE}</a>, Monday to Saturday, 8am–6pm.</li>
   </ul>
-  <p>House clearances start at {PRICE_FROM} including VAT ({PRICE_FROM_NET}) — see <a href="/guides/how-much-does-a-house-clearance-cost/">how pricing works</a>. Every quote is fixed, itemised where helpful, and comes with our compliance credentials — waste carrier registration, insurance, and digital waste transfer notes on completion.</p>
+  <p>House clearances start at {PRICE_FROM} including VAT ({PRICE_FROM_NET}). {SMALL_PRICES} — see <a href="/guides/how-much-does-a-house-clearance-cost/">how pricing works</a>. Every quote is fixed, itemised where helpful, and comes with our compliance credentials — waste carrier registration, insurance, and digital waste transfer notes on completion.</p>
 </div>
 <div class="quote-form-col">{quote_form()}{form_proof()}</div>
 </div></section>"""
@@ -891,8 +956,7 @@ def not_found_page():
 </div></section>"""
     body += services_grid()
     body += areas_grid()
-    full = head("Page not found | HouseClear", "The page you were looking for could not be found.", "/404.html", [])
-    full = full.replace("</head>", '<meta name="robots" content="noindex">\n</head>')
+    full = head("Page not found | HouseClear", "The page you were looking for could not be found.", "/404.html", [], noindex=True)
     write("/404.html", full + header_nav() + f'<main id="main">{body}</main>' + footer())
     write("/_redirects", "/house-cheshire /house-clearance-cheshire/ 301\n/house-cheshire/ /house-clearance-cheshire/ 301\n")
 
@@ -902,9 +966,7 @@ def thanks_page():
 <p class="hero-sub">We'll come back to you shortly with your quote, using your preferred contact method. If it's urgent, call us now on <a href="tel:{PHONE_E164}" style="color:#fff;text-decoration:underline">{PHONE}</a>.</p>
 <div class="hero-ctas"><a class="btn btn-light btn-lg" href="/">Back to homepage</a></div>
 </div></section>{compliance_strip()}"""
-    doc = ('<meta name="robots" content="noindex">').join
-    full = head("Enquiry received | HouseClear", "Thanks — your quote request has been received.", "/quote/thanks/", [])
-    full = full.replace("</head>", '<meta name="robots" content="noindex">\n</head>')
+    full = head("Enquiry received | HouseClear", "Thanks — your quote request has been received.", "/quote/thanks/", [], noindex=True)
     write("/quote/thanks/index.html", full + header_nav("quote") + f'<main id="main">{body}</main>' + footer())
 
 def about_page():
@@ -914,24 +976,24 @@ def about_page():
                  "Who we are, how we work, and the credentials behind every clearance.",
                  small=True, eyebrow="About us")
     body += f"""<section class="section"><div class="wrap wrap-narrow svc-detail">
-<p><strong>HouseClear is a professional house clearance company serving Cheshire, Flintshire, Denbighshire, Liverpool, Wrexham and the Wirral.</strong> HouseClear is a trading name of Tidy Up Ltd, an established Chester-based clearance and waste management company — so behind the HouseClear name sits an experienced team, existing insurance, and a current Environment Agency waste carrier registration held by Tidy Up Ltd. We clear houses, flats, garages, lofts and commercial-adjacent domestic properties for homeowners, landlords, estate agents, solicitors and families dealing with probate or bereavement.</p>
+<p><strong>HouseClear is a professional house clearance company serving Cheshire, Flintshire, Denbighshire, Liverpool, Wrexham and the Wirral.</strong> HouseClear is a trading name of Tidy Up Ltd, an established Deeside-based clearance and waste management company — so behind the HouseClear name sits an experienced team, existing insurance, and current waste carrier registrations with the Environment Agency and Natural Resources Wales, held by Tidy Up Ltd. We clear houses, flats, garages and lofts for homeowners, landlords, estate agents, solicitors and families dealing with probate or bereavement.</p>
 <h2>Who runs HouseClear</h2>
 <p>HouseClear is run by <strong>{AUTHOR_NAME}, {AUTHOR_ROLE}</strong>. Our <a href="/guides/">house clearance guides</a> are written and reviewed by {AUTHOR_NAME}, drawing on the clearances our team carries out every week.</p>
 <h2>Our credentials</h2>
 <ul class="tick-list tick-list-lg">
-<li><strong>Registered waste carrier</strong> — Environment Agency registration <strong>CBDU464597</strong> (held by Tidy Up Ltd), an upper-tier carrier, broker and dealer registration valid for our work in both England and Wales. <a href="{REGISTER_URL}" rel="noopener">Check our registration on the Environment Agency public register</a>.</li>
+<li><strong>Registered waste carrier in England and Wales</strong> — upper-tier registrations held by Tidy Up Ltd: <strong>{LICENCE_EA}</strong> with the <a href="{REGISTER_URL}" rel="noopener">Environment Agency</a> and <strong>{LICENCE_NRW}</strong> with <a href="{NRW_REGISTER_URL}" rel="noopener">Natural Resources Wales</a>. Follow either link to check us on the public register.</li>
 <li><strong>Fully insured</strong> — public liability insurance covers every clearance we carry out, and certificates are supplied to agents, solicitors and housing providers on request.</li>
-<li><strong>Digital waste transfer notes</strong> — every clearance is documented with a digital waste transfer note, giving you legal proof of correct disposal.</li>
+<li><strong>Digital waste transfer notes</strong> — every clearance is documented with a digital <a href="{guide_url('what-is-a-waste-transfer-note')}">waste transfer note</a>, giving you a written record of what was taken, when and by whom.</li>
 <li><strong>VAT registered</strong> — VAT invoices are provided on completion (VAT No. 441151045), and can be addressed to an estate for probate accounting.</li>
 </ul>
 <h2>Part of the Tidy Up Ltd family</h2>
-<p>HouseClear is one of several trading names of <a href="https://tidyupltd.com" rel="noopener">Tidy Up Ltd</a>, a Deeside-based clearance and waste management company. For general waste removal and rubbish collection rather than a property clearance, our sister brand <a href="https://clearwaste.uk" rel="noopener">ClearWaste</a> handles that side of the business — same team, same licence, same paperwork. Whichever brand you contact, you are dealing with the same established local company.</p>
+<p>HouseClear is one of several trading names of <a href="https://tidyupltd.com" rel="noopener">Tidy Up Ltd</a>. For general waste removal and rubbish collection rather than a property clearance, our sister brand <a href="https://clearwaste.uk" rel="noopener">ClearWaste</a> handles that side of the business — same team, same licence, same paperwork. Whichever brand you contact, you are dealing with the same established local company.</p>
 <h2>How we handle what we clear</h2>
 <p>Every load is sorted before disposal. Reusable furniture and household goods are donated to charities local to the clearance or resold; metals, timber, cardboard and other recyclables are recovered at licensed transfer stations; only genuine waste goes for disposal. Where contents have resale value, that value is offset against your quote.</p>
 <h2>Who we work with</h2>
 <p>Alongside private households, HouseClear works directly with solicitors and probate professionals, letting agents and landlords, estate agents preparing properties for sale, and housing providers turning around void properties. We are used to being someone's contractor of record — supplying compliance documents up front, working to completion dates, and invoicing on account where needed.</p>
 <h2>Where we work</h2>
-<p>Our teams cover <a href="/house-clearance-chester/">Chester</a>, Ellesmere Port and Northwich across Cheshire; Mold, Buckley and Deeside in Flintshire; Rhyl, Prestatyn, Denbigh and Ruthin in Denbighshire; Wrexham and its villages; the whole of Liverpool; and the Wirral peninsula from Birkenhead to West Kirby. See our <a href="/areas/">areas page</a> for local details.</p>
+<p>Our teams cover <a href="/house-clearance-chester/">Chester</a>, Ellesmere Port and Northwich across Cheshire; <a href="/house-clearance-mold/">Mold</a>, <a href="/house-clearance-buckley/">Buckley</a> and Deeside in <a href="/house-clearance-flintshire/">Flintshire</a>; Rhyl, <a href="/house-clearance-prestatyn/">Prestatyn</a>, Denbigh and Ruthin in Denbighshire; <a href="/house-clearance-wrexham/">Wrexham</a> and its villages; the whole of Liverpool; and the Wirral peninsula from Birkenhead to West Kirby. See our <a href="/areas/">areas page</a> for local details.</p>
 </div></section>"""
     body += trust_section()
     body += testimonials_section(items=TESTIMONIALS[:6])
@@ -951,24 +1013,61 @@ def about_page():
         "HouseClear is a registered waste carrier providing insured, fully documented house clearances across Cheshire, North Wales, Liverpool and the Wirral.",
         schemas, body, active="about"))
 
+PRIVACY_UPDATED = "2026-12-22"
+
+def privacy_page():
+    trail = [("Home", "/"), ("Privacy", "/privacy/")]
+    body = breadcrumbs(trail)
+    body += hero("Privacy notice",
+                 "What we collect when you use this site or ask for a quote, why, and how to have it removed.",
+                 small=True, eyebrow="Your information")
+    body += f"""<section class="section"><div class="wrap wrap-narrow svc-detail">
+<p class="byline">Updated <time datetime="{PRIVACY_UPDATED}">{nice_date(PRIVACY_UPDATED)}</time></p>
+<p><strong>{BIZ_NAME} is a trading name of Tidy Up Ltd, which is responsible for the personal information described here.</strong> Company No. {COMPANY_NO}, registered office {REG_OFFICE}. For anything about your information, email <a href="mailto:{EMAIL}">{EMAIL}</a> or call <a href="tel:{PHONE_E164}">{PHONE}</a>.</p>
+<h2>What we collect</h2>
+<ul class="tick-list tick-list-lg">
+<li><strong>Quote requests:</strong> your name, phone number, email address if you give one, the property postcode, the service you need and anything you write in the description.</li>
+<li><strong>Calls, emails and WhatsApp:</strong> your contact details, and any messages, photos or videos you send.</li>
+<li><strong>If you book:</strong> the property address, access details, and our quote, invoice and waste transfer note.</li>
+<li><strong>Site visits, only if you accept analytics cookies:</strong> pages viewed, approximate location, device type, and whether a phone, WhatsApp or email link was tapped.</li>
+</ul>
+<h2>Why we use it</h2>
+<p>We use your details to answer your enquiry, prepare a quote, carry out the clearance and keep the records the law requires. Our legal bases are taking steps at your request before a contract, carrying out the contract, meeting legal obligations such as tax and waste records, and our legitimate interest in running the business. For analytics cookies we rely on your consent. We do not sell your details or add you to mailing lists.</p>
+<h2>Who handles it for us</h2>
+<p>The site is hosted by Netlify, which also receives quote form submissions for us, and is delivered through Cloudflare. WhatsApp messages are handled by WhatsApp (Meta). If you accept analytics cookies, Google Analytics provides our website statistics, and some pages let you load a Google map. If you pay with PayPal, PayPal handles your payment details under its own privacy statement. Some of these companies process information outside the UK, using the safeguards UK data protection law requires. We may also share job details with your solicitor, agent or executor where you ask us to.</p>
+<h2 id="cookies">Cookies</h2>
+<p><strong>Analytics cookies are off unless you accept them.</strong> If you do, Google Analytics sets cookies whose names begin with <code>_ga</code>, which last up to two years, so that we can count visits and see which pages are useful. If you reject them, they are not set and the site works the same.</p>
+<p>Google's map loads only if you press "Show the map", and Google may then set its own cookies. We store your cookie choice in your browser for six months so that we do not have to keep asking.</p>
+<p>You can change your mind at any time. {cookie_settings_button()}</p>
+<h2>How long we keep it</h2>
+<p>If an enquiry goes no further, we keep the details only as long as we need them to deal with it. If you book, we keep invoices and waste records for as long as tax and waste law requires, then delete them.</p>
+<h2>Your rights</h2>
+<p>You can ask for a copy of your information, ask us to correct or delete it, or object to how we use it. Contact us using the details above. If you are not happy with our answer, you can complain to the <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">Information Commissioner's Office</a>.</p>
+</div></section>"""
+    URLS.append(page("/privacy/",
+        "Privacy Notice | HouseClear",
+        "How HouseClear, a trading name of Tidy Up Ltd, collects, uses and protects the information you give us when you visit this site or ask for a quote.",
+        [breadcrumb_schema(trail)], body))
+
 def llms_txt():
-    """llms.txt — a plain-text/markdown map of the site for LLM crawlers
-    (https://llmstxt.org). Helps generative engines summarise and cite the
-    business accurately."""
+    """llms.txt — a plain-text map of the site (https://llmstxt.org). Google
+    Search does not use it; kept because it costs nothing and other tools may."""
     svc_lines = "\n".join(f"- [{s['name']}]({DOMAIN}{svc_url(s['slug'])}): {s['lead']}" for s in SERVICES)
     loc_lines = "\n".join(f"- [House Clearance {l['short']}]({DOMAIN}{loc_url(l['slug'])}): {l['meta']}" for l in LOCATIONS)
     guide_lines = "\n".join(f"- [{g['h1']}]({DOMAIN}{guide_url(g['slug'])}): {g['meta']}" for g in GUIDES)
     write("/llms.txt", f"""# {BIZ_NAME}
 
-> {BIZ_NAME} is a professional house clearance company covering Cheshire, Flintshire, Denbighshire, Liverpool, Wrexham and the Wirral (UK). Registered waste carrier, fully insured. Every clearance includes a digital waste transfer note and VAT invoice. Reusable items are donated, resold or recycled before disposal. House clearances start at {PRICE_FROM} including VAT ({PRICE_FROM_NET}); fixed quotes from photos or video, usually the same day. Phone: {PHONE}. Website: {DOMAIN}/
+> {BIZ_NAME} is a professional house clearance company covering Cheshire, Flintshire, Denbighshire, Liverpool, Wrexham and the Wirral (UK). Registered waste carrier, fully insured. Every clearance includes a digital waste transfer note and VAT invoice. Reusable items are donated, resold or recycled before disposal. House clearances start at {PRICE_FROM} including VAT ({PRICE_FROM_NET}). {SMALL_PRICES}. Fixed quotes from photos or video, usually the same day. Phone: {PHONE}. Website: {DOMAIN}/
 
 Key facts:
 - Services: full and partial house clearance, probate and bereavement clearance, hoarder clearance, garage, loft and flat clearance, end of tenancy clearance
 - Clients: homeowners, landlords, letting and estate agents, solicitors, executors, housing providers
-- Compliance: Environment Agency registered waste carrier (England & Wales), public liability insured, digital waste transfer notes, VAT invoices; finance available on larger clearances
-- Coverage: Chester, Ellesmere Port, Northwich, Mold, Buckley, Deeside, Wrexham, Rhyl, Prestatyn, Denbigh, Ruthin, Liverpool, Birkenhead, Wallasey, Heswall, West Kirby and surrounding areas
+- Compliance: registered waste carrier with the Environment Agency ({LICENCE_EA}) and Natural Resources Wales ({LICENCE_NRW}), public liability insured, digital waste transfer notes, VAT invoices
+- Payment: PayPal accepted
+- Coverage: {", ".join(sorted(l['short'] for l in LOCATIONS))} and surrounding areas
+- Timings: most house clearances take 6 to 8 hours on site and are booked 2 to 3 days after the quote is accepted; urgent jobs often within 24 to 48 hours
 - Google Business Profile: {GBP_URL}
-- Legal entity: HouseClear is a trading name of Tidy Up Ltd (Company No. 14294404, registered office Hawarden, Deeside CH5 3NU); Environment Agency waste carrier registration CBDU464597
+- Legal entity: HouseClear is a trading name of Tidy Up Ltd (Company No. 14294404, registered office Hawarden, Deeside CH5 3NU)
 
 ## Services
 {svc_lines}
@@ -1000,14 +1099,14 @@ def author_schema():
             "url": DOMAIN + "/about/"}
 
 def nice_date(d):
-    import datetime
     return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
 
 def article_schema(g):
     return {"@context": "https://schema.org", "@type": "Article",
             "@id": DOMAIN + guide_url(g["slug"]) + "#article",
             "headline": g["h1"], "description": g["meta"],
-            "url": DOMAIN + guide_url(g["slug"]),
+            "url": DOMAIN + guide_url(g["slug"]), "inLanguage": "en-GB",
+            "mainEntityOfPage": {"@id": DOMAIN + guide_url(g["slug"]) + "#webpage"},
             "datePublished": g["date"], "dateModified": g.get("updated", g["date"]),
             "image": [DOMAIN + "/assets/og-image.jpg"],
             "author": author_schema(),
@@ -1041,7 +1140,8 @@ def guide_pages():
         sections = []
         for h2, paras in g["body"]:
             if h2: sections.append(f"<h2>{esc(h2)}</h2>")
-            sections.extend(f"<p>{p}</p>" for p in paras)  # raw HTML: carries contextual links
+            # raw HTML: carries contextual links, and tables stand on their own
+            sections.extend(p if p.startswith("<table") else f"<p>{p}</p>" for p in paras)
         upd = g.get("updated", g["date"])
         byline = f'<p class="byline">By <a href="/about/">{AUTHOR_NAME}</a>, {AUTHOR_ROLE} at {BIZ_NAME} &middot; Updated <time datetime="{upd}">{nice_date(upd)}</time></p>'
         body += f"""<section class="section"><div class="wrap wrap-narrow svc-detail guide-body">{byline}{''.join(sections)}</div></section>"""
@@ -1056,23 +1156,29 @@ def guide_pages():
         schemas = [article_schema(g), faq_schema(g["faqs"]), breadcrumb_schema(trail)]
         URLS.append(page(url, g["title"], g["meta"], schemas, body, active="guides"))
 
+# change when the wording of the area pages changes
+LOCATIONS_UPDATED = "2026-12-22"
+
 def sitemap_and_robots():
     # lastmod only where the date is known to be accurate (guides carry their own
-    # published/updated dates); other pages omit it rather than show a build date
+    # published/updated dates, area pages share LOCATIONS_UPDATED); other pages
+    # omit it rather than show a build date
     lastmod = {guide_url(g["slug"]): g.get("updated", g["date"]) for g in GUIDES}
+    lastmod.update({loc_url(l["slug"]): LOCATIONS_UPDATED for l in LOCATIONS})
     urls = "".join(
         f"<url><loc>{DOMAIN}{u}</loc>" + (f"<lastmod>{lastmod[u]}</lastmod>" if u in lastmod else "") + "</url>"
         for u in URLS)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
-    ai_bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "CCBot", "meta-externalagent", "Claude-Web", "anthropic-ai", "Amazonbot", "Bytespider"]
-    ai_rules = "\n\n".join(f"User-agent: {b}\nAllow: /" for b in ai_bots)
-    write("/robots.txt", f"""# Standard crawlers
+    # /quote/thanks/ is not disallowed on purpose: it carries noindex, and a
+    # crawler has to be able to fetch the page to see that.
+    # Google's AI Overviews use Googlebot, which the first rule covers.
+    ai_bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot", "meta-externalagent", "Amazonbot"]
+    ai_rules = "\n".join(f"User-agent: {b}" for b in ai_bots) + "\nAllow: /"
+    write("/robots.txt", f"""# All crawlers
 User-agent: *
 Allow: /
-Disallow: /quote/thanks/
 
-# AI / generative engine crawlers — explicitly allowed so the business can
-# be cited in AI Overviews, ChatGPT, Claude, Perplexity etc.
+# AI crawlers, named so it is clear they are welcome
 {ai_rules}
 
 Sitemap: {DOMAIN}/sitemap.xml
@@ -1104,6 +1210,7 @@ if __name__ == "__main__":
     about_page()
     guides_hub()
     guide_pages()
+    privacy_page()
     llms_txt()
     sitemap_and_robots()
     assets()
