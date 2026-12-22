@@ -67,7 +67,7 @@ LOCATIONS = fill([
 "towns": ["Mold", "Buckley", "Flint", "Connah's Quay", "Shotton", "Queensferry", "Hawarden", "Holywell", "Mostyn", "Caerwys", "Northop", "Saltney Ferry"],
 "faqs": [
 ("Do you cover rural properties in Flintshire?", "Yes — cottages, smallholdings and farms across the county, including outbuildings, barns and yards. Mention any access constraints (narrow lanes, gates, soft ground) when you enquire and we will plan accordingly."),
-("Are you licensed to carry waste in Wales?", "Yes. Our waste carrier registration covers our work in Wales, and all Flintshire clearances come with a digital waste transfer note, exactly as our English jobs do."),
+("Are you licensed to carry waste in Wales?", "Yes. We are registered with Natural Resources Wales ([[licence_nrw]]), and all Flintshire clearances come with a digital waste transfer note, exactly as our English jobs do."),
 ("Can you clear a house in Deeside quickly?", "Usually within 2 to 3 days of accepting the quote, and urgent jobs can often be attended within 24 to 48 hours. We are based in Hawarden, so Connah's Quay, Shotton and Queensferry are only a few minutes away."),
 ("Do you donate items locally in Flintshire?", "Wherever we can. Clean, usable furniture and household goods from Flintshire clearances are offered to charities in the county first, so items stay useful in the local community."),
 ("How much do house clearances in Flintshire cost?", "House clearances in Flintshire start at [[price]]. Larger or fuller properties are priced by volume, access and any items needing special handling, and contents with resale value are offset against the price. Send photos for a fixed quote, usually the same day.")
@@ -132,14 +132,14 @@ LOCATIONS = fill([
 "intro": [
 "HouseClear covers the whole of Denbighshire, from the coast at Rhyl and Prestatyn through St Asaph and the Vale of Clwyd to Denbigh, Ruthin, Llangollen and Corwen in the south of the county.",
 "It is a county of contrasts, and our work reflects that: retirement bungalows and seafront flats along the coast, stone cottages and farmhouses in the Vale, and everything from holiday lets to hoarded properties in between. Rural access, long drives and outbuildings are all familiar territory for our team.",
-"Every Denbighshire clearance is carried out under our waste carrier registration with a digital waste transfer note provided, and clean, usable furniture is offered to charities in North Wales first — so what can be reused locally, is."
+"Every Denbighshire clearance is carried out under our Natural Resources Wales waste carrier registration with a digital waste transfer note provided, and clean, usable furniture is offered to charities in North Wales first — so what can be reused locally, is."
 ],
 "towns": ["Rhyl", "Prestatyn", "Denbigh", "Ruthin", "St Asaph", "Rhuddlan", "Dyserth", "Bodelwyddan", "Llangollen", "Corwen", "Llanrhaeadr"],
 "faqs": [
 ("Do you cover southern Denbighshire — Ruthin, Llangollen, Corwen?", "Yes, the whole county. Southern Denbighshire jobs are usually grouped so travel never inflates your price — you pay for the clearance, not the mileage."),
 ("Can you clear holiday lets and second homes?", "Yes. We clear and refresh holiday lets between owners or ahead of refurbishment, and can manage everything remotely with key collection from a local keyholder or agent."),
 ("Do you clear retirement flats and sheltered housing?", "Regularly, especially along the coast. We liaise with scheme managers over access and timing, work quietly and respectfully, and leave communal areas exactly as we found them."),
-("Is your paperwork valid for Welsh properties?", "Yes — our waste carrier registration covers Wales, and every clearance in Denbighshire comes with a digital waste transfer note and VAT invoice, the same as everywhere we work."),
+("Is your paperwork valid for Welsh properties?", "Yes. We are registered with Natural Resources Wales ([[licence_nrw]]), and every clearance in Denbighshire comes with a digital waste transfer note and VAT invoice, the same as everywhere we work."),
 ("How much do house clearances in Denbighshire cost?", "House clearances in Denbighshire start at [[price]]. Larger or fuller properties are priced by volume, access and any items needing special handling, and contents with resale value are offset against the price. Send photos for a fixed quote, usually the same day.")
 ],
 "related_locations": ["house-clearance-rhyl", "house-clearance-prestatyn", "house-clearance-flintshire"],
@@ -186,7 +186,7 @@ LOCATIONS = fill([
 "faqs": [
 ("How quickly can you clear a house in Ellesmere Port?", "Usually within a few days of your enquiry — the town sits in the centre of our coverage area, so it is one of the easiest places for us to reach at short notice."),
 ("Do you clear council and housing association properties?", "Yes, we clear properties of every tenure. For housing providers we can work to void schedules, provide compliance documents up front and invoice on account."),
-("Can you do a small job, like a garage or single room?", "Of course. Garage clearances, shed clear-outs and single-room jobs in Ellesmere Port are welcome — our minimum charge is modest and you only pay for the volume removed."),
+("Can you do a small job, like a garage or single room?", "Of course. Garage clearances, shed clear-outs and single-room jobs in Ellesmere Port are welcome. Single items start at [[item]] and van loads are [[van_low]] to [[van_high]], including VAT."),
 ("Where does waste from Ellesmere Port clearances go?", "To licensed transfer and recycling facilities nearby, where loads are sorted for recycling first. Usable furniture is donated locally, and your digital waste transfer note records what we took and when."),
 ("How much do house clearances in Ellesmere Port cost?", "House clearances in Ellesmere Port start at [[price]]. Larger or fuller properties are priced by volume, access and any items needing special handling, and contents with resale value are offset against the price. Send photos for a fixed quote, usually the same day.")
 ],
@@ -227,7 +227,7 @@ LOCATIONS = fill([
 "intro": [
 "HouseClear clears properties throughout Mold and the surrounding area — the town itself along with Mynydd Isa, New Brighton, Sychdyn, Northop, Gwernaffield, Cilcain and out towards Buckley.",
 "As Flintshire's county town, Mold mixes period townhouses and terraces around the High Street with family homes in Bryn Coch and Mynydd Isa and rural cottages in the hills towards Loggerheads. Our clearances here range from tidy downsizing moves to full probate clearances of homes lived in for fifty years.",
-"Mold is only a short run from our base, so visits to quote are easy and short-notice bookings are realistic. All work is carried out under our waste carrier registration — valid in Wales — with digital waste transfer notes provided, and usable furniture donated through local North Wales charities."
+"Mold is only a short run from our base, so visits to quote are easy and short-notice bookings are realistic. All work is carried out under our Natural Resources Wales waste carrier registration, with digital waste transfer notes provided, and usable furniture donated through local North Wales charities."
 ],
 "towns": ["Mynydd Isa", "New Brighton", "Sychdyn", "Northop", "Northop Hall", "Gwernaffield", "Cilcain", "Rhydymwyn", "Nercwys", "Leeswood", "Treuddyn"],
 "faqs": [
@@ -300,7 +300,7 @@ LOCATIONS = fill([
 "HouseClear provides house clearances across Buckley and the surrounding villages — Mynydd Isa, Drury, Burntwood, Alltami, New Brighton and across to Ewloe and Penymynydd. Full clearances, part clearances and single rooms are all priced individually, with quotes usually provided the same day.",
 "Buckley sits minutes from our Deeside base, which makes it one of the easiest towns in Flintshire for us to serve — quoting visits are simple to arrange, and short-notice bookings are usually possible. The town's housing mix of traditional terraces, semis and newer estates means most clearances here are straightforward, and where access needs thought, we plan it before the day.",
 "Much of our Buckley work is family-led: probate and bereavement clearances handled patiently, downsizing moves where only part of the contents is going, and clearing a parent's home ready for sale or rent. Keepsakes, documents and photographs are set aside as we work, and the property is left swept and secure.",
-"Buckley house clearances run under the same full compliance as all our work in Wales — Environment Agency waste carrier registration valid for Welsh jobs, reusable furniture donated through Flintshire and Deeside charities, recyclables recovered, and a digital waste transfer note and VAT invoice provided on completion."
+"Buckley house clearances run under the same full compliance as all our work in Wales — Natural Resources Wales waste carrier registration, reusable furniture donated through Flintshire and Deeside charities, recyclables recovered, and a digital waste transfer note and VAT invoice provided on completion."
 ],
 "towns": ["Mynydd Isa", "Drury", "Burntwood", "Alltami", "New Brighton", "Ewloe", "Penymynydd", "Buckley Mountain", "Bistre", "Lane End"],
 "faqs": [
@@ -394,14 +394,14 @@ LOCATIONS = fill([
 "h1": "House Clearance in North Wales",
 "intro": [
 "HouseClear provides house clearances across North Wales — <a href=\"/house-clearance-flintshire/\">Flintshire</a>, <a href=\"/house-clearance-denbighshire/\">Denbighshire</a> and <a href=\"/house-clearance-wrexham/\">Wrexham</a> — from our base in Deeside. That puts us minutes from Mold, Buckley and Connah's Quay, half an hour from Wrexham, and an easy run along the A55 to Rhyl, Prestatyn and the Vale of Clwyd.",
-"Being based on the Welsh side of the border keeps travel time down, and our waste carrier registration is valid in Wales as well as England. Every North Wales house clearance we do is documented with a digital waste transfer note, and reusable furniture is donated through North Wales charities so it stays useful locally rather than leaving the area.",
+"Being based on the Welsh side of the border keeps travel time down, and we are registered as a waste carrier with Natural Resources Wales as well as the Environment Agency. Every North Wales house clearance we do is documented with a digital waste transfer note, and reusable furniture is donated through North Wales charities so it stays useful locally rather than leaving the area.",
 "The housing across these three counties could hardly be more varied, and so is our work: Deeside terraces and Flint's estate housing, Mold's market-town homes, Wrexham's former mining-village terraces and newer estates, retirement bungalows and seafront flats along the coast at Rhyl and Prestatyn, and farmhouses with outbuildings through the Vale of Clwyd and the hills above Ruthin and Llangollen. Every property is priced individually, from photos or a free visit.",
 "Much of our North Wales work is probate and bereavement clearances — often for families who live elsewhere and need someone local they can trust with keys, keepsakes and a completion date. We collect keys from solicitors and agents, set aside documents and valuables, share photos as we go, and leave the property swept and locked. Landlord turnarounds, downsizing moves and full clearances before a sale make up the rest."
 ],
 "towns": ["Mold", "Buckley", "Flint", "Holywell", "Connah's Quay", "Shotton", "Hawarden", "Deeside", "Wrexham", "Chirk", "Llangollen", "Rhyl", "Prestatyn", "Denbigh", "Ruthin", "St Asaph", "Rhuddlan", "Corwen"],
 "faqs": [
 ("Which parts of North Wales do you cover?", "Flintshire, Denbighshire and Wrexham in full — Deeside, Mold, Buckley, Flint, Holywell, Wrexham and its villages, and the coast and Vale of Clwyd from Rhyl and Prestatyn to Denbigh, Ruthin and Llangollen. If you are further west along the coast, ask — we can often help."),
-("Is your waste carrier licence valid in Wales?", "Yes. Our Environment Agency registration (CBDU464597) is valid for waste carried in both England and Wales, and every North Wales clearance is documented with a digital waste transfer note. You can verify the registration on the public register in under a minute."),
+("Is your waste carrier licence valid in Wales?", "Yes. We are registered with Natural Resources Wales ([[licence_nrw]]) as well as the Environment Agency ([[licence_ea]]), and every North Wales clearance is documented with a digital waste transfer note. You can verify the registration on the public register in under a minute."),
 ("Can you clear a house in North Wales if I live elsewhere?", "Yes — this is a large part of our North Wales work. We collect keys from the solicitor or estate agent, send photos before and after, box keepsakes for collection or delivery, and leave the property swept and secure. Invoices can be addressed to the estate."),
 ("Do you cover rural properties and farms?", "Yes. Long drives, outbuildings, barns full of decades of accumulation and properties with difficult access are all familiar work through the Vale of Clwyd and the hills around Ruthin and Llangollen. Just mention access when you enquire so we bring the right vehicle."),
 ("How much do house clearances in North Wales cost?", "House clearances in North Wales start at [[price]]. Larger or fuller properties are priced by volume, access and any items needing special handling, and contents with resale value are offset against the price. Send photos for a fixed quote, usually the same day.")

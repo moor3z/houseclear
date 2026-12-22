@@ -53,7 +53,7 @@ GUIDES = [
 {
 "slug": "how-to-check-a-waste-carrier-licence",
 "cluster": "Compliance & paperwork",
-"updated": "2026-12-21",
+"updated": "2026-12-22",
 "title": "How to Check a Waste Carrier Licence | HouseClear",
 "meta": "Before anyone removes waste from your property, check their registration on the public waste carrier register. Here's exactly how, in under a minute.",
 "h1": "How to check a waste carrier licence",
@@ -64,8 +64,8 @@ GUIDES = [
  "<strong>To check a waste carrier licence, ask the company for its registration number and look it up on the free public register: the <a href=\"https://environment.data.gov.uk/public-register/view/search-waste-carriers-brokers\" rel=\"noopener\">Environment Agency register</a> for firms registered in England, or the <a href=\"https://naturalresources.wales/permits-and-permissions/waste-carriers-brokers-and-dealers-public-register/\" rel=\"noopener\">Natural Resources Wales register</a> for firms registered in Wales.</strong> Anyone who transports waste as part of their business must be registered, so you can check any clearance company before it sets foot in the property.",
 ]),
 ("The check, step by step", [
- "Ask the company for its waste carrier registration number. A legitimate firm will volunteer it, and ours is CBDU464597. Search the register by that number or by company name, and confirm three things: the registration is <strong>current</strong>, it's an <strong>upper tier</strong> registration (required for carrying other people's waste as a business), and the registered name matches the company actually quoting you. A trading name may differ from the registered company: HouseClear, for example, is registered under Tidy Up Ltd.",
- "Because HouseClear works on both sides of the border — from <a href=\"/house-clearance-chester/\">Chester</a> and <a href=\"/house-clearance-cheshire/\">Cheshire</a> across to <a href=\"/house-clearance-flintshire/\">Flintshire</a> and <a href=\"/house-clearance-denbighshire/\">Denbighshire</a> — our registration covers work in both. A registration with the Environment Agency, Natural Resources Wales or SEPA in Scotland is valid in all three countries, so what matters is that the firm is on one of the registers.",
+ "Ask the company for its waste carrier registration number. A legitimate firm will volunteer it, and ours are [[licence_ea]] (Environment Agency) and [[licence_nrw]] (Natural Resources Wales). Search the register by that number or by company name, and confirm three things: the registration is <strong>current</strong>, it's an <strong>upper tier</strong> registration (required for carrying other people's waste as a business), and the registered name matches the company actually quoting you. A trading name may differ from the registered company: HouseClear, for example, is a trading name of Tidy Up Ltd, so that is the name to look for.",
+ "Because HouseClear works on both sides of the border — from <a href=\"/house-clearance-chester/\">Chester</a> and <a href=\"/house-clearance-cheshire/\">Cheshire</a> across to <a href=\"/house-clearance-flintshire/\">Flintshire</a> and <a href=\"/house-clearance-denbighshire/\">Denbighshire</a> — we are registered with both regulators. One is enough by law: a registration with the Environment Agency, Natural Resources Wales or SEPA in Scotland is valid in all three countries, so what matters is that the firm is on one of the registers.",
 ]),
 ("Red flags worth acting on", [
  "No registration number offered; a number that doesn't appear on the register; a name mismatch between the register and the quote; prices dramatically below everyone else's (legal disposal has real costs — someone charging half the going rate is usually saving money at the tip you'll never see). Any of these is reason enough to choose someone else.",
@@ -153,7 +153,7 @@ GUIDES = [
 "cluster": "Planning & costs",
 "title": "House Clearance Cost: Prices from [[price_short]] | HouseClear",
 "meta": "HouseClear house clearances start at [[price]]. What's included, what moves the price up or down, and how to get a fixed quote.",
-"updated": "2026-12-21",
+"updated": "2026-12-22",
 "h1": "How much does a house clearance cost?",
 "lead": "HouseClear house clearances start at [[price]]. Above that, the way clearance pricing works is simple — here's what actually drives your quote.",
 "date": "2026-07-12",
@@ -164,6 +164,9 @@ GUIDES = [
 ("What's included in the price", [
  "Every quote includes our insured team, all the lifting, loading and sorting, transport, disposal at licensed facilities, a digital waste transfer note and a VAT invoice. Reusable items are donated or resold rather than thrown away. Tipping fees and paperwork are included in the price we agree, not added on top.",
 ]),
+("Prices at a glance", [
+ "<table class=\"price-table\"><thead><tr><th scope=\"col\">Clearance</th><th scope=\"col\">Price including VAT</th></tr></thead><tbody><tr><th scope=\"row\">Single item, such as a sofa or washing machine</th><td>From [[item]]</td></tr><tr><th scope=\"row\">Van load, such as a <a href=\"/services/garage-clearance/\">garage</a>, <a href=\"/services/loft-clearance/\">loft</a> or <a href=\"/services/partial-house-clearance/\">a few rooms</a></th><td>[[van_low]] to [[van_high]]</td></tr><tr><th scope=\"row\"><a href=\"/services/house-clearance/\">House clearance</a></th><td>From [[price_short]]</td></tr></tbody></table>",
+]),
 ("How larger clearances are priced", [
  "Above the starting price, clearance pricing is driven by <strong>volume</strong> — how much space the contents take up in the van — adjusted for access, item types and how much labour the job needs. That's why reputable firms quote from photos or a visit rather than reading a price off a chart: a three-bed house that's been half-emptied by family prices completely differently from an identical house with a full loft and garage.",
 ]),
@@ -171,7 +174,7 @@ GUIDES = [
  "More volume, obviously — but also difficult access (third-floor flats without lifts, long carries from parking), heavy or awkward single items like pianos and safes, items needing specialist disposal routes such as fridges and freezers, and properties in poor condition where the team needs protective handling. A <a href=\"/services/hoarder-house-clearance/\">hoarder clearance</a> is the clearest example: hoarded homes usually hold far more than they appear to.",
 ]),
 ("What moves the price down", [
- "Resaleable contents. Where furniture and household goods have genuine value, a good firm offsets it against the price — occasionally covering a large slice of the job. Partial clearances also cost less than people expect: if only certain rooms need emptying, a <a href=\"/services/partial-house-clearance/\">partial clearance</a> priced by volume beats paying for a whole-house service you don't need. If you are weighing up doing it yourself, see <a href=\"/guides/house-clearance-vs-skip-hire/\">house clearance vs skip hire</a>.",
+ "Resaleable contents. Where furniture and household goods have genuine value, a good firm offsets it against the price — occasionally covering a large slice of the job. Clearing less costs less: if only certain rooms need emptying, a <a href=\"/services/partial-house-clearance/\">partial clearance</a> priced by volume beats paying for a whole-house service you don't need. If you are weighing up doing it yourself, see <a href=\"/guides/house-clearance-vs-skip-hire/\">house clearance vs skip hire</a>.",
 ]),
 ("Fixed quote vs hourly rate", [
  "Insist on a fixed quote. Hourly-rate clearances create an incentive for slow work, and the final bill is a surprise by design. A fixed price from photos or a walk-round means the number you agree is the number you pay — it's how we quote every <a href=\"/services/full-house-clearance/\">full house clearance</a>, and it's why we ask for photos or a quick visit rather than guessing.",
@@ -182,9 +185,9 @@ GUIDES = [
 ]),
 ],
 "faqs": [
- ("What is the cheapest house clearance you do?", "Our house clearances start at [[price]]. Garages, lofts and part loads are smaller jobs priced by volume. Larger jobs are priced by volume, access and resale value, and the quote is fixed before we start."),
+ ("What is the cheapest house clearance you do?", "Our house clearances start at [[price]]. Smaller jobs cost less: single items start at [[item]] and van loads are [[van_low]] to [[van_high]], including VAT. Larger jobs are priced by volume, access and resale value, and the quote is fixed before we start."),
  ("Why won't clearance companies give a price over the phone without photos?", "Because volume drives the price and descriptions are unreliable — \"a few bits in the garage\" ranges from three boxes to a full double garage. Photos protect you as much as the company: they make the quote fixed rather than revisable on the day."),
- ("Is a house clearance cheaper than doing it myself with a skip?", "Often, once you cost it honestly: skip hire plus permit, your own days of loading, tip runs for what doesn't fit, and no resale offset. Our comparison guide covers when a skip genuinely is the better choice."),
+ ("Is a house clearance cheaper than doing it myself with a skip?", "Sometimes. A skip can cost less if you do all the loading, but add any road permit, your own days of work, tip runs for items a skip can't take, and no resale offset. Our comparison guide covers when a skip is the better choice."),
  ("Can the value of the contents really cover the clearance?", "Occasionally, yes — where there's quality furniture or collectables in good condition. More typically it takes a worthwhile percentage off. Either way it should be itemised on your quote, not vaguely promised."),
  ("Do you charge to visit and quote?", "No. Visits are free and without obligation across our whole coverage area, and photo quotes usually come back the same day."),
 ],

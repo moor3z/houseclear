@@ -1,6 +1,6 @@
 # Unique copy for each service page. [[price]] is filled in from facts.py.
-# "small_job": True hides the whole-house starting price on that page, because
-# garages, lofts and part loads are priced by volume below it.
+# "small_job": True shows the single-item and van-load prices on that page
+# instead of the whole-house starting price.
 from facts import fill
 
 SERVICES = fill([
@@ -30,7 +30,7 @@ SERVICES = fill([
 ("How quickly can you clear a house?", "Most clearances are finished in a single day, usually 6 to 8 hours on site, and can be booked 2 to 3 days after you accept the quote. Urgent jobs can often be attended within 24 to 48 hours. If you are working to a completion date or tenancy deadline, tell us when you enquire."),
 ("What happens to the items you remove?", "We sort every load. Reusable furniture and goods are donated to local charities or resold, recyclable materials go to licensed recycling facilities, and only genuine waste goes for disposal. You receive a digital waste transfer note recording what we took and when."),
 ("Do I need to be at the property?", "No. Many of our clients are landlords, executors or family members who live elsewhere. We can collect keys from an agent, solicitor or neighbour, send photos during the clearance, and confirm completion remotely."),
-("Are you licensed and insured?", "Yes. HouseClear is a registered waste carrier and carries full public liability insurance. We are happy to provide licence and insurance details with your quote — something we recommend asking of any clearance company."),
+("Are you licensed and insured?", "Yes. HouseClear is registered with both the Environment Agency ([[licence_ea]]) and Natural Resources Wales ([[licence_nrw]]), and carries full public liability insurance. We are happy to provide licence and insurance details with your quote — something we recommend asking of any clearance company."),
 ("Will you clear the property carefully and respectfully?", "Yes. Our uniformed, insured team protects floors, doorways and staircases while working, and sets aside any documents, photographs and valuables for you to keep. We work at your pace, whether it is a probate, bereavement or general clearance.")
 ],
 "related": ["full-house-clearance", "partial-house-clearance", "probate-house-clearance", "flat-clearance"],
@@ -123,21 +123,21 @@ SERVICES = fill([
 "intro": [
 "Not every clearance is a whole house. Perhaps you are downsizing and only need the spare room and garage emptied, decluttering before a house sale, or removing old furniture ahead of a renovation. Our partial clearance service removes only the items you choose.",
 "You show us (or send photos of) what needs to go, we give you a fixed price for those items, and we remove them carefully — protecting floors and doorways as we work. Everything else in the home stays exactly where it is.",
-"It is a flexible, affordable alternative to hiring a skip: no permits, no loading it yourself, and no skip sitting on the drive for a week. We load, sweep up and leave the same day."
+"It is a flexible alternative to hiring a skip: no skip permit, no loading it yourself, and no skip sitting on the drive for a week. We load, sweep up and leave the same day."
 ],
 "includes": [
 "Single rooms, part loads or individual item removal",
 "Ideal for downsizing, decluttering and pre-sale tidy-ups",
 "Floors and doorways protected during removal",
 "Sofas, beds, wardrobes, white goods and awkward items handled",
-"Cheaper and easier than skip hire for most part loads",
+"No skip permit, no loading and nothing left on the drive",
 "Same-day sweep-up and responsible disposal"
 ],
 "faqs": [
-("Is there a minimum job size?", "Our minimum charge covers roughly a single-item collection — an old sofa or a washing machine, for example. From there, pricing is based on volume, so you only pay for the space your items take in the van."),
+("Is there a minimum charge?", "Yes. Single items, such as an old sofa or a washing machine, start at [[item]] including VAT. Van loads are [[van_low]] to [[van_high]] including VAT, depending on how much there is to take."),
 ("How does pricing work for a part clearance?", "Send us photos or a list of what needs to go and we will quote a fixed price. Because we charge by volume rather than by time, the price you are quoted is the price you pay."),
 ("Can you take items from upstairs or awkward spaces?", "Yes — that is a normal day for us. We dismantle beds and wardrobes where needed, protect the staircase and walls, and have the equipment to handle heavy or awkward pieces safely."),
-("Is a part clearance cheaper than a skip?", "Usually, yes. A typical part load costs less than skip hire once you factor in permits and your own time loading it — and unlike a skip, we do the lifting, we come when booked, and reusable items are donated rather than landfilled."),
+("Is a part clearance cheaper than a skip?", "It depends on the load. Our van loads are [[van_low]] to [[van_high]] including VAT, and that covers the lifting, loading, sorting and disposal. A skip can cost less if you are happy to load it yourself, so compare it with any road permit, your own time and the items a skip cannot take."),
 ("Can you separate items for charity?", "Gladly. Tell us which items you would like donated and we will keep them separate from waste. Good furniture in clean condition is usually rehomed through local charities.")
 ],
 "related": ["full-house-clearance", "house-clearance", "garage-clearance", "loft-clearance"],
@@ -234,6 +234,7 @@ SERVICES = fill([
 "Floor swept and space left genuinely usable"
 ],
 "faqs": [
+("How much does a garage clearance cost?", "Van loads are [[van_low]] to [[van_high]] including VAT, depending on how much there is to take. If you only have one item to move, prices start at [[item]] including VAT. Send photos and we will give you a fixed quote, usually the same day."),
 ("How long does a garage clearance take?", "Most single garages are cleared in one to two hours. Doubles and heavily loaded garages take a little longer, but almost all are finished the same morning or afternoon we arrive."),
 ("Can you take paint, oil and chemicals?", "Part-used paint and household chemicals need licensed hazardous handling, which we can arrange or advise on — some items are best taken to your local household waste recycling centre free of charge, and we will tell you honestly which is cheaper for you."),
 ("Do you take metal and scrap?", "Yes, and it works in your favour — scrap metal has value, and we reflect that in your quote. Timber and cardboard are also separated for recycling rather than thrown in with general waste."),
@@ -268,6 +269,7 @@ SERVICES = fill([
 ("Is it safe to clear a loft that isn't boarded?", "Yes — our team uses crawl boards to spread weight across the joists and works carefully around wiring and pipework. It is far safer than balancing on joists yourself, and it is something we do week in, week out."),
 ("Can you remove an old cold water tank?", "Usually, yes. Redundant tanks can often be cut down and removed through the hatch. We will confirm when we see it — occasionally very large tanks pre-date the hatch and need a different approach, and we will tell you honestly if so."),
 ("Will you check boxes before disposing of them?", "Yes, as standard. Lofts are where photographs, paperwork and keepsakes end up, so we open and check boxes as we clear, setting aside anything that looks personal or valuable for you to review."),
+("How much does a loft clearance cost?", "Van loads are [[van_low]] to [[van_high]] including VAT, depending on how much there is to take. If you only have one item to move, prices start at [[item]] including VAT. Send photos and we will give you a fixed quote, usually the same day."),
 ("How long does a loft clearance take?", "Most domestic lofts are cleared in one to three hours depending on how full they are and how easy the access is. We will give you a time estimate with your quote."),
 ("Can you clear the loft as part of a full house clearance?", "Of course — lofts are included in our full house clearance service whenever you ask. Booking them together is cheaper than two separate visits.")
 ],
@@ -339,7 +341,7 @@ SERVICES = fill([
 "faqs": [
 ("How quickly can you turn a property around?", "Usually within 2 to 3 days of accepting the quote, and urgent voids can often be attended within 24 to 48 hours. Most properties are cleared in a single day. Tell us your relet or inspection date and we will work to it."),
 ("Can you quote from photos without visiting?", "Yes — most of our landlord and agent work is quoted from photos or a video walkthrough. The quote is fixed, so what we agree is what you pay."),
-("What paperwork do landlords receive?", "A digital waste transfer note, which landlords should keep for two years, plus a VAT invoice. If your agent needs our waste carrier licence and insurance certificates for their approved contractor list, we will happily supply them."),
+("What paperwork do landlords receive?", "A digital waste transfer note, which landlords should keep for two years, plus a VAT invoice. If your agent needs our waste carrier licences and insurance certificates for their approved contractor list, we will happily supply them."),
 ("What about items the tenant left behind?", "We clear abandoned belongings as instructed, but responsibility for following the correct legal process on abandoned goods sits with the landlord or agent — most have a standard procedure, and we simply recommend confirming that step has been completed before booking."),
 ("Do you offer accounts for agents with regular work?", "Yes. Letting agents with regular clearances can arrange monthly invoicing and a single point of contact, which keeps bookings quick and paperwork simple.")
 ],

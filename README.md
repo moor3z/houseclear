@@ -15,7 +15,8 @@ missing files, unfilled `[[tokens]]`, and a sitemap that disagrees with the page
 ## Files
 | File | What it holds |
 |---|---|
-| `facts.py` | Starting price, used on every page through `[[price]]` |
+| `facts.py` | Prices and waste carrier licence numbers, used in copy as `[[price]]`, `[[item]]` and so on |
+| `consent.py` | Cookie banner and click-to-load map |
 | `build.py` | Config (phone, GA4 ID, review count), templates, schema, page builders |
 | `services_data.py` | 10 service pages |
 | `locations_data.py` | 19 location pages |
@@ -27,7 +28,7 @@ missing files, unfilled `[[tokens]]`, and a sitemap that disagrees with the page
 | `netlify.toml` | Build command, publish folder, security and cache headers |
 
 ## Things to keep current
-- `facts.py`: `PRICE_FROM` and `PRICE_FROM_NET`
+- `facts.py`: prices (all include VAT) and licence numbers
 - `build.py`: `GOOGLE_REVIEW_COUNT` when the Google review count changes
 - `build.py`: `PRIVACY_UPDATED` when the privacy notice changes
 - Set `updated` on a guide when its content really changes, not otherwise
@@ -36,7 +37,7 @@ missing files, unfilled `[[tokens]]`, and a sitemap that disagrees with the page
 Keep these consistent if you edit pages:
 - Based in Hawarden, Deeside. Wrexham is about half an hour away.
 - House clearances start at the `facts.py` price. Garages, lofts and part loads
-  are priced by volume and do not show it (`"small_job": True`).
+  show the single-item and van-load prices instead (`"small_job": True`).
 - Booked 2 to 3 days after the quote is accepted; urgent jobs often within 24 to
   48 hours. No same-day or next-day promise.
 - Most clearances take 6 to 8 hours; hoarded homes 2 to 3 days.
@@ -44,8 +45,14 @@ Keep these consistent if you edit pages:
   businesses and landlords are.
 
 ## Tracking
-GA4 loads after page load. `site.js` fires `generate_lead` on `/quote/thanks/`
+GA4 loads only after a visitor accepts analytics cookies, so reports count
+consenting visitors only. With consent, `site.js` fires `generate_lead` on `/quote/thanks/`
 and `phone_click`, `whatsapp_click`, `email_click` on contact links.
+
+## PayPal
+The copy says only that PayPal is accepted. Do not describe Pay in 3 in our own
+words: PayPal must approve that wording because it is a financial promotion. Use
+the message code from PayPal's Pay Later Messaging Centre instead.
 
 ## Forms
 The quote form uses Netlify Forms (honeypot field `company`). Submissions

@@ -14,7 +14,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.title, self.meta, self.canonical, self.robots = "", None, None, ""
-        self.h1 = 0
+        self.h1, self.iframes, self.code = 0, 0, ""
         self.links, self.assets, self.ids, self.schemas, self.text = [], [], [], [], []
         self._in = None
 
@@ -22,6 +22,10 @@ class Page(HTMLParser):
         a = dict(attrs)
         if a.get("id"):
             self.ids.append(a["id"])
+        if tag == "iframe":
+            self.iframes += 1
+        if tag == "script":
+            self.code += a.get("src") or ""
         if tag == "h1":
             self.h1 += 1
         elif tag == "title":
@@ -53,6 +57,8 @@ class Page(HTMLParser):
             self.title += data
         elif self._in == "schema":
             self.schemas[-1] += data
+        elif self._in == "code":
+            self.code += data
         elif self._in is None:
             self.text.append(data)
 
@@ -134,6 +140,10 @@ for url, p in sorted(pages.items()):
             err(f"broken link {href}")
         elif frag and frag not in pages[path].ids:
             err(f"link to missing section {href}")
+    if p.iframes:
+        err("an embed loads without the visitor asking (see consent.py)")
+    if "googletagmanager" in p.code:
+        err("analytics loads without consent (see consent.py)")
     for a in p.assets:
         if not os.path.exists(os.path.join(SITE, a.split("?")[0].lstrip("/"))):
             err(f"missing file {a}")
