@@ -586,7 +586,7 @@ def local_business_schema():
             "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": DOMAIN + svc_url(s["slug"])}} for s in SERVICES]},
         "areaServed": [place_entity(n) for n in COVERAGE],
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
             "opens": "08:00", "closes": "18:00"}],
         "slogan": "Respectful, compliant house clearance — with the paperwork to prove it.",
         "knowsAbout": ["House clearance", "Probate house clearance",
@@ -897,7 +897,7 @@ def quote_page():
   <ul class="tick-list tick-list-lg">
     <li><strong>Use the form</strong> — tell us about the property and we'll reply with a fixed quote, usually within hours.</li>
     <li><strong>WhatsApp us</strong> — the fastest option if you have photos: send them straight from your phone to <a href="{WA_LINK}" rel="noopener">our WhatsApp</a>. Or <a href="/quote/video/">send a video for a quote</a> without a visit.</li>
-    <li><strong>Call us</strong> on <a href="tel:{PHONE_E164}">{PHONE}</a>, Monday to Saturday, 8am–6pm.</li>
+    <li><strong>Call us</strong> on <a href="tel:{PHONE_E164}">{PHONE}</a>, seven days a week, 8am–6pm.</li>
   </ul>
   <p>House clearances start at {PRICE_FROM} including VAT ({PRICE_FROM_NET}). {SMALL_PRICES} — see <a href="/guides/how-much-does-a-house-clearance-cost/">how pricing works</a>. Every quote is fixed, itemised where helpful, and comes with our compliance credentials — waste carrier registration, insurance, and digital waste transfer notes on completion.</p>
 </div>
