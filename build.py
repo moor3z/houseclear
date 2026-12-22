@@ -375,7 +375,7 @@ def main_areas(title, intro, more_title="More areas we cover"):
 # Genuine Google reviews only (DMCC Act 2024 bans fake or misleading reviews).
 # Google rating — update these two numbers as the profile grows
 GOOGLE_RATING = "5.0"
-GOOGLE_REVIEW_COUNT = 28
+GOOGLE_REVIEW_COUNT = 27  # read from the profile on 22 Dec 2026
 
 # Genuine Google reviews (verbatim; longer ones excerpted). (quote, name, context)
 TESTIMONIALS = [
@@ -717,13 +717,15 @@ URLS = []
 
 def homepage():
     body = hero(
-        "<span class='hl'>House Clearance</span> in Chester, Cheshire &amp; North Wales",
-        f"{BIZ_NAME} provides respectful, efficient and fully compliant house clearances across Chester, Cheshire, North Wales, Liverpool and the Wirral — for homeowners, landlords, estate agents, solicitors and families dealing with probate or bereavement.",
+        "<span class='hl'>House Clearance</span> in Chester &amp; Flintshire",
+        f"{BIZ_NAME} provides respectful, efficient and fully compliant house clearances across Chester, Flintshire, Wrexham and the North Wales coast, and further into Cheshire, Liverpool and the Wirral — for homeowners, landlords, estate agents, solicitors and families dealing with probate or bereavement.",
         with_form=True)
     body += f"""<section class="section"><div class="wrap wrap-narrow svc-detail">
 <h2>House clearances in Chester</h2>
 <p><strong>{BIZ_NAME} is a licensed, fully insured house clearance company based in Hawarden, near Chester, clearing homes across Cheshire, North Wales, Liverpool and the Wirral from {PRICE_FROM} including VAT.</strong> Chester house clearances are our most frequent work. We clear Victorian terraces in Hoole and Handbridge, flats inside the city walls and above the Rows, and family homes in Upton, Blacon, Boughton and Vicars Cross — across CH1, CH2, CH3 and CH4.</p>
 <p>Most of our Chester work is probate and bereavement clearances for families and local solicitors, landlord turnarounds, and downsizing moves. If a tenant has left belongings behind, read <a href="{guide_url('tenant-left-belongings-behind-landlord-guide')}">how long a landlord must keep a tenant's belongings</a> before clearing. Most homes are cleared in a single day, and our guide to <a href="{guide_url('how-long-does-a-house-clearance-take')}">how long a house clearance takes</a> explains the timeline. Clearances start at {PRICE_FROM} including VAT ({PRICE_FROM_NET}), with a fixed quote agreed before we start. Every job is carried out by our own insured team, and documented with a digital waste transfer note. See the <a href="{loc_url('house-clearance-chester')}">areas of Chester we cover</a> or read <a href="{guide_url('how-much-does-a-house-clearance-cost')}">how house clearance prices work</a>.</p>
+<h2>House clearances in Flintshire</h2>
+<p>Our office is in Hawarden, so Flintshire is our home county. We clear houses across Deeside, Flint, Holywell, <a href="{loc_url('house-clearance-mold')}">Mold</a> and <a href="{loc_url('house-clearance-buckley')}">Buckley</a>, from terraces in Shotton and Connah's Quay to cottages and smallholdings in the hills. We are registered with Natural Resources Wales as well as the Environment Agency, so the paperwork is right on both sides of the border. Our <a href="{loc_url('house-clearance-flintshire')}">Flintshire page</a> covers local access and what the council's recycling centres will take.</p>
 </div></section>"""
     body += trust_section()
     body += services_grid(intro="From single-item collections to complete house clearances — every job insured, documented and disposed of responsibly. We handle house clearances of every kind across the region.")
@@ -753,8 +755,9 @@ def homepage():
         faq_schema(home_faqs),
     ]
     URLS.append(page("/", 
-        "House Clearance Chester, Cheshire & North Wales | HouseClear",
-        f"House clearance in Chester, Cheshire & North Wales. Fully insured, licensed waste carrier, rated {GOOGLE_RATING} on Google. Free quotes by phone, WhatsApp or video.",
+        # Same words as the h1, because the Google Business Profile links here
+        "House Clearance in Chester & Flintshire | HouseClear",
+        f"House clearance in Chester & Flintshire from {PRICE_FROM} including VAT. Insured, licensed waste carrier, rated {GOOGLE_RATING} on Google. Free quotes by phone or WhatsApp.",
         schemas, body, active="home"))
 
 def services_hub():

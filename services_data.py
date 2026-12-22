@@ -13,9 +13,9 @@ SERVICES = fill([
 ],
 "name": "House Clearance",
 "nav": "House Clearance",
-"title": "House Clearance | Fast, Insured & Compliant | HouseClear",
+"title": "Professional House Clearance | Insured & Licensed | HouseClear",
 "meta": "Professional house clearance across Cheshire, North Wales, Liverpool & the Wirral. Fully insured, licensed waste carrier, digital waste transfer notes.",
-"h1": "Professional House Clearance Services",
+"h1": "Professional House Clearance",
 "lead": "Full and part house clearances carried out by a respectful, fully insured local team — with responsible disposal and the paperwork to prove it.",
 "intro": [
 "Whether you are clearing a family home, preparing a property for sale, or handling a clearance on behalf of a client, HouseClear takes care of everything. Our team removes furniture, appliances, carpets, personal effects and general household contents, then leaves the property swept and ready for its next chapter.",
@@ -289,7 +289,7 @@ SERVICES = fill([
 "slug": "flat-clearance",
 "name": "Flat Clearance",
 "nav": "Flat Clearance",
-"title": "Flat Clearance & Apartment Clearances | HouseClear",
+"title": "Flat & Apartment Clearance | HouseClear",
 "sections": [
 ("Flat clearances in Liverpool, Chester and the Wirral", [
 "Most of our flat clearances are in Liverpool city centre blocks, converted terraces and city-centre flats in Chester, and apartments across the Wirral and North Wales coast. Our <a href=\"/house-clearance-chester/\">Chester page</a> covers access above the Rows, and our <a href=\"/house-clearance-prestatyn/\">Prestatyn page</a> covers retirement flats. Whether it is a studio or a three-bed penthouse, the process is the same: a fixed quote from photos or a visit, access planned in advance, and the flat and communal areas left clean.",
