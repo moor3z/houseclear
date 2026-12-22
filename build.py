@@ -1139,10 +1139,15 @@ def guide_pages():
         schemas = [article_schema(g), faq_schema(g["faqs"]), breadcrumb_schema(trail)]
         URLS.append(page(url, g["title"], g["meta"], schemas, body, active="guides"))
 
+# change when the wording of the area pages changes
+LOCATIONS_UPDATED = "2026-12-22"
+
 def sitemap_and_robots():
     # lastmod only where the date is known to be accurate (guides carry their own
-    # published/updated dates); other pages omit it rather than show a build date
+    # published/updated dates, area pages share LOCATIONS_UPDATED); other pages
+    # omit it rather than show a build date
     lastmod = {guide_url(g["slug"]): g.get("updated", g["date"]) for g in GUIDES}
+    lastmod.update({loc_url(l["slug"]): LOCATIONS_UPDATED for l in LOCATIONS})
     urls = "".join(
         f"<url><loc>{DOMAIN}{u}</loc>" + (f"<lastmod>{lastmod[u]}</lastmod>" if u in lastmod else "") + "</url>"
         for u in URLS)
